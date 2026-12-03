@@ -6,50 +6,23 @@
 
 # Bada Ravi Kiran Reddy
 
-### AI/ML engineer building systems that can explain themselves.
+### Agentic AI and ML workflows built for grounded decisions.
 
-Real-time computer vision. Grounded agents. Probabilistic forecasting. Production digital twins.
+LLM agents. Tool calling. Retrieval. Evaluation. Decision-focused machine learning.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-ravikiranreddy.online-1457D9?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ravikiranreddy.online)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/ravikiranreddybada)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/badaravikiranreddy)
 [![Email](https://img.shields.io/badge/Email-Start_a_conversation-121820?style=for-the-badge&logo=gmail&logoColor=white)](mailto:badaravikiranreddy@gmail.com)
 
 </div>
 
 ---
 
-I am an **AI/ML Engineering Intern at BLP Industry.AI**, working on production systems for airport operations in Bengaluru and Sydney. My work starts with models and data, but it does not stop there. I build the APIs, event pipelines, evaluation gates, deployment path and operator-facing experience around them.
+I am an **AI/ML Engineering Intern at BLP Industry.AI**, building agentic AI, ML pipelines and production data systems. My work starts with models and data, but it does not stop there. I build the APIs, event pipelines, evaluation gates, deployment path and operator-facing experience around them.
 
 My engineering rule is simple: if a system makes a claim, it should be able to show the evidence.
 
-## The work
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### Bengaluru International Airport
-
-**Real-time terminal video analytics**
-
-113 RTSP cameras feed NVIDIA DeepStream, YOLO tracking, Kafka and TimescaleDB. A deterministic replay rig mirrors every production camera across 8 subnets and caught 3 silent defects before deployment.
-
-`Python` `FastAPI` `Kafka` `DeepStream` `TimescaleDB` `MediaMTX`
-
-</td>
-<td width="50%" valign="top">
-
-### Sydney Airport T1
-
-**Chiller plant digital twin and AI assistant**
-
-An 8-month BMS audit produced 6 Energy Conservation Measures worth **A$72,072 per year**. The production twin pairs grounded tool-calling and Gemini Live with a React Three Fiber plant model on Google Cloud.
-
-`BigQuery` `Gemini` `FastAPI` `React 19` `Three.js` `Cloud Run`
-
-</td>
-</tr>
-</table>
+## Agentic AI and ML workflows
 
 ### Kairos: decisions under uncertainty
 
@@ -73,6 +46,12 @@ A healthcare assistant designed to serve **1 lakh daily users**, with safety and
 - Exactly-once vaccine reminders and a measured cost of **₹2.3 per conversation**
 
 [Live demo](https://sahay-web-nu.vercel.app) / [Source](https://github.com/Ravikiranreddybada/sahay)
+
+## Production experience
+
+At BLP Industry.AI, I build grounded assistants and data services for operational teams. The work includes a tool-calling Plant Assistant grounded in telemetry and audit evidence, and a streaming model-to-data pipeline with deterministic replay for regression checks.
+
+`Python` `FastAPI` `Kafka` `BigQuery` `Gemini` `React` `Cloud Run`
 
 ## How the portfolio is built
 
@@ -121,7 +100,7 @@ public/
 | Layer | Tools |
 |---|---|
 | AI agents | LangGraph, LangChain, MCP, Claude, Gemini, tool calling, hybrid RAG |
-| ML and data | LightGBM, scikit-learn, PyTorch, TensorFlow, SHAP, statsmodels, OpenCV |
+| ML and data | LightGBM, scikit-learn, PyTorch, SHAP, statsmodels, MLflow |
 | Backend | Python, FastAPI, Kafka, PostgreSQL, TimescaleDB, MongoDB, Redis, DuckDB |
 | Frontend and 3D | TypeScript, React, Next.js, Three.js, React Three Fiber, Tailwind CSS |
 | MLOps and cloud | Docker, Kubernetes, MLflow, GitHub Actions, Terraform, OpenTelemetry, GCP, AWS |

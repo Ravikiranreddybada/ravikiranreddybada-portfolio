@@ -4,8 +4,8 @@ import { List, Moon, Sun, X } from '@phosphor-icons/react'
 import { person } from '../data/profile'
 
 const items = [
-  ['Experience', '#experience'],
   ['Work', '#work'],
+  ['Experience', '#experience'],
   ['Skills', '#skills'],
   ['About', '#about'],
 ]

@@ -3,7 +3,6 @@ import Hero from './components/Hero'
 import Proof from './components/Proof'
 import Experience from './components/Experience'
 import Work from './components/Work'
-import Contributions from './components/Contributions'
 import Skills from './components/Skills'
 import About from './components/About'
 import Contact from './components/Contact'
@@ -18,9 +17,8 @@ export default function App() {
       <main>
         <Hero />
         <Proof />
-        <Experience />
         <Work />
-        <Contributions />
+        <Experience />
         <Skills />
         <About />
       </main>

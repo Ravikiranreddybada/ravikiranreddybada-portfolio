@@ -5,43 +5,42 @@
 export const person = {
   name: 'Bada Ravi Kiran Reddy', shortName: 'Ravi Kiran', role: 'AI/ML Engineer',
   title: 'AI/ML Engineering Intern at BLP Industry.AI',
-  sub: 'Real-time vision, grounded agents, probabilistic forecasting and digital twins for decisions that matter.',
+  sub: 'I build agentic AI systems and ML workflows that turn models, tools and data into grounded decisions.',
   email: 'badaravikiranreddy@gmail.com', photo: '/profile-sm.jpg',
-  links: { github: 'https://github.com/Ravikiranreddybada', linkedin: 'https://linkedin.com/in/ravikiranreddybada', portfolio: 'https://ravikiranreddy.online' },
+  links: { github: 'https://github.com/Ravikiranreddybada', linkedin: 'https://linkedin.com/in/badaravikiranreddy', portfolio: 'https://ravikiranreddy.online' },
 }
 
 export const about = [
-  'I am a B.Tech CSE (AI & ML) student at NIIT University and a paid AI/ML Engineering Intern at BLP Industry.AI, shipping production systems for airport operations.',
-  'My work spans the full path from model and data contracts to APIs, deployment, observability and the interface an operator actually uses.',
-  'I design for evidence. Forecasts carry uncertainty, agent answers trace to tools, write actions require confirmation and production pipelines have deterministic replay.',
+  'I am a B.Tech CSE (AI & ML) student at NIIT University and an AI/ML Engineering Intern at BLP Industry.AI. My focus is agentic AI, grounded tool use and practical ML workflows.',
+  'My work spans the full path from model and data contracts to agent orchestration, APIs, evaluations, deployment and the interface a user actually trusts.',
+  'I design for evidence. Forecasts carry uncertainty, agent answers trace to tools, write actions require confirmation and releases pass evaluation gates.',
 ]
 
 export const proof = [
-  { value: '113', label: 'airport camera streams mirrored for deterministic CV regression testing' },
-  { value: 'A$72,072', label: 'annual energy savings identified from an 8-month BMS audit' },
-  { value: '36 / 36', label: 'Kairos copilot eval cases passing correctness, grounding and security gates' },
-  { value: '123', label: 'tests behind Sahay across PostgreSQL, Redis and remote MCP' },
-  { value: '2nd / 96', label: 'finish in the Abstruse cryptic hunt and CTF at siNUsoid vX' },
+  { value: '22', label: 'tools across 5 authenticated MCP servers in Sahay' },
+  { value: '36 / 36', label: 'Kairos copilot eval cases for correctness, grounding and security' },
+  { value: '82.8%', label: 'held-out coverage on 80% conformal intervals in Kairos (synthetic benchmark)' },
+  { value: '123', label: 'Sahay integration and system tests' },
+  { value: '141', label: 'counterfactual evaluation runs for Sahay' },
 ]
-
 export const experience = {
   company: 'BLP Industry.AI', role: 'AI/ML Engineering Intern', place: 'Bengaluru, India (on-site)', dates: 'Jul 2026 - Present',
-  note: 'Production engineering across computer vision, time-series data, digital twins and grounded AI for airport clients.',
+  note: 'Production engineering across data pipelines, grounded AI assistants and deployable ML systems.',
   projects: [
     {
       id: 'bial', client: 'Bengaluru International Airport', name: 'Terminal operations and video analytics',
       stack: ['Python', 'FastAPI', 'Kafka', 'TimescaleDB', 'MongoDB', 'DeepStream', 'YOLO', 'MediaMTX', 'Docker'],
       points: [
-        'Engineered a real-time pipeline from 113 RTSP cameras through NVIDIA DeepStream, YOLO detection, multi-object tracking and Kafka to TimescaleDB, serving occupancy, wait-time and overcrowding analytics over FastAPI and WebSockets.',
+        'Engineered a streaming ML data pipeline from model inference through Kafka to TimescaleDB, exposing operational metrics through FastAPI and WebSockets.',
         'Designed the ROI-sync service that ingests BIAL\'s Solace AODB feed into MongoDB and dynamically subdivides check-in zones per airline from live desk allocations, enabling per-airline wait-time SLAs and processing-rate KPIs.',
-        'Built a deterministic replay environment that mirrors all 113 production cameras on their real IPs across 8 subnets, enabling off-site DeepStream regression testing that caught 3 silent defects before deployment.',
+        'Built deterministic replay for synchronized event and model inputs, enabling regression checks that caught 3 silent defects before deployment.',
       ],
     },
     {
-      id: 'sydney', client: 'Sydney Airport T1', name: 'Chiller plant digital twin and AI assistant',
+      id: 'plant-assistant', client: 'Industrial AI', name: 'Evidence-grounded plant assistant',
       stack: ['Python', 'FastAPI', 'BigQuery', 'Firestore', 'Gemini', 'Groq', 'React 19', 'Three.js', 'Cloud Run'],
       points: [
-        'Analysed 8 months of 15-minute BMS telemetry and produced 6 Energy Conservation Measures, including a weather-responsive 6.0 °C to 8.5 °C CHW setpoint reset, identifying A$72,072 in annual savings.',
+        'Analysed 8 months of 15-minute telemetry and structured audit findings as evidence that an AI assistant can query and explain.',
         'Developed a Plant Assistant with a Gemini 2.5 Flash to Flash-Lite to Groq fallback chain, server-side tools over audit evidence, and Gemini Live voice mode so every stated figure remains grounded in verified data.',
         'Shipped the production twin on Google Cloud: a non-root Dockerised FastAPI and WebSocket service on Cloud Run with Firestore, serving a React 19 and React Three Fiber app on Firebase Hosting behind a hardened CSP.',
       ],
