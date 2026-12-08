@@ -16,6 +16,15 @@ LLM agents. Tool calling. Retrieval. Evaluation. Decision-focused machine learni
 
 </div>
 
+## GitHub contributions
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Ravikiranreddybada/ravikiranreddybada-portfolio/output/snake-dark.svg">
+  <img alt="Animated snake eating Ravi Kiran Reddy's GitHub contributions over the past year" src="https://raw.githubusercontent.com/Ravikiranreddybada/ravikiranreddybada-portfolio/output/snake.svg">
+</picture>
+
+The [contribution snake workflow](.github/workflows/contribution-snake.yml) refreshes these images daily. Run it once manually in GitHub Actions to create the `output` branch before the images appear on this page or the website.
+
 ---
 
 I am an **AI/ML Engineering Intern at BLP Industry.AI**, building agentic AI, ML pipelines and production data systems. My work starts with models and data, but it does not stop there. I build the APIs, event pipelines, evaluation gates, deployment path and operator-facing experience around them.
