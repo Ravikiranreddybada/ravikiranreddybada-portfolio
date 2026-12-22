@@ -1,29 +1,23 @@
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import Production from './components/Production'
+import ClientWork from './components/ClientWork'
 import Systems from './components/Systems'
-import Agents from './components/Agents'
 import Proof from './components/Proof'
-import Toolbelt from './components/Toolbelt'
-import Contributions from './components/Contributions'
+import Tools from './components/Tools'
 import About from './components/About'
 import Contact from './components/Contact'
-import { sceneCss } from './scenes/scenes'
 
 export default function App() {
   return (
     <>
-      <style>{sceneCss}</style>
-      <a href="#production" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-xl focus:bg-g focus:px-4 focus:py-2 focus:text-on">Skip to content</a>
+      <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:text-bg">Skip to the work</a>
       <Nav />
       <main>
         <Hero />
-        <Production />
+        <ClientWork />
         <Systems />
-        <Agents />
         <Proof />
-        <Toolbelt />
-        <Contributions />
+        <Tools />
         <About />
       </main>
       <Contact />

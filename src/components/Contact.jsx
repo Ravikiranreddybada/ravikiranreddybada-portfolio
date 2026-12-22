@@ -1,51 +1,39 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Copy, EnvelopeSimple, GithubLogo, LinkedinLogo } from '@phosphor-icons/react'
 import { person } from '../data/profile'
-import { LinkButton, Reveal } from './ui'
+import { Out } from './ui'
 
-const waves = [['var(--v)', 0.2, '17s', 'M0 60Q300 0 600 60T1200 60T1800 60T2400 60V160H0Z'], ['var(--b)', 0.26, '12s', 'M0 80Q300 30 600 80T1200 80T1800 80T2400 80V160H0Z'], ['var(--g)', 0.36, '8s', 'M0 104Q300 66 600 104T1200 104T1800 104T2400 104V160H0Z']]
-const COPIED_MS = 1800
+const NOTE_MS = 2000
+const SITE = 'https://github.com/Ravikiranreddybada/ravikiranreddybada-portfolio'
 
 export default function Contact() {
-  const [status, setStatus] = useState('idle')
+  const [note, setNote] = useState('Copy address')
   const timer = useRef(0)
   useEffect(() => () => clearTimeout(timer.current), [])
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(person.email)
-      setStatus('copied')
+      setNote('Copied')
     } catch {
-      setStatus('failed')
+      setNote('Copy blocked. Select the address.')
     }
     clearTimeout(timer.current)
-    timer.current = setTimeout(() => setStatus('idle'), COPIED_MS)
+    timer.current = setTimeout(() => setNote('Copy address'), NOTE_MS)
   }
-  const text = { idle: person.email, copied: 'Copied', failed: 'Copy blocked. Use Email me.' }[status]
-
+  const plain = 'underline decoration-2 underline-offset-4 hover:decoration-4'
   return (
-    <footer id="contact" className="relative mt-10 overflow-hidden border-t border-line">
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-52" aria-hidden="true">
-        {waves.map(([fill, opacity, time, d], i) => (
-          <svg key={fill} viewBox="0 0 2400 160" preserveAspectRatio="none" className="wave absolute bottom-0 h-full w-[200%]" style={{ '--time': time, animationDirection: i === 1 ? 'reverse' : 'normal' }}><path d={d} fill={fill} fillOpacity={opacity} /></svg>
-        ))}
-      </div>
-      <div className="relative mx-auto max-w-[1240px] px-4 pb-10 pt-24 text-center md:px-8">
-        <Reveal>
-          <h2 className="display mx-auto max-w-[17ch] text-[clamp(2rem,6vw,4.4rem)] leading-[1.02]">Have an AI system that must be right?</h2>
-          <p className="mx-auto mt-6 max-w-[46ch] text-lg leading-relaxed text-mute">I am open to AI/ML, GenAI and forward-deployed engineering roles for the 2027 batch.</p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <LinkButton href={`mailto:${person.email}`} solid icon={EnvelopeSimple}>Email me</LinkButton>
-            <button onClick={copy} className="inline-flex items-center gap-2 rounded-xl border-[1.5px] border-line bg-panel px-5 py-2.5 font-mono text-sm transition-transform hover:-translate-y-0.5 active:scale-[0.98]">
-              {status === 'copied' ? <Check size={15} className="text-g" /> : <Copy size={15} />}<span aria-live="polite">{text}</span>
-            </button>
-          </div>
-        </Reveal>
-        <div className="mt-40 flex flex-col items-center justify-between gap-4 text-sm sm:flex-row">
-          <p>© {new Date().getFullYear()} {person.name}</p>
-          <div className="flex gap-5">
-            <a href={person.links.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:underline"><GithubLogo size={17} />GitHub</a>
-            <a href={person.links.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:underline"><LinkedinLogo size={17} />LinkedIn</a>
-          </div>
+    <footer id="contact" className="mt-12 bg-block text-white [&_:focus-visible]:outline-white">
+      <div className="wrap py-20 md:py-28">
+        <h2 className="max-w-[14ch] text-[clamp(2.75rem,8vw,6.5rem)]">Do you have a system that must be right?</h2>
+        <p className="mt-8 max-w-[50ch] text-xl">I am open to AI/ML, GenAI and forward-deployed engineering roles for the 2027 batch.</p>
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a href={`mailto:${person.email}`} className="break-all text-[clamp(1.25rem,3vw,2.25rem)] font-bold underline decoration-4 underline-offset-8 hover:no-underline">{person.email}</a>
+          <button type="button" onClick={copy} className="min-h-12 border-2 border-white px-5 font-bold hover:bg-white hover:text-block"><span aria-live="polite">{note}</span></button>
+        </div>
+        <div className="mt-24 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/40 pt-6">
+          <span className="mr-auto">{person.name}</span>
+          <Out href={person.links.github} className={plain}>GitHub</Out>
+          <Out href={person.links.linkedin} className={plain}>LinkedIn</Out>
+          <Out href={SITE} className={plain}>Source of this page</Out>
         </div>
       </div>
     </footer>

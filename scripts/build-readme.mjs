@@ -4,7 +4,7 @@ import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { experience, person, work } from '../src/data/profile.js'
 
-const V = 'v5'
+const V = 'v6'
 const RAW = 'https://raw.githubusercontent.com/Ravikiranreddybada/ravikiranreddybada-portfolio/output'
 const out = path.resolve(process.argv[2] ?? '../github-profile/README.md')
 
@@ -39,7 +39,7 @@ ${buttons.map(([id, alt, href]) => link(href, picture(`btn-${id}`, alt, false)))
 
 **${person.sub}**
 
-${picture('h-production', 'Production work')}
+<h2>Client work</h2>
 
 ${experience.projects.map((p) => picture(p.id, `${p.client}: ${p.name}. ${p.summary} ${metrics(p)}.`, false)).join('\n')}
 
@@ -58,7 +58,9 @@ ${p.stack.map((s) => `\`${s}\``).join(' ')}`).join('\n\n')}
 
 <div align="center">
 
-${picture('h-systems', 'Systems I built')}
+**[Try a small working model of each project on my site](${person.links.portfolio}/#work)**
+
+<h2>Systems I built</h2>
 
 ${work.map((p) => link(p.github, picture(p.id, `${p.name}: ${p.kind}. ${p.blurb} ${metrics(p)}. ${p.note}`, false))).join('\n')}
 
@@ -70,15 +72,21 @@ ${picture('proof', 'Sahay: 22 agent tools and 141 counterfactual runs. Kairos: 4
 
 ${picture('toolbelt', 'Tools: LangGraph, MCP, Claude, Gemini, PyTorch, scikit-learn, MLflow, Python, FastAPI, Kafka, PostgreSQL, TimescaleDB, MongoDB, Redis, TypeScript, React, Next.js, Docker, Kubernetes, Terraform.')}
 
-${picture('terminal', 'AI/ML Engineering Intern at BLP Industry.AI. B.Tech CSE (AI and ML), NIIT University. 2nd place out of 96 in the siNUsoid vX CTF. AWS Certified Cloud Practitioner. Open to AI/ML, GenAI and forward-deployed roles for 2027.')}
+${picture('facts', 'AI/ML Engineering Intern at BLP Industry.AI. B.Tech CSE (AI and ML), NIIT University. 2nd place out of 96 in the siNUsoid vX CTF. AWS Certified Cloud Practitioner. Open to AI/ML, GenAI and forward-deployed roles for 2027.')}
 
-${picture('h-activity', 'GitHub activity')}
+<h2>GitHub activity</h2>
 
 <!-- CONTRIBUTION-SNAKE:START -->
 ${art('snake', "Animated snake eating Ravi Kiran Reddy's GitHub contributions over the past year")}
 <!-- CONTRIBUTION-SNAKE:END -->
 
+<details>
+<summary><b>See the same year in 3D</b></summary>
+<br>
+
 ${art('skyline', "3D skyline of Ravi Kiran Reddy's GitHub contributions over the past year")}
+
+</details>
 
 ${link(`mailto:${person.email}`, picture('footer', `Have an AI system that must be right? Email ${person.email}`))}
 

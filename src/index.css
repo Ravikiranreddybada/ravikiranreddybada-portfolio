@@ -1,162 +1,133 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/archivo/standard.css';
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/martian-mono/standard.css';
+@import '@fontsource-variable/schibsted-grotesk';
 
-@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
-
-/* The same colours as the GitHub profile cards (scripts/build-readme-cards.mjs). */
+/* One job per colour:
+   --you   yellow  a value or choice that belongs to the visitor, always behind dark text
+   --run   blue    data, links and the line of code that runs now
+   --hot   red     an alert
+   Everything else is ink on paper. */
 :root {
-  --bg: #f6faf7;
-  --bg2: #eaf5f1;
-  --panel: #ffffff;
-  --line: #d5e0da;
-  --ink: #0d1a14;
-  --mute: #52645b;
-  --g: #15803d;
-  --b: #1d5fd6;
-  --v: #7c3aed;
-  --a: #b45309;
-  --r: #e11d48;
-  --on: #ffffff;
+  --bg: #ebeaf2;
+  --sheet: #f8f8fc;
+  --line: #c6c3d6;
+  --ink: #17142a;
+  --mute: #5a5672;
+  --you: #ffd21f;
+  --you-ink: #17142a;
+  --run: #3b2be0;
+  --run-soft: #dcd9fb;
+  --hot: #c9270f;
+  --block: #3b2be0;
+  --figure: #17142a;
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: #0a100d;
-  --bg2: #0c1a1c;
-  --panel: #111a16;
-  --line: #22312a;
-  --ink: #f1f7f3;
-  --mute: #93a69d;
-  --g: #4ade80;
-  --b: #60a5fa;
-  --v: #b794ff;
-  --a: #fbbf24;
-  --r: #fb7185;
-  --on: #0a100d;
+  --bg: #15131f;
+  --sheet: #1e1b2d;
+  --line: #3a3650;
+  --ink: #efedf8;
+  --mute: #a5a0bd;
+  --run: #a49cff;
+  --run-soft: #322c5e;
+  --hot: #ff8066;
+  --block: #3326b8;
+  --figure: #5d5789;
   color-scheme: dark;
 }
 
 @theme inline {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Martian Mono Variable', ui-monospace, Menlo, monospace;
   --color-bg: var(--bg);
-  --color-panel: var(--panel);
+  --color-sheet: var(--sheet);
   --color-line: var(--line);
   --color-ink: var(--ink);
   --color-mute: var(--mute);
-  --color-g: var(--g);
-  --color-b: var(--b);
-  --color-v: var(--v);
-  --color-a: var(--a);
-  --color-on: var(--on);
+  --color-you: var(--you);
+  --color-you-ink: var(--you-ink);
+  --color-run: var(--run);
+  --color-run-soft: var(--run-soft);
+  --color-hot: var(--hot);
+  --color-block: var(--block);
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-::selection { background: var(--g); color: var(--on); }
-:focus-visible { outline: 2px solid var(--g); outline-offset: 3px; }
-
-.display { font-family: 'Archivo Variable', sans-serif; font-weight: 800; font-stretch: 118%; letter-spacing: -0.03em; }
-
-/* Off-screen scenes stop, so only visible art uses the CPU. */
-.scene-paused * { animation-play-state: paused !important; }
-
-/* The pause button in the header stops all continuous motion. */
-[data-motion='off'] *, [data-motion='off'] *::before, [data-motion='off'] *::after { animation-play-state: paused !important; }
-[data-motion='off'] .role { animation: none; }
-[data-motion='off'] .role:first-child { opacity: 1; }
-
-/* Panel: a light runs around the edge, and a glow follows the pointer. */
-@property --turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes turn { to { --turn: 360deg; } }
-.panel {
-  position: relative;
-  isolation: isolate;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: linear-gradient(135deg, var(--bg), var(--bg2));
-}
-.panel::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 2px;
-  background: conic-gradient(from var(--turn), transparent 0 72%, var(--tone, var(--g)) 88%, var(--tone2, var(--b)) 96%, transparent);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: turn 7s linear infinite;
-  pointer-events: none;
-}
-.panel::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--tone, var(--g)) 16%, transparent), transparent 70%);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-.panel:hover::after { opacity: 1; }
-
-.hero-bg {
-  background:
-    radial-gradient(520px circle at var(--mx, 72%) var(--my, 40%), color-mix(in srgb, var(--g) 15%, transparent), transparent 70%),
-    radial-gradient(color-mix(in srgb, var(--mute) 32%, transparent) 1px, transparent 1px) 0 0 / 24px 24px;
-  mask-image: linear-gradient(#000 70%, transparent);
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  .font-mono { font-stretch: 75%; }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  ::selection { background: var(--run); color: var(--bg); }
+  :focus-visible { outline: 3px solid var(--run); outline-offset: 2px; }
 }
 
-/* A colour band moves through the name. */
-.shine {
-  background: linear-gradient(100deg, var(--ink) 40%, var(--g) 48%, var(--b) 54%, var(--ink) 62%) 0 0 / 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shine 7s ease-in-out infinite;
+@layer components {
+  .wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+
+  /* A value that the visitor can change. */
+  .dial { display: inline-flex; align-items: center; background: var(--you); color: var(--you-ink); font-weight: 700; vertical-align: middle; }
+  .dial button { position: relative; display: grid; place-items: center; width: 2.25rem; height: 2rem; font-weight: 700; }
+  .dial button::after { content: ''; position: absolute; inset: -6px 0; }
+  .dial button:hover:not([aria-disabled='true']) { background: var(--you-ink); color: var(--you); }
+  .dial button[aria-disabled='true'] { opacity: 0.35; cursor: not-allowed; }
+  .dial-value { min-width: 2.75rem; padding-inline: 0.25rem; text-align: center; cursor: ew-resize; user-select: none; touch-action: pan-y; line-height: 2rem; }
+  .choice { background: var(--you); color: var(--you-ink); font-weight: 600; padding: 0.625rem 1rem; min-height: 2.75rem; }
+  .choice:hover { background: var(--you-ink); color: var(--you); }
+  [data-theme='dark'] .choice:hover { background: var(--ink); color: var(--bg); }
+
+  .code { font-family: var(--font-mono); font-stretch: 75%; font-size: 0.8125rem; line-height: 1.75; }
+  @media (width < 40rem) { .code { font-size: 0.75rem; } }
+  .code-line { display: block; min-height: 1.75em; padding-inline: 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: inset 0 0 0 var(--run); transition: background-color 0.25s, box-shadow 0.25s; }
+  .code-line[data-on='true'] { background: var(--run-soft); box-shadow: inset 4px 0 0 var(--run); }
+  .code-param { padding-block: 0.375rem; }
+
+  .link { color: var(--run); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .link:hover { text-decoration-thickness: 4px; }
+  .btn { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3rem; padding: 0.625rem 1.25rem; border: 2px solid var(--ink); font-weight: 700; transition: background-color 0.15s, color 0.15s, transform 0.15s; }
+  .btn-solid, .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn-solid:hover { background: var(--run); border-color: var(--run); }
+  .btn:active { transform: translateY(2px); }
 }
-@keyframes shine { 0%, 12% { background-position: 100% 0; } 82%, 100% { background-position: 0 0; } }
 
-.btn-shine { position: relative; overflow: hidden; }
-.btn-shine::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, currentColor 26%, transparent), transparent);
-  animation: sweep 4.5s ease-in-out infinite;
+/* Text inside a drawing. It grows on phones, because the drawing shrinks. */
+.label { font-size: 13px; }
+.label-wide { font-size: 17px; paint-order: stroke; stroke: var(--sheet); stroke-width: 5px; stroke-linejoin: round; }
+@media (width < 40rem) { .label { font-size: 18px; letter-spacing: -0.04em; } .label-wide { font-size: 27px; } }
+
+/* Scene motion. Each tick changes the state, and CSS moves the shapes. */
+.move { transition: transform 0.65s cubic-bezier(0.3, 0, 0.2, 1); }
+.arrive { animation: arrive 0.5s ease-out; }
+.leave { animation: leave 0.8s ease-in forwards; }
+.pop { animation: pop 0.35s cubic-bezier(0.16, 1, 0.3, 1); transform-box: fill-box; transform-origin: 50% 100%; }
+.road { animation: road 0.8s linear infinite; }
+.wheel { animation: wheel 0.8s linear infinite; transform-box: fill-box; transform-origin: center; }
+.draw { stroke-dasharray: 1; animation: draw 1.4s ease-out; }
+@keyframes arrive { from { opacity: 0; } }
+@keyframes leave { 40% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } }
+@keyframes road { to { transform: translateX(-40px); } }
+@keyframes wheel { to { transform: rotate(360deg); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Scroll reveal without JavaScript. Browsers without support show the content at once. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-motion='on'] .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    [data-motion='on'] .marks > i { animation: mark linear both; animation-timeline: view(); animation-range: entry calc(var(--i) * 0.3%) entry calc(25% + var(--i) * 0.3%); }
+  }
 }
-@keyframes sweep { 0%, 25% { transform: translateX(-120%); } 80%, 100% { transform: translateX(340%); } }
+@keyframes rise { from { transform: translateY(36px); } }
+@keyframes mark { from { transform: scale(0); } }
 
-.role { grid-area: 1 / 1; opacity: 0; animation: role 12s infinite; }
-@keyframes role { 0% { opacity: 0; transform: translateY(14px); } 3%, 22% { opacity: 1; transform: none; } 25%, 100% { opacity: 0; transform: translateY(-14px); } }
-
-.marquee { animation: marquee var(--time, 40s) linear infinite; }
-.marquee-row:hover .marquee { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-.marquee-row { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-
-.pulse-line { position: relative; height: 2px; background: var(--line); overflow: hidden; }
-.pulse-line::after { content: ''; position: absolute; inset: 0; width: 56px; background: var(--tone, var(--g)); animation: run 3.4s linear infinite; }
-@keyframes run { from { left: -56px; } to { left: 100%; } }
-
-.wave { animation: marquee var(--time) linear infinite; }
-
+.idle * { animation-play-state: paused !important; }
+/* Without motion, new shapes must show at once, so the animation is removed and not paused. */
+[data-motion='off'] .scene * { animation: none !important; }
+[data-motion='off'] .leave { display: none; }
+[data-motion='off'] .move { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; }
-  .role:first-child { opacity: 1; }
-  .btn-shine::after { display: none; }
-  .marquee-row { mask-image: none; }
-  .marquee { width: auto; flex-wrap: wrap; row-gap: 0.75rem; padding-inline: 1.5rem; }
-  .marquee > [aria-hidden='true'] { display: none; }
-  .shine { background-position: 100% 0; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .leave { display: none; }
 }

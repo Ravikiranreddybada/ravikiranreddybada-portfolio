@@ -1,5 +1,5 @@
-// Animated SVG scenes. Used by the site (theme = CSS variables) and by
-// scripts/build-readme-cards.mjs (theme = hex colours for GitHub).
+// Animated SVG scenes for the GitHub profile cards (scripts/build-readme-cards.mjs).
+// The site does not use them. It has its own working models in src/models and src/labs.
 // Rule: all shapes are visible without animation. Moving packets carry class "mv",
 // so reduced motion hides them and stops the rest.
 
@@ -40,7 +40,7 @@ function strip(c, y, labels, tones) {
   return labels.map((l, i) => {
     const tone = c[tones[i]]
     const link = i < 3 ? `<path d="M${x(i) + w} ${y + 14}h${gap}" stroke="${tone}" stroke-width="1.5" class="da"/>` : ''
-    return `${link}${R(x(i), y, w, 28, 8, c.panel, `stroke="${tone}" stroke-opacity=".55"`)}${T(x(i) + w / 2, y + 18, l, 10.5, c.ink, 'fm', 'text-anchor="middle"')}`
+    return `${link}${R(x(i), y, w, 28, 8, c.panel, `stroke="${c.line}"`)}${T(x(i) + w / 2, y + 18, l, 10.5, c.ink, 'fm', 'text-anchor="middle"')}`
   }).join('') + [0, 1, 2].map((i) => move(`M10 ${y + 28}H${x(3) + w}`, 3.6, -i * 1.2, `<rect x="-9" y="-1.25" width="18" height="2.5" rx="1.25" fill="${c[tones[i + 1]]}"/>`)).join('')
 }
 
@@ -131,17 +131,14 @@ export function care(c, p) {
 }
 
 // Agent loop, 380 x 380. Retrieve, reason, act, verify around one core.
-// With core = false the centre stays empty, so the site can place the portrait there.
-export function loop(c, p, core = true) {
-  const m = 190, r = core ? 118 : 146
+export function loop(c, p) {
+  const m = 190, r = 118
   let s = `<defs><radialGradient id="${p}core"><stop stop-color="${c.g}" stop-opacity=".95"/><stop offset=".55" stop-color="${c.b}" stop-opacity=".55"/><stop offset="1" stop-color="${c.v}" stop-opacity="0"/></radialGradient></defs>`
-  s += `<circle cx="${m}" cy="${m}" r="${core ? 172 : 181}" fill="none" stroke="${c.line}" stroke-dasharray="1 9" stroke-width="3" stroke-linecap="round" class="sp"/>`
+  s += `<circle cx="${m}" cy="${m}" r="172" fill="none" stroke="${c.line}" stroke-dasharray="1 9" stroke-width="3" stroke-linecap="round" class="sp"/>`
   s += `<circle cx="${m}" cy="${m}" r="${r}" fill="none" stroke="${c.line}" stroke-width="2"/><circle cx="${m}" cy="${m}" r="${r}" fill="none" stroke="${c.g}" stroke-opacity=".6" stroke-width="1.6" class="da"/>`
-  if (core) {
-    s += `<ellipse cx="${m}" cy="${m}" rx="78" ry="30" fill="none" stroke="${c.b}" stroke-opacity=".6" transform="rotate(-28 ${m} ${m})"/><ellipse cx="${m}" cy="${m}" rx="78" ry="30" fill="none" stroke="${c.v}" stroke-opacity=".6" transform="rotate(32 ${m} ${m})"/>`
-    s += `<circle cx="${m}" cy="${m}" r="66" fill="url(#${p}core)" class="pu" style="animation-duration:4s"/><circle cx="${m}" cy="${m}" r="19" fill="${c.bg}" stroke="${c.g}" stroke-width="2"/><circle cx="${m}" cy="${m}" r="7" fill="${c.g}" class="pu"/>`
-    ;[[-28, 'b', 3.4], [32, 'v', 4.2]].forEach(([a, t, d]) => { s += `<g transform="rotate(${a} ${m} ${m})">${move(`M${m - 78} ${m}a78 30 0 1 1 156 0a78 30 0 1 1 -156 0`, d, 0, `<circle r="4.5" fill="${c[t]}"/>`)}</g>` })
-  }
+  s += `<ellipse cx="${m}" cy="${m}" rx="78" ry="30" fill="none" stroke="${c.b}" stroke-opacity=".6" transform="rotate(-28 ${m} ${m})"/><ellipse cx="${m}" cy="${m}" rx="78" ry="30" fill="none" stroke="${c.v}" stroke-opacity=".6" transform="rotate(32 ${m} ${m})"/>`
+  s += `<circle cx="${m}" cy="${m}" r="66" fill="url(#${p}core)" class="pu" style="animation-duration:4s"/><circle cx="${m}" cy="${m}" r="19" fill="${c.bg}" stroke="${c.g}" stroke-width="2"/><circle cx="${m}" cy="${m}" r="7" fill="${c.g}" class="pu"/>`
+  ;[[-28, 'b', 3.4], [32, 'v', 4.2]].forEach(([a, t, d]) => { s += `<g transform="rotate(${a} ${m} ${m})">${move(`M${m - 78} ${m}a78 30 0 1 1 156 0a78 30 0 1 1 -156 0`, d, 0, `<circle r="4.5" fill="${c[t]}"/>`)}</g>` })
   const ring = `M${m} ${m - r}a${r} ${r} 0 1 1 -.01 0`
   ;['g', 'b', 'v', 'a'].forEach((t, i) => { s += move(ring, 10, -i * 2.5, `<circle r="9" fill="${c[t]}" fill-opacity=".25"/><circle r="4" fill="${c[t]}"/>`) })
   ;[['RETRIEVE', 'g', 0, -r], ['REASON', 'b', r, 0], ['ACT', 'v', 0, r], ['VERIFY', 'a', -r, 0]].forEach(([l, t, dx, dy], i) => {
