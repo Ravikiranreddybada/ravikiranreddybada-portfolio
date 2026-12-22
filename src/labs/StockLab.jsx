@@ -42,7 +42,7 @@ export default function StockLab() {
   const empty = days.filter((d) => d.empty).length
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-start">
-      <div className="scene bg-sheet lg:sticky lg:top-24">
+      <div className="scene panel lg:sticky lg:top-24">
         <Scene days={days} safety={safety} reorder={reorder} />
         <Readouts items={[
           { label: 'units of safety stock', value: Math.round(safety) },

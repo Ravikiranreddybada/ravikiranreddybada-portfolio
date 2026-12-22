@@ -30,7 +30,7 @@ export default function ClientWork() {
       intro={`${experience.role} at ${experience.company}, ${experience.place}. ${experience.dates.replace(' - ', ' to ').toLowerCase().replace('jul', 'Jul')}.`}
     >
       <p className="mb-12 max-w-[64ch] text-lg">
-        Each project has a small working model that I wrote for this page. It uses made-up data and it is not client code. The code you see is the code that runs. Change a <mark className="bg-you px-1.5 font-semibold text-you-ink">yellow</mark> number and watch.
+        Each project has a small working model that I wrote for this page. It uses made-up data and it is not client code. The code you see is the code that runs. Change a <mark className="rounded bg-you px-1.5 font-semibold text-you-ink">amber</mark> number and watch.
       </p>
       <div className="grid gap-x-10 gap-y-20 lg:grid-cols-2 lg:gap-y-6">
         {experience.projects.map((p) => <Client key={p.id} project={p} />)}

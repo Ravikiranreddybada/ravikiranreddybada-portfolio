@@ -66,15 +66,15 @@ export default function ApproveLab() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-start">
-      <div ref={ref} className="scene bg-sheet lg:sticky lg:top-24">
+      <div ref={ref} className="scene panel lg:sticky lg:top-24">
         <form className="p-4 md:p-6" onSubmit={(e) => { e.preventDefault(); send(draft) }}>
           <label htmlFor="ask" className="mb-2 block font-bold">Send a request to the agent</label>
           <div className="flex">
-            <input id="ask" value={draft} maxLength={120} onChange={(e) => setDraft(e.target.value)} className="min-h-12 w-full min-w-0 border-2 border-you-ink bg-you px-4 font-medium text-you-ink" />
-            <button type="submit" className="btn btn-solid shrink-0">Send</button>
+            <input id="ask" value={draft} maxLength={120} onChange={(e) => setDraft(e.target.value)} className="min-h-12 w-full min-w-0 rounded-l-[0.625rem] bg-you px-4 font-medium text-you-ink" />
+            <button type="submit" className="btn btn-solid shrink-0 rounded-l-none">Send</button>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
-            {samples.map((s) => <button key={s} type="button" onClick={() => send(s)} className="min-h-11 border border-line px-3 text-left text-[0.9375rem] leading-tight hover:border-ink">{s}</button>)}
+            {samples.map((s) => <button key={s} type="button" onClick={() => send(s)} className="min-h-11 rounded-[0.625rem] border border-line px-3 text-left text-[0.9375rem] leading-tight transition-colors hover:border-run hover:text-run">{s}</button>)}
           </div>
         </form>
 
@@ -82,7 +82,7 @@ export default function ApproveLab() {
           {agentSteps.map(({ name, short }) => {
             const i = run.path.indexOf(name)
             const state = i < 0 || (run.result === 'stopped' && i > run.at) ? 'skipped' : i < run.at || (over && i === run.at) ? 'done' : i === run.at ? (waiting ? 'waits for you' : 'now') : 'next'
-            const look = { skipped: 'bg-bg text-mute', done: 'bg-ink text-bg', now: 'bg-run text-bg', 'waits for you': 'bg-you text-you-ink', next: 'bg-sheet' }[state]
+            const look = { skipped: 'bg-bg text-mute', done: 'bg-run-soft', now: 'bg-run text-bg', 'waits for you': 'bg-you text-you-ink', next: 'bg-sheet' }[state]
             return (
               <li key={name} className="flex">
                 <button type="button" onClick={() => setOpen(name)} aria-pressed={shown.name === name} className={`flex w-full flex-col p-3 text-left transition-colors duration-300 ${look}`}>

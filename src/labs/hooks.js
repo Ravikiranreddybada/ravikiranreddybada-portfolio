@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 const root = () => document.documentElement
-const BAR = { light: '#ebeaf2', dark: '#15131f' }
+const BAR = { light: '#f3f6fa', dark: '#0d1117' }
 
 // Theme and motion live on <html>. Every component reads that one place.
 function watchRoot(onChange) {

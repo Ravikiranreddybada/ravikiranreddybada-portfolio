@@ -5,12 +5,14 @@ import StockLab from '../labs/StockLab'
 import { Facts, Out, Points, Section, Stack } from './ui'
 
 const labs = {
-  kairos: { Lab: StockLab, lead: 'This small model shows the core trade-off: more safety stock, or more empty days. The data is made up.' },
-  sahay: { Lab: ApproveLab, lead: 'You are the person who approves. This is a simplified six-step version of the real agent, without an LLM.' },
+  kairos: { Lab: StockLab, lead: 'This small model shows the core trade-off: more safety stock, or more empty days. The data is made up.',
+    shot: 'The Kairos copilot answers which products to order. It marks 5 of 5 figures as traced to tools.', phone: [960, 770], caption: 'The real Kairos app: each figure in the answer traces to a tool.' },
+  sahay: { Lab: ApproveLab, lead: 'You are the person who approves. This is a simplified six-step version of the real agent, without an LLM.',
+    shot: 'The Sahay chat answers an order question. It names the live tool it called and has a verified stamp, 9 of 9 checks.', phone: [1060, 390], caption: 'The real Sahay app with demo data: the answer names its source and shows its checks.' },
 }
 
 function System({ project }) {
-  const { Lab, lead } = labs[project.id]
+  const { Lab, lead, shot, phone, caption } = labs[project.id]
   return (
     <Section id={project.id} title={project.name} intro={project.kind}>
       <div className="mb-10 grid gap-8 lg:grid-cols-2 lg:gap-x-16">
@@ -28,8 +30,19 @@ function System({ project }) {
       </div>
       <p className="mb-6 max-w-[64ch] text-lg">{lead}</p>
       <Lab />
-      <Points items={project.details} className="mt-10 grid gap-x-10 md:grid-cols-3" />
-      <Stack items={project.stack} />
+      <div className="mt-12 grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:items-center">
+        <figure>
+          <a href={project.live} target="_blank" rel="noreferrer" className="panel block transition-colors hover:border-run">
+            <picture>
+              <source media="(width < 40rem)" srcSet={`/shots/${project.id}-answer-phone.webp`} width={phone[0]} height={phone[1]} />
+              <img src={`/shots/${project.id}-answer.webp`} alt={shot} loading="lazy" width="1600" height="770" className="block h-auto w-full" />
+            </picture>
+          </a>
+          <figcaption className="mt-3 text-[0.9375rem] text-mute">{caption}</figcaption>
+        </figure>
+        <Points items={project.details} className="lg:pl-6 [&>li:first-child]:border-t-0" />
+      </div>
+      <div className="mt-8"><Stack items={project.stack} /></div>
     </Section>
   )
 }

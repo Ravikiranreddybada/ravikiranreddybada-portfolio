@@ -7,7 +7,7 @@
     <title>Bada Ravi Kiran Reddy | AI Engineer</title>
     <meta name="description" content="AI/ML engineer building agentic workflows, grounded AI agents, evaluation pipelines and decision-focused machine learning." />
     <link rel="canonical" href="https://ravikiranreddy.online/" />
-    <meta name="theme-color" content="#ebeaf2" />
+    <meta name="theme-color" content="#f3f6fa" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ravikiranreddy.online/" />
     <meta property="og:title" content="Bada Ravi Kiran Reddy | AI Engineer" />
@@ -29,14 +29,14 @@
       }
     </script>
     <script>
-      // Set theme before paint: saved choice, else light (the main design).
+      // Set theme before paint: saved choice, else the system setting, like GitHub.
       ;(function () {
         var t
         try { t = localStorage.getItem('theme') } catch (e) {}
-        if (t !== 'light' && t !== 'dark') t = 'light'
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         document.documentElement.dataset.theme = t
         document.documentElement.dataset.motion = 'on'
-        if (t === 'dark') document.querySelector('meta[name="theme-color"]').content = '#15131f'
+        if (t === 'dark') document.querySelector('meta[name="theme-color"]').content = '#0d1117'
       })()
     </script>
   </head>

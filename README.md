@@ -24,7 +24,7 @@ src/data/profile.js      all text and numbers
 
 - The site shows the real source of each model and also runs it. Vite loads the same file two times: as a module and as text. The line that runs lights up.
 - The models use made-up data. They are not client code.
-- Yellow always means "you can change this". Blue is data and links. Red is an alert.
+- Amber always means "you can change this". Blue is data and links. Red is an alert.
 - One file holds the facts, so the site and the GitHub profile always show the same numbers.
 - GitHub removes JavaScript and web fonts from a README. The cards use CSS and SMIL animation and carry a small font subset inside each SVG.
 - Reduced motion shows the result at once. Models stop when they are off screen.

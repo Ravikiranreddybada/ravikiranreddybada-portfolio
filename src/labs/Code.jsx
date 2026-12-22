@@ -69,7 +69,7 @@ export default function Code({ file, raw, dials, values, onChange, onReset, on, 
   }
   const lines = full ? all : all.slice(0, limit)
   return (
-    <figure className="flex flex-col bg-sheet">
+    <figure className="panel flex flex-col">
       <figcaption className="flex min-h-12 items-center justify-between gap-3 border-b border-line px-4 font-mono text-xs">
         <a className="link" href={`${REPO}/${file}`} target="_blank" rel="noreferrer">{file}</a>
         {onReset && <button type="button" onClick={onReset} className="inline-flex min-h-11 items-center gap-2 hover:text-run"><ArrowCounterClockwise size={15} weight="bold" />Reset</button>}

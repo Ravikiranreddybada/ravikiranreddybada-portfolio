@@ -3,36 +3,38 @@
 @import '@fontsource-variable/schibsted-grotesk';
 
 /* One job per colour:
-   --you   yellow  a value or choice that belongs to the visitor, always behind dark text
-   --run   blue    data, links and the line of code that runs now
+   --you   amber   a value or choice that belongs to the visitor, always behind dark text
+   --run   blue    data, links, main actions and the line of code that runs now
    --hot   red     an alert
-   Everything else is ink on paper. */
+   Everything else is ink on GitHub-like neutrals. */
 :root {
-  --bg: #ebeaf2;
-  --sheet: #f8f8fc;
-  --line: #c6c3d6;
-  --ink: #17142a;
-  --mute: #5a5672;
-  --you: #ffd21f;
-  --you-ink: #17142a;
-  --run: #3b2be0;
-  --run-soft: #dcd9fb;
-  --hot: #c9270f;
-  --block: #3b2be0;
-  --figure: #17142a;
+  --bg: #f3f6fa;
+  --sheet: #ffffff;
+  --line: #d0d8e2;
+  --ink: #12161d;
+  --mute: #566171;
+  --you: #ffb84d;
+  --you-ink: #12161d;
+  --run: #0a6cb0;
+  --run-soft: #dceefb;
+  --hot: #cf222e;
+  --block: #0b4a78;
+  --figure: #2b3a4d;
+  --glow: rgb(10 108 176 / 0.12);
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: #15131f;
-  --sheet: #1e1b2d;
-  --line: #3a3650;
-  --ink: #efedf8;
-  --mute: #a5a0bd;
-  --run: #a49cff;
-  --run-soft: #322c5e;
-  --hot: #ff8066;
-  --block: #3326b8;
-  --figure: #5d5789;
+  --bg: #0d1117;
+  --sheet: #151b25;
+  --line: #2b3340;
+  --ink: #f0f4f9;
+  --mute: #9ba7b6;
+  --run: #5cc4ff;
+  --run-soft: #14344b;
+  --hot: #ff7369;
+  --block: #0b3d63;
+  --figure: #4b5f78;
+  --glow: rgb(92 196 255 / 0.13);
   color-scheme: dark;
 }
 
@@ -66,16 +68,28 @@
 @layer components {
   .wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
 
+  /* One surface for every drawing, code file and table of numbers. */
+  .panel { background: var(--sheet); border: 1px solid var(--line); border-radius: 0.875rem; overflow: clip; }
+
+  /* Dot grid and soft light behind the first screen. */
+  .backdrop { position: relative; isolation: isolate; }
+  .backdrop::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(60rem 32rem at 78% 18%, var(--glow), transparent 70%), radial-gradient(circle, var(--line) 1px, transparent 1.5px) 0 0 / 26px 26px;
+    mask-image: linear-gradient(#000 55%, transparent);
+  }
+
   /* A value that the visitor can change. */
-  .dial { display: inline-flex; align-items: center; background: var(--you); color: var(--you-ink); font-weight: 700; vertical-align: middle; }
+  .dial { border-radius: 0.5rem; display: inline-flex; align-items: center; background: var(--you); color: var(--you-ink); font-weight: 700; vertical-align: middle; }
   .dial button { position: relative; display: grid; place-items: center; width: 2.25rem; height: 2rem; font-weight: 700; }
+  .dial button:first-child { border-radius: 0.5rem 0 0 0.5rem; }
+  .dial button:last-child { border-radius: 0 0.5rem 0.5rem 0; }
   .dial button::after { content: ''; position: absolute; inset: -6px 0; }
   .dial button:hover:not([aria-disabled='true']) { background: var(--you-ink); color: var(--you); }
   .dial button[aria-disabled='true'] { opacity: 0.35; cursor: not-allowed; }
   .dial-value { min-width: 2.75rem; padding-inline: 0.25rem; text-align: center; cursor: ew-resize; user-select: none; touch-action: pan-y; line-height: 2rem; }
-  .choice { background: var(--you); color: var(--you-ink); font-weight: 600; padding: 0.625rem 1rem; min-height: 2.75rem; }
-  .choice:hover { background: var(--you-ink); color: var(--you); }
-  [data-theme='dark'] .choice:hover { background: var(--ink); color: var(--bg); }
+  .choice { border-radius: 0.625rem; transition: background-color 0.15s, color 0.15s; background: var(--you); color: var(--you-ink); font-weight: 600; padding: 0.625rem 1rem; min-height: 2.75rem; }
+  .choice:hover { background: var(--ink); color: var(--bg); }
 
   .code { font-family: var(--font-mono); font-stretch: 75%; font-size: 0.8125rem; line-height: 1.75; }
   @media (width < 40rem) { .code { font-size: 0.75rem; } }
@@ -85,9 +99,10 @@
 
   .link { color: var(--run); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .link:hover { text-decoration-thickness: 4px; }
-  .btn { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3rem; padding: 0.625rem 1.25rem; border: 2px solid var(--ink); font-weight: 700; transition: background-color 0.15s, color 0.15s, transform 0.15s; }
-  .btn-solid, .btn:hover { background: var(--ink); color: var(--bg); }
-  .btn-solid:hover { background: var(--run); border-color: var(--run); }
+  .btn { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3rem; padding: 0.625rem 1.25rem; border: 1.5px solid var(--line); border-radius: 0.625rem; background: var(--sheet); font-weight: 700; transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s; }
+  .btn:hover { border-color: var(--run); color: var(--run); }
+  .btn-solid { background: var(--run); border-color: var(--run); color: var(--bg); }
+  .btn-solid:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
   .btn:active { transform: translateY(2px); }
 }
 

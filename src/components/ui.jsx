@@ -10,14 +10,14 @@ export function Section({ id, title, intro, children, className = '' }) {
   )
 }
 
-// Real project numbers. Ink only: nobody can change these.
+// Real project numbers. Blue is data. Amber is only for values that a visitor can change.
 export function Facts({ items }) {
   return (
-    <dl className="grid grid-cols-3 border-y-2 border-ink">
+    <dl className="panel grid grid-cols-3">
       {items.map((m) => (
-        <div key={m.label} className="flex flex-col-reverse justify-end border-l border-line px-3 py-4 first:border-l-0 first:pl-0">
+        <div key={m.label} className="flex flex-col-reverse justify-end border-l border-line px-3 py-4 first:border-l-0 sm:px-5">
           <dt className="mt-1 text-sm leading-tight text-mute">{m.label}</dt>
-          <dd className="text-[clamp(1.75rem,3.4vw,2.75rem)] font-extrabold leading-none tracking-[-0.04em]">{m.value}</dd>
+          <dd className="text-[clamp(1.75rem,3.4vw,2.75rem)] font-extrabold leading-none tracking-[-0.04em] text-run">{m.value}</dd>
         </div>
       ))}
     </dl>

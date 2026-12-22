@@ -11,7 +11,7 @@ export default function Proof() {
             <span className="text-[clamp(3.25rem,6vw,4.75rem)] font-extrabold leading-none tracking-[-0.05em]">{m.value}</span>
             <p className="text-lg leading-snug">{m.label}. <span className="text-mute">From {m.from}.</span></p>
             <div className="marks flex flex-wrap gap-1" aria-hidden="true">
-              {Array.from({ length: Number(m.value) }, (_, i) => <i key={i} className="size-3 bg-run" style={{ '--i': i }} />)}
+              {Array.from({ length: Number(m.value) }, (_, i) => <i key={i} className="size-3 rounded-[3px] bg-run" style={{ '--i': i }} />)}
             </div>
           </li>
         ))}

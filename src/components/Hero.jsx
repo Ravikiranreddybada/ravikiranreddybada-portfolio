@@ -12,6 +12,8 @@ const FONT = '800 100px "Schibsted Grotesk Variable"'
 const INTRO_MS = 1700
 const PUSH = 90 // pointer radius in pixels
 const EASE_MS = 110
+const SCAN_MS = 5200 // one pass of the light over the name
+const SCAN_WIDTH = 70
 const MAX_GAP_MS = 50 // longest time that one frame may count for
 const dials = {
   noise: { label: 'noise in percent', options: range(0, 100, 10) },
@@ -69,6 +71,7 @@ function NameField({ values }) {
       if (Math.abs(target - noise.current) < 0.4) noise.current = target
       ctx.clearRect(0, 0, width, height)
       const ease = motion ? 1 - Math.exp(-gap / EASE_MS) : 1
+      const scan = motion ? ((time % SCAN_MS) / SCAN_MS) * (width + height + SCAN_WIDTH * 4) - SCAN_WIDTH * 2 : -SCAN_WIDTH * 2
       dots.forEach((d, i) => {
         const goal = place(d.home, i, { noise: noise.current })
         const dx = goal.x - pointer.x, dy = goal.y - pointer.y, near = Math.hypot(dx, dy)
@@ -77,8 +80,9 @@ function NameField({ values }) {
         d.y += (goal.y + dy * push - d.y) * ease
         const wave = motion ? 0.84 + 0.12 * Math.sin(time / 700 + d.home.x / 60 + d.home.y / 90) : 0.86
         const away = Math.hypot(d.x - d.home.x, d.y - d.home.y) > dot
+        const lit = Math.abs(d.home.x + d.home.y - scan) < SCAN_WIDTH
         const s = dot * wave
-        ctx.fillStyle = away ? run : ink
+        ctx.fillStyle = away || lit ? run : ink
         ctx.fillRect(d.x - s / 2, d.y - s / 2, s, s)
       })
       if (motion && visible && !stopped) frame = requestAnimationFrame(draw)
@@ -114,7 +118,8 @@ function NameField({ values }) {
 export default function Hero() {
   const [p, setP] = useState(params)
   return (
-    <section id="top" className="wrap pb-12 pt-24 md:pt-28">
+    <section id="top" className="backdrop">
+      <div className="wrap pb-12 pt-24 md:pt-28">
       <NameField values={p} />
       <div className="mt-8 grid gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
         <div className="flex flex-col">
@@ -129,12 +134,13 @@ export default function Hero() {
         </div>
         <div>
           <Code file="noise.js" raw={raw} dials={dials} values={p} onChange={(k, v) => setP((old) => ({ ...old, [k]: v }))} onReset={() => setP(params)} />
-          <p className="bg-sheet px-4 pb-4 text-[0.9375rem]"><strong>Try this:</strong> this code draws my name. Raise <b>noise</b>, then bring it back to 0.</p>
+          <p className="mt-3 text-[0.9375rem]"><strong>Try this:</strong> this code draws my name. Raise <b>noise</b>, then bring it back to 0.</p>
         </div>
       </div>
-      <dl className="mt-14 grid gap-x-10 gap-y-6 border-t-2 border-ink pt-6 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="mt-14 grid gap-x-10 gap-y-6 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-4">
         {facts.map(([k, v]) => <div key={k}><dt className="text-mute">{k}</dt><dd className="mt-1 text-lg font-bold leading-snug">{v}</dd></div>)}
       </dl>
+      </div>
     </section>
   )
 }

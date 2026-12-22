@@ -88,7 +88,7 @@ export default function QueueLab() {
 
   return (
     <>
-      <div ref={ref} className="scene bg-sheet">
+      <div ref={ref} className="scene panel">
         <Scene state={state} desks={p.desks} />
         <Readouts items={[
           { label: 'people wait', value: state.ids.length },

@@ -27,7 +27,7 @@ export default function Contact() {
         <p className="mt-8 max-w-[50ch] text-xl">I am open to AI/ML, GenAI and forward-deployed engineering roles for the 2027 batch.</p>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
           <a href={`mailto:${person.email}`} className="break-all text-[clamp(1.25rem,3vw,2.25rem)] font-bold underline decoration-4 underline-offset-8 hover:no-underline">{person.email}</a>
-          <button type="button" onClick={copy} className="min-h-12 border-2 border-white px-5 font-bold hover:bg-white hover:text-block"><span aria-live="polite">{note}</span></button>
+          <button type="button" onClick={copy} className="min-h-12 rounded-[0.625rem] border-2 border-white px-5 font-bold hover:bg-white hover:text-block"><span aria-live="polite">{note}</span></button>
         </div>
         <div className="mt-24 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/40 pt-6">
           <span className="mr-auto">{person.name}</span>

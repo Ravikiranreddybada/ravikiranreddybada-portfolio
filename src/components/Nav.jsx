@@ -34,12 +34,12 @@ export default function Nav() {
   }, [open])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg/90 backdrop-blur-md">
       <nav aria-label="Main" className="wrap flex h-16 items-center justify-between gap-4">
         <a href="#top" className="py-2 text-lg font-extrabold tracking-tight">Ravi Kiran</a>
         <div className="hidden lg:flex">
           {items.map(([id, label]) => (
-            <a key={id} href={`#${id}`} aria-current={current === id ? 'true' : undefined} className="border-b-4 border-transparent px-4 pb-1 pt-2 hover:text-run aria-[current]:border-ink aria-[current]:font-bold">{label}</a>
+            <a key={id} href={`#${id}`} aria-current={current === id ? 'true' : undefined} className="border-b-4 border-transparent px-4 pb-1 pt-2 hover:text-run aria-[current]:border-run aria-[current]:font-bold">{label}</a>
           ))}
         </div>
         <div className="flex items-center">

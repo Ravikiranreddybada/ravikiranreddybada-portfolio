@@ -110,7 +110,7 @@ export default function EpisodeLab() {
 
   return (
     <>
-      <div ref={ref} className={`scene bg-sheet ${visible ? '' : 'idle'}`}>
+      <div ref={ref} className={`scene panel ${visible ? '' : 'idle'}`}>
         <Scene frames={frames} p={p} />
         <Readouts items={[
           { label: 'bad frames', value: frames.filter((f) => isBad(f.status)).length },
