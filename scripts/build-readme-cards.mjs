@@ -109,13 +109,13 @@ function hero(c, narrow) {
   return [w, h, s + beam('h', w, h)]
 }
 
-function projectCard(c, p, tone, tone2, kicker, title, scene, metrics, items, stack, footer) {
+function projectCard(c, p, tone, tone2, title, subtitle, scene, metrics, items, stack, footer) {
   const h = 566
   let s = frame(c, p, HALF, h, tone, tone2)
   s += scenes[scene](c, `${p}s`).replace(/^/, '<g transform="translate(0 6)">') + '</g>'
   s += `<path d="M20 232H395" stroke="${c.line}"/>` + move('M20 232H395', 5, 0, `<rect x="-18" y="-1" width="36" height="2" fill="${tone}"/>`)
-  s += `<circle cx="26" cy="257" r="4" fill="${tone}" class="pu"/>` + T(38, 261.5, kicker, 12.5, tone, 'fm')
-  s += T(20, 291, title, 20.5, c.ink, 'fd', 'letter-spacing="-.3"')
+  s += T(20, 265, title, 21, c.ink, 'fd', 'letter-spacing="-.3"')
+  s += `<circle cx="25" cy="285.5" r="4" fill="${tone}" class="pu"/>` + T(36, 290, subtitle, 13, tone, 'fm')
   metrics.forEach((m, i) => {
     const x = 20 + i * 127
     s += R(x, 308, 121, 74, 10, tone, 'fill-opacity=".07"') + `<rect x="${x}" y="380" width="121" height="2" fill="${tone}" fill-opacity=".8" class="ba" style="transform-origin:0 50%;animation:none"/>`
@@ -263,7 +263,7 @@ for (const [theme, c] of Object.entries(themes)) {
     for (const [id, text, tone] of [['production', 'Production work', 'g'], ['systems', 'Systems I built', 'v'], ['activity', 'GitHub activity', 'b']]) add(`h-${id}${suffix}`, text, heading(c, narrow, text, tone))
   }
   for (const p of experience.projects) add(p.id, p.client, projectCard(c, p.id, c[p.tone], c.v, p.client, p.name, p.scene, p.metrics, p.cards, p.stack.slice(0, 5), `${experience.company}, ${experience.dates.split(' - ')[0]} to now`))
-  for (const p of work) add(p.id, p.name, projectCard(c, p.id, c[p.tone], c.g, p.kind, p.name, p.scene, p.metrics, p.id === 'kairos' ? ['Six forecasting candidates, one promotion gate', 'Monte Carlo supply twin and approval ledger', 'Copilot checks every number against its source'] : ['Multilingual emergency rules, no LLM needed', 'A person confirms before every write', '78 golden and 24 held-out evaluation cases'], p.stack.slice(0, 5), p.id === 'kairos' ? 'Metrics: synthetic benchmark' : 'Designed to serve 1 lakh users daily'))
+  for (const p of work) add(p.id, p.name, projectCard(c, p.id, c[p.tone], c.g, p.name, p.kind, p.scene, p.metrics, p.id === 'kairos' ? ['Six forecasting candidates, one promotion gate', 'Monte Carlo supply twin and approval ledger', 'Copilot checks every number against its source'] : ['Multilingual emergency rules, no LLM needed', 'A person confirms before every write', '78 golden and 24 held-out evaluation cases'], p.stack.slice(0, 5), p.id === 'kairos' ? 'Metrics: synthetic benchmark' : 'Designed to serve 1 lakh users daily'))
   ;[['portfolio', 'Portfolio', 'globe', 'g'], ['linkedin', 'LinkedIn', 'li', 'b'], ['email', 'Email me', 'mail', 'a'], ['repos', 'Projects', 'gh', 'v']].forEach(([id, l, ic, t], i) => add(`btn-${id}`, l, button(c, l, ic, c[t], i)))
 }
 await Promise.all(jobs)
