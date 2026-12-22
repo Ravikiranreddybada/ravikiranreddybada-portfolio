@@ -8,17 +8,17 @@ import subsetFont from 'subset-font'
 import { experience, person, proof, skills, work, achievements, education } from '../src/data/profile.js'
 import { R, T, loop, move, sceneCss, scenes } from './scenes.js'
 
-const VERSION = 'v7' // Change when card art changes, so GitHub's image cache cannot serve old art.
+const VERSION = 'v8' // Change when card art changes, so GitHub's image cache cannot serve old art.
 const WIDE = 846
 const NARROW = 420
 const HALF = 415
 const out = path.resolve(process.argv[2] ?? '../github-profile/assets')
 
-// Neutral surfaces close to GitHub's own. Green leads. The other colours have one job each:
-// g = main green, v = second data series (mint or deep green), b = a person must act, r = alerts only.
+// Neutral surfaces close to GitHub's own. Each project has its own accent colour:
+// g = main colour and airport (blue), b = Airtel (amber), v = Kairos (violet), a = Sahay (pink), r = alerts only.
 const themes = {
-  dark: { bg: '#0d1117', bg2: '#11161e', panel: '#171d27', line: '#2b3340', ink: '#f0f4f9', mute: '#9ba7b6', g: '#3fd07a', v: '#b5f0c9', b: '#f2b84b', r: '#ff6257', on: '#0d1117' },
-  light: { bg: '#ffffff', bg2: '#f7f9fb', panel: '#ffffff', line: '#d5dbe3', ink: '#12161d', mute: '#566171', g: '#12813f', v: '#0b4f3a', b: '#9a5b00', r: '#cf222e', on: '#ffffff' },
+  dark: { bg: '#0d1117', bg2: '#11161e', panel: '#171d27', line: '#2b3340', ink: '#f0f4f9', mute: '#9ba7b6', g: '#5cc4ff', b: '#ffb84d', v: '#b99bff', a: '#ff8fb8', r: '#ff6257', on: '#0d1117' },
+  light: { bg: '#ffffff', bg2: '#f7f9fb', panel: '#ffffff', line: '#d5dbe3', ink: '#12161d', mute: '#566171', g: '#0a6cb0', b: '#9a5200', v: '#6b3fd1', a: '#b8225f', r: '#cf222e', on: '#ffffff' },
 }
 
 const cardCss = `
@@ -101,7 +101,7 @@ function hero(c, narrow) {
     const cy = 306
     s += `<path d="M${x} ${cy}H420" stroke="${c.line}"/>`
     let cx = x
-    for (const l of ['Airports', 'Fleets', 'Supply chain', 'Healthcare']) { const cw = chipW(l) + 14; s += R(cx, cy + 20, cw, 28, 8, c.panel, `stroke="${c.line}"`) + `<circle cx="${cx + 14}" cy="${cy + 34}" r="4" fill="${c.g}"/>` + T(cx + 25, cy + 38, l, 11.5, c.ink, 'fm'); cx += cw + 8 }
+    for (const [l, t] of [['Airports', 'g'], ['Fleets', 'b'], ['Supply chain', 'v'], ['Healthcare', 'a']]) { const cw = chipW(l) + 14; s += R(cx, cy + 20, cw, 28, 8, c.panel, `stroke="${c.line}"`) + `<circle cx="${cx + 14}" cy="${cy + 34}" r="4" fill="${c[t]}"/>` + T(cx + 25, cy + 38, l, 11.5, c.ink, 'fm'); cx += cw + 8 }
   } else s += T(x, ry + 28, 'Intern at BLP Industry.AI, Bengaluru', 14.5, c.mute)
   s += `<g transform="translate(${narrow ? 30 : 462} ${narrow ? 278 : 10}) scale(${narrow ? 0.95 : 1})">${loop(c, 'l')}</g>`
   return [w, h, s + beam('h', w, h)]
@@ -132,7 +132,7 @@ function projectCard(c, p, tone, title, subtitle, scene, metrics, items, stack, 
 function proofCard(c, narrow) {
   const w = narrow ? NARROW : WIDE, cw = narrow ? 182 : 190, ch = 182, h = narrow ? 488 : 278
   let s = frame(c, 'p', w, h, c.g, c.v) + T(26, 42, 'Measured before it ships', 22, c.ink, 'fd') + T(26, 64, 'One mark is one tool, one case, one run or one test', 13, c.mute)
-  const tones = { Kairos: c.v, Sahay: c.g }
+  const tones = { Kairos: c.v, Sahay: c.a }
   proof.forEach((m, i) => {
     const x = (narrow ? 22 : 26) + (narrow ? i % 2 : i) * (cw + (narrow ? 12 : 11.5)), y = 82 + (narrow ? Math.floor(i / 2) * (ch + 12) : 0), t = tones[m.from]
     s += R(x, y, cw, ch, 8, c.panel, `stroke="${c.line}"`) + T(x + 14, y + 44, m.value, 36, c.ink, 'fd', 'letter-spacing="-1"') + T(x + cw - 14, y + 30, m.from, 11.5, t, 'fm', 'text-anchor="end"')
@@ -243,8 +243,8 @@ for (const [theme, c] of Object.entries(themes)) {
     add(`facts${suffix}`, 'About Ravi', facts(c, narrow))
     add(`footer${suffix}`, 'Contact', footer(c, narrow))
   }
-  for (const p of experience.projects) add(p.id, p.client, projectCard(c, p.id, c.g, p.client, p.name, p.scene, p.metrics, p.cards, p.stack.slice(0, 5), `${experience.company}, ${experience.dates.split(' - ')[0]} to now`))
-  for (const p of work) add(p.id, p.name, projectCard(c, p.id, c.g, p.name, p.kind, p.scene, p.metrics, p.id === 'kairos' ? ['Six forecasting candidates, one promotion gate', 'Monte Carlo supply twin and approval ledger', 'Copilot checks every number against its source'] : ['Multilingual emergency rules, no LLM needed', 'A person confirms before every write', '78 golden and 24 held-out evaluation cases'], p.stack.slice(0, 5), p.id === 'kairos' ? 'Metrics: synthetic benchmark' : 'Designed to serve 1 lakh users daily'))
+  for (const p of experience.projects) add(p.id, p.client, projectCard(c, p.id, c[p.tone], p.client, p.name, p.scene, p.metrics, p.cards, p.stack.slice(0, 5), `${experience.company}, ${experience.dates.split(' - ')[0]} to now`))
+  for (const p of work) add(p.id, p.name, projectCard(c, p.id, c[p.tone], p.name, p.kind, p.scene, p.metrics, p.id === 'kairos' ? ['Six forecasting candidates, one promotion gate', 'Monte Carlo supply twin and approval ledger', 'Copilot checks every number against its source'] : ['Multilingual emergency rules, no LLM needed', 'A person confirms before every write', '78 golden and 24 held-out evaluation cases'], p.stack.slice(0, 5), p.id === 'kairos' ? 'Metrics: synthetic benchmark' : 'Designed to serve 1 lakh users daily'))
   ;[['portfolio', 'Portfolio', 'globe', 'g'], ['linkedin', 'LinkedIn', 'li', 'g'], ['email', 'Email me', 'mail', 'g'], ['repos', 'Projects', 'gh', 'g']].forEach(([id, l, ic, t], i) => add(`btn-${id}`, l, button(c, l, ic, c[t], i)))
 }
 await Promise.all(jobs)

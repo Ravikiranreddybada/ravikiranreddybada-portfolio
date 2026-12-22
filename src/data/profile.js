@@ -30,7 +30,7 @@ export const experience = {
   company: 'BLP Industry.AI', role: 'AI/ML Engineering Intern', place: 'Bengaluru, India', dates: 'Jul 2026 - Present',
   projects: [
     {
-      id: 'bial', scene: 'airport', client: 'Bengaluru International Airport', name: 'Real-time terminal analytics',
+      id: 'bial', scene: 'airport', tone: 'g', client: 'Bengaluru International Airport', name: 'Real-time terminal analytics',
       summary: 'Camera video becomes live occupancy, queue and wait-time data for terminal operations.',
       metrics: [
         { value: '113', label: 'airport cameras' },
@@ -51,7 +51,7 @@ export const experience = {
       stack: ['Python', 'FastAPI', 'Kafka', 'TimescaleDB', 'DeepStream', 'YOLO', 'MongoDB', 'Docker'],
     },
     {
-      id: 'airtel', scene: 'fleet', client: 'Airtel', name: 'Fleet and driver monitoring',
+      id: 'airtel', scene: 'fleet', tone: 'b', client: 'Airtel', name: 'Fleet and driver monitoring',
       summary: 'Camera and GPS data become scoped vehicle views, trip replay and one clear alert per violation.',
       metrics: [
         { value: '350', label: 'labeled eval photos' },
@@ -76,7 +76,7 @@ export const experience = {
 
 export const work = [
   {
-    id: 'kairos', scene: 'forecast', name: 'Kairos', kind: 'Supply-chain decision intelligence',
+    id: 'kairos', scene: 'forecast', tone: 'v', name: 'Kairos', kind: 'Supply-chain decision intelligence',
     blurb: 'Demand forecasts become inventory policy, stress-tested decisions and grounded answers for planners.',
     metrics: [
       { value: '0.324', label: 'WAPE vs 0.53 naive' },
@@ -93,7 +93,7 @@ export const work = [
     github: 'https://github.com/Ravikiranreddybada/kairos', live: 'https://kairos-web-mu.vercel.app',
   },
   {
-    id: 'sahay', scene: 'care', name: 'Sahay', kind: 'Grounded healthcare assistant',
+    id: 'sahay', scene: 'care', tone: 'a', name: 'Sahay', kind: 'Grounded healthcare assistant',
     blurb: 'A care assistant for orders, reports, claims and family records. Every write waits for a person.',
     metrics: [
       { value: '22', label: 'agent tools' },
@@ -112,12 +112,12 @@ export const work = [
 ]
 
 export const agentSteps = [
-  { name: 'GUARD', short: 'block bad input', title: 'Stop bad input first', text: 'The guard checks each message for prompt injection and private data. In Sahay, emergency rules in English, Hinglish and Devanagari need no LLM. A model check can only raise the urgency.' },
-  { name: 'PLAN', short: 'route and pick tools', title: 'Choose the path and the tools', text: 'A LangGraph router classifies the request and selects typed tools. Loops have a limit, so the agent cannot run without end.' },
-  { name: 'CONFIRM', short: 'person approves writes', title: 'A person approves every write', text: 'The graph stops before an action that changes data. It continues only after the user confirms, and an idempotency key prevents a double action.' },
-  { name: 'ACT', short: 'typed MCP tools', title: 'Call typed tools', text: 'Sahay serves 22 tools from 5 authenticated MCP servers. The server adds the user ID, so one user cannot read the data of another user.' },
-  { name: 'VERIFY', short: 'check every number', title: 'Check the answer against its source', text: 'In Kairos, a verifier traces every figure to a tool call and a model run. Sahay scores each answer on 9 criteria, such as fake citations and invented numbers. An answer that fails is written again.' },
-  { name: 'ANSWER', short: 'with its evidence', title: 'Reply with the evidence', text: 'The user gets the answer together with the evidence behind it. If every model is down, Sahay still returns a safe fallback reply.' },
+  { name: 'GUARD', tone: 'r', short: 'block bad input', title: 'Stop bad input first', text: 'The guard checks each message for prompt injection and private data. In Sahay, emergency rules in English, Hinglish and Devanagari need no LLM. A model check can only raise the urgency.' },
+  { name: 'PLAN', tone: 'b', short: 'route and pick tools', title: 'Choose the path and the tools', text: 'A LangGraph router classifies the request and selects typed tools. Loops have a limit, so the agent cannot run without end.' },
+  { name: 'CONFIRM', tone: 'a', short: 'person approves writes', title: 'A person approves every write', text: 'The graph stops before an action that changes data. It continues only after the user confirms, and an idempotency key prevents a double action.' },
+  { name: 'ACT', tone: 'v', short: 'typed MCP tools', title: 'Call typed tools', text: 'Sahay serves 22 tools from 5 authenticated MCP servers. The server adds the user ID, so one user cannot read the data of another user.' },
+  { name: 'VERIFY', tone: 'g', short: 'check every number', title: 'Check the answer against its source', text: 'In Kairos, a verifier traces every figure to a tool call and a model run. Sahay scores each answer on 9 criteria, such as fake citations and invented numbers. An answer that fails is written again.' },
+  { name: 'ANSWER', tone: 'g', short: 'with its evidence', title: 'Reply with the evidence', text: 'The user gets the answer together with the evidence behind it. If every model is down, Sahay still returns a safe fallback reply.' },
 ]
 
 export const skills = [

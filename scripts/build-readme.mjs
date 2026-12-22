@@ -4,7 +4,7 @@ import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { experience, person, work } from '../src/data/profile.js'
 
-const V = 'v7'
+const V = 'v8'
 const RAW = 'https://raw.githubusercontent.com/Ravikiranreddybada/ravikiranreddybada-portfolio/output'
 const out = path.resolve(process.argv[2] ?? '../github-profile/README.md')
 
