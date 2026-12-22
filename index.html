@@ -7,7 +7,7 @@
     <title>Bada Ravi Kiran Reddy | AI Engineer</title>
     <meta name="description" content="AI/ML engineer building agentic workflows, grounded AI agents, evaluation pipelines and decision-focused machine learning." />
     <link rel="canonical" href="https://ravikiranreddy.online/" />
-    <meta name="theme-color" content="#0c0d0f" />
+    <meta name="theme-color" content="#0a100d" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ravikiranreddy.online/" />
     <meta property="og:title" content="Bada Ravi Kiran Reddy | AI Engineer" />
@@ -28,12 +28,12 @@
       }
     </script>
     <script>
-      // Set theme before paint: saved choice, else system preference.
+      // Set theme before paint: saved choice, else dark (the main design).
       ;(function () {
         var t
         try { t = localStorage.getItem('theme') } catch (e) {}
-        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
-        document.documentElement.dataset.theme = t
+        if (t !== 'light' && t !== 'dark') t = 'dark'
+        document.documentElement.dataset.theme = t; if (t === 'light') document.querySelector('meta[name="theme-color"]').content = '#f6faf7'
       })()
     </script>
   </head>

@@ -1,36 +1,22 @@
 import { ArrowUpRight } from '@phosphor-icons/react'
 import { person } from '../data/profile'
-import { Reveal, Section } from './ui'
+import { LinkButton, Panel, Reveal, Section } from './ui'
+import { useTheme } from './motion-utils'
+
+const RAW = 'https://raw.githubusercontent.com/Ravikiranreddybada/ravikiranreddybada-portfolio/output'
 
 export default function Contributions() {
+  const suffix = useTheme() === 'dark' ? '-dark' : ''
   return (
-    <Section title="GitHub contributions">
+    <Section id="activity" title="GitHub activity">
       <Reveal>
-        <a
-          href={person.links.github}
-          target="_blank"
-          rel="noreferrer"
-          className="group block overflow-hidden rounded-[20px] border border-line bg-surface p-4 shadow-[var(--shadow)] md:p-6"
-          aria-label="View Ravi Kiran's GitHub contribution activity"
-        >
-          <div className="overflow-x-auto">
-            <picture>
-              <source media="(prefers-color-scheme: dark)" srcSet="https://raw.githubusercontent.com/Ravikiranreddybada/ravikiranreddybada-portfolio/output/snake-dark.svg" />
-              <img
-                src="https://raw.githubusercontent.com/Ravikiranreddybada/ravikiranreddybada-portfolio/output/snake.svg"
-                alt="Animated snake eating Ravi Kiran Reddy's GitHub contributions over the past year"
-                width="900"
-                height="180"
-                loading="lazy"
-                className="min-w-[663px] w-full"
-              />
-            </picture>
+        <Panel tone="g" tone2="v" className="p-4 md:p-8">
+          <div className="overflow-x-auto" tabIndex={0} role="group" aria-label="Contribution graph. Scroll sideways on small screens.">
+            <img src={`${RAW}/snake${suffix}.svg`} alt="Animated snake eating a year of GitHub contributions" width="754" height="140" loading="lazy" className="h-auto w-full min-w-[660px]" />
           </div>
-          <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors group-hover:text-ink">
-            View contributions on GitHub
-            <ArrowUpRight size={15} weight="bold" />
-          </span>
-        </a>
+          <img src={`${RAW}/skyline${suffix}.svg`} alt="3D skyline of a year of GitHub contributions" loading="lazy" width="860" height="600" className="mx-auto mt-6 h-auto w-full max-w-[880px]" />
+          <div className="mt-4"><LinkButton href={person.links.github} icon={ArrowUpRight}>Open my GitHub</LinkButton></div>
+        </Panel>
       </Reveal>
     </Section>
   )

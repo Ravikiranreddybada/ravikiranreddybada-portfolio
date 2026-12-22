@@ -1,30 +1,32 @@
 import Nav from './components/Nav'
 import Hero from './components/Hero'
+import Production from './components/Production'
+import Systems from './components/Systems'
+import Agents from './components/Agents'
 import Proof from './components/Proof'
-import Experience from './components/Experience'
-import Work from './components/Work'
+import Toolbelt from './components/Toolbelt'
 import Contributions from './components/Contributions'
-import Skills from './components/Skills'
 import About from './components/About'
 import Contact from './components/Contact'
+import { sceneCss } from './scenes/scenes'
 
 export default function App() {
   return (
-    <div className="grain">
-      <a href="#experience" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink">
-        Skip to content
-      </a>
+    <>
+      <style>{sceneCss}</style>
+      <a href="#production" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-xl focus:bg-g focus:px-4 focus:py-2 focus:text-on">Skip to content</a>
       <Nav />
       <main>
         <Hero />
+        <Production />
+        <Systems />
+        <Agents />
         <Proof />
-        <Work />
-        <Experience />
+        <Toolbelt />
         <Contributions />
-        <Skills />
         <About />
       </main>
       <Contact />
-    </div>
+    </>
   )
 }

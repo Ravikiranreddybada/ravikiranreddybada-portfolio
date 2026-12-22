@@ -1,34 +1,39 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/archivo/standard.css';
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-/* Cold technical neutrals with one cobalt accent. */
+/* The same colours as the GitHub profile cards (scripts/build-readme-cards.mjs). */
 :root {
-  --bg: #f3f6f8;
-  --surface: #ffffff;
-  --surface-2: #e8edf2;
-  --ink: #121820;
-  --muted: #566171;
-  --line: rgb(18 24 32 / 0.11);
-  --accent: #1457d9;
-  --accent-ink: #f7f9fc;
-  --accent-soft: rgb(20 87 217 / 0.1);
-  --shadow: 0 1px 0 rgb(255 255 255 / 0.75) inset, 0 24px 60px -38px rgb(23 56 110 / 0.42);
+  --bg: #f6faf7;
+  --bg2: #eaf5f1;
+  --panel: #ffffff;
+  --line: #d5e0da;
+  --ink: #0d1a14;
+  --mute: #52645b;
+  --g: #15803d;
+  --b: #1d5fd6;
+  --v: #7c3aed;
+  --a: #b45309;
+  --r: #e11d48;
+  --on: #ffffff;
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: #0b0f15;
-  --surface: #121821;
-  --surface-2: #19212c;
-  --ink: #edf2f7;
-  --muted: #98a5b5;
-  --line: rgb(237 242 247 / 0.1);
-  --accent: #71a2ff;
-  --accent-ink: #07101f;
-  --accent-soft: rgb(113 162 255 / 0.11);
-  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -30px rgb(0 0 0 / 0.7);
+  --bg: #0a100d;
+  --bg2: #0c1a1c;
+  --panel: #111a16;
+  --line: #22312a;
+  --ink: #f1f7f3;
+  --mute: #93a69d;
+  --g: #4ade80;
+  --b: #60a5fa;
+  --v: #b794ff;
+  --a: #fbbf24;
+  --r: #fb7185;
+  --on: #0a100d;
   color-scheme: dark;
 }
 
@@ -36,20 +41,18 @@
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
   --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
+  --color-panel: var(--panel);
   --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-g: var(--g);
+  --color-b: var(--b);
+  --color-v: var(--v);
+  --color-a: var(--a);
+  --color-on: var(--on);
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
-}
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body {
   background: var(--bg);
   color: var(--ink);
@@ -58,78 +61,102 @@ body {
   text-rendering: optimizeLegibility;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
-::selection {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
+::selection { background: var(--g); color: var(--on); }
+:focus-visible { outline: 2px solid var(--g); outline-offset: 3px; }
 
-/* Grain: fixed, non-interactive layer only. */
-.grain::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+.display { font-family: 'Archivo Variable', sans-serif; font-weight: 800; font-stretch: 118%; letter-spacing: -0.03em; }
 
-/* Dot field behind the hero, faded at the edges. */
-.dot-field {
-  background-image: radial-gradient(var(--line) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 30%, transparent 75%);
-}
+/* Off-screen scenes stop, so only visible art uses the CPU. */
+.scene-paused * { animation-play-state: paused !important; }
 
-/* Spotlight border: follows pointer via --mx / --my set in JS (no React state). */
-.spotlight {
+/* The pause button in the header stops all continuous motion. */
+[data-motion='off'] *, [data-motion='off'] *::before, [data-motion='off'] *::after { animation-play-state: paused !important; }
+[data-motion='off'] .role { animation: none; }
+[data-motion='off'] .role:first-child { opacity: 1; }
+
+/* Panel: a light runs around the edge, and a glow follows the pointer. */
+@property --turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes turn { to { --turn: 360deg; } }
+.panel {
   position: relative;
   isolation: isolate;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--bg), var(--bg2));
 }
-.spotlight::before {
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--turn), transparent 0 72%, var(--tone, var(--g)) 88%, var(--tone2, var(--b)) 96%, transparent);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: turn 7s linear infinite;
+  pointer-events: none;
+}
+.panel::after {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: -1;
   border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--accent), transparent 45%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--tone, var(--g)) 16%, transparent), transparent 70%);
   opacity: 0;
   transition: opacity 0.4s ease;
   pointer-events: none;
-  z-index: 1;
 }
-.spotlight:hover::before {
-  opacity: 0.8;
+.panel:hover::after { opacity: 1; }
+
+.hero-bg {
+  background:
+    radial-gradient(520px circle at var(--mx, 72%) var(--my, 40%), color-mix(in srgb, var(--g) 15%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--mute) 32%, transparent) 1px, transparent 1px) 0 0 / 24px 24px;
+  mask-image: linear-gradient(#000 70%, transparent);
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
+/* A colour band moves through the name. */
+.shine {
+  background: linear-gradient(100deg, var(--ink) 40%, var(--g) 48%, var(--b) 54%, var(--ink) 62%) 0 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 7s ease-in-out infinite;
 }
-.marquee-track {
-  animation: marquee 48s linear infinite;
+@keyframes shine { 0%, 12% { background-position: 100% 0; } 82%, 100% { background-position: 0 0; } }
+
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, currentColor 26%, transparent), transparent);
+  animation: sweep 4.5s ease-in-out infinite;
 }
-@keyframes pulse-ring {
-  0% { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(2.4); opacity: 0; }
-}
-.pulse-ring {
-  animation: pulse-ring 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
+@keyframes sweep { 0%, 25% { transform: translateX(-120%); } 80%, 100% { transform: translateX(340%); } }
+
+.role { grid-area: 1 / 1; opacity: 0; animation: role 12s infinite; }
+@keyframes role { 0% { opacity: 0; transform: translateY(14px); } 3%, 22% { opacity: 1; transform: none; } 25%, 100% { opacity: 0; transform: translateY(-14px); } }
+
+.marquee { animation: marquee var(--time, 40s) linear infinite; }
+.marquee-row:hover .marquee { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-row { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+
+.pulse-line { position: relative; height: 2px; background: var(--line); overflow: hidden; }
+.pulse-line::after { content: ''; position: absolute; inset: 0; width: 56px; background: var(--tone, var(--g)); animation: run 3.4s linear infinite; }
+@keyframes run { from { left: -56px; } to { left: 100%; } }
+
+.wave { animation: marquee var(--time) linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee-track, .pulse-ring { animation: none; }
+  *, *::before, *::after { animation: none !important; }
+  .role:first-child { opacity: 1; }
+  .btn-shine::after { display: none; }
+  .marquee-row { mask-image: none; }
+  .marquee { width: auto; flex-wrap: wrap; row-gap: 0.75rem; padding-inline: 1.5rem; }
+  .marquee > [aria-hidden='true'] { display: none; }
+  .shine { background-position: 100% 0; }
 }
-
-.no-scrollbar { scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
