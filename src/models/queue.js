@@ -1,6 +1,6 @@
 export const params = {
   desks: 6, // open now
-  arrivals: 6, // each minute
+  arrivals: 6, // on average
 }
 
 const ROOM = 48 // people that fit

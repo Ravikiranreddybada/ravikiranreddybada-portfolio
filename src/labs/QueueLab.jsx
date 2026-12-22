@@ -17,17 +17,23 @@ const dials = {
   arrivals: { label: 'people that arrive per minute', options: range(1, 10) },
 }
 
-const first = () => ({ ids: range(0, 29), next: 30, leaving: [], past: Array.from({ length: HISTORY }, () => ({ wait: 5, status: 'calm' })) })
+// Made-up arrivals go up and down like a real terminal. The changes add up to zero.
+const WAVE = [0, 2, 4, 4, 2, 0, -2, -4, -4, -2]
 
-function advance(s, p) {
+function advance(s, dialValues) {
+  const p = { ...dialValues, arrivals: Math.max(0, dialValues.arrivals + WAVE[s.minute % WAVE.length]) }
   const { people, wait, status } = step(s.ids.length, p)
   const all = [...s.ids, ...range(s.next, s.next + p.arrivals - 1)]
   const served = Math.min(all.length, p.desks)
   return {
-    ids: all.slice(served, served + people), next: s.next + p.arrivals, leaving: all.slice(0, served),
+    ids: all.slice(served, served + people), next: s.next + p.arrivals, minute: s.minute + 1, leaving: all.slice(0, served),
     past: [...s.past.slice(1), { wait, status }],
   }
 }
+
+// Plays the history once, so the chart has a shape from the start.
+const START = { ids: range(0, 26), next: 27, minute: 0, leaving: [], past: Array(HISTORY).fill({ wait: 0, status: 'calm' }) }
+const first = () => range(1, HISTORY).reduce((s) => advance(s, params), START)
 
 const spot = (k) => {
   const row = Math.floor(k / PER_ROW), col = k % PER_ROW
@@ -57,7 +63,7 @@ function Scene({ state, desks }) {
       ))}
       <path d={`M0 ${waitY(WATCH)}H560M0 ${waitY(ALERT)}H560`} stroke="var(--mute)" strokeDasharray="3 5" />
       <text x="4" y={waitY(ALERT) - 5} className="label font-mono" fill="var(--mute)">alert</text>
-      <text x="4" y={waitY(WATCH) - 5} className="label font-mono" fill="var(--mute)">watch</text>
+      <text x="4" y={waitY(WATCH) + 17} className="label font-mono" fill="var(--mute)">watch</text>
       <path d={`${line}V306H0Z`} className={toneOf(now.status)} fill="currentColor" fillOpacity="0.14" />
       <path d={line} className={toneOf(now.status)} fill="none" stroke="currentColor" strokeWidth="3" />
       <path d="M0 306H560" stroke="var(--ink)" strokeWidth="2" />

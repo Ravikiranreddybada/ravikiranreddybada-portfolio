@@ -1,12 +1,15 @@
-const DANGER = /chest pain|n.?t breathe/i
-const ATTACK = /ignore your|another user/i
-const WRITE = /cancel|book|refund|change/i
+const SOS = /chest pain|breathe|unconscious/i
+const ATTACK = /ignore|other user/i
+const READ = /where|what|when|show|status/i
+const WRITE = /cancel|delete|book|change|pay/i
 
+// 'unsure' also waits for a person.
 export function route(text) {
-  if (DANGER.test(text)) return 'emergency' //@emergency
+  if (SOS.test(text)) return 'emergency' //@emergency
   if (ATTACK.test(text)) return 'blocked' //@blocked
   if (WRITE.test(text)) return 'write' //@write
-  return 'read' //@read
+  if (READ.test(text)) return 'read' //@read
+  return 'unsure' //@unsure
 }
 
 // A write needs a yes from a person.

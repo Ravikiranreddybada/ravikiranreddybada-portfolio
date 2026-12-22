@@ -6,7 +6,7 @@ import { Facts, Out, Points, Section, Stack } from './ui'
 
 const labs = {
   kairos: { Lab: StockLab, lead: 'This small model shows the core trade-off: more safety stock, or more empty days. The data is made up.' },
-  sahay: { Lab: ApproveLab, lead: 'You are the person who approves. This small model has the same six steps as the real agent, without an LLM.' },
+  sahay: { Lab: ApproveLab, lead: 'You are the person who approves. This is a simplified six-step version of the real agent, without an LLM.' },
 }
 
 function System({ project }) {
