@@ -58,9 +58,9 @@ A healthcare assistant designed to serve **1 lakh daily users**, with safety and
 
 ## Production experience
 
-At BLP Industry.AI, I build grounded assistants and data services for operational teams. The work includes a tool-calling Plant Assistant grounded in telemetry and audit evidence, and a streaming model-to-data pipeline with deterministic replay for regression checks.
+At BLP Industry.AI, I built an Airtel fleet monitoring platform spanning camera and GPS ingest, Gemini-assisted driver monitoring, deterministic alert episodes, role-scoped APIs and operator views. I also engineered a streaming video analytics pipeline for Bengaluru International Airport with deterministic replay for regression checks.
 
-`Python` `FastAPI` `Kafka` `BigQuery` `Gemini` `React` `Cloud Run`
+`Python` `FastAPI` `Kafka` `PostgreSQL` `Gemini API` `MediaMTX` `Next.js` `Docker`
 
 ## How the portfolio is built
 

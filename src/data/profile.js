@@ -25,8 +25,18 @@ export const proof = [
 ]
 export const experience = {
   company: 'BLP Industry.AI', role: 'AI/ML Engineering Intern', place: 'Bengaluru, India (on-site)', dates: 'Jul 2026 - Present',
-  note: 'Production engineering across data pipelines, grounded AI assistants and deployable ML systems.',
+  note: 'Production engineering across fleet monitoring, video analytics, event pipelines and deployable AI systems.',
   projects: [
+    {
+      id: 'airtel', client: 'Airtel', name: 'Fleet monitoring and driver safety alerts',
+      stack: ['Python', 'FastAPI', 'Gemini API', 'PostgreSQL', 'Next.js', 'TypeScript', 'MediaMTX', 'RTSP', 'WebRTC', 'Docker'],
+      points: [
+        'Designed and built a fleet monitoring platform end to end, connecting camera and GPS ingest, role-scoped vehicle views, trip replay and operational alerts.',
+        'Built a FastAPI driver monitoring service that samples driver-facing camera frames, sends structured Gemini vision requests and validates the returned verdicts. Prepared 350 labeled photos across six use cases for human-reviewed evaluation.',
+        'Implemented a PostgreSQL-backed episode engine that combines vision verdicts with confidence, GPS fix and vehicle speed, then applies consecutive-frame and rearm rules before issuing one alert per violation episode.',
+        'Integrated the camera server, driver monitoring service and trust.ai app on an Airtel VM with Docker, with live streams and alert clip assembly for operator review.',
+      ],
+    },
     {
       id: 'bial', client: 'Bengaluru International Airport', name: 'Terminal operations and video analytics',
       stack: ['Python', 'FastAPI', 'Kafka', 'TimescaleDB', 'MongoDB', 'DeepStream', 'YOLO', 'MediaMTX', 'Docker'],
@@ -34,15 +44,6 @@ export const experience = {
         'Engineered a streaming ML data pipeline from model inference through Kafka to TimescaleDB, exposing operational metrics through FastAPI and WebSockets.',
         'Designed the ROI-sync service that ingests BIAL\'s Solace AODB feed into MongoDB and dynamically subdivides check-in zones per airline from live desk allocations, enabling per-airline wait-time SLAs and processing-rate KPIs.',
         'Built deterministic replay for synchronized event and model inputs, enabling regression checks that caught 3 silent defects before deployment.',
-      ],
-    },
-    {
-      id: 'plant-assistant', client: 'Industrial AI', name: 'Evidence-grounded plant assistant',
-      stack: ['Python', 'FastAPI', 'BigQuery', 'Firestore', 'Gemini', 'Groq', 'React 19', 'Three.js', 'Cloud Run'],
-      points: [
-        'Analysed 8 months of 15-minute telemetry and structured audit findings as evidence that an AI assistant can query and explain.',
-        'Developed a Plant Assistant with a Gemini 2.5 Flash to Flash-Lite to Groq fallback chain, server-side tools over audit evidence, and Gemini Live voice mode so every stated figure remains grounded in verified data.',
-        'Shipped the production twin on Google Cloud: a non-root Dockerised FastAPI and WebSocket service on Cloud Run with Firestore, serving a React 19 and React Three Fiber app on Firebase Hosting behind a hardened CSP.',
       ],
     },
   ],
