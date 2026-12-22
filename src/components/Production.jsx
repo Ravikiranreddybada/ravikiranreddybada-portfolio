@@ -11,8 +11,8 @@ export default function Production() {
             <Panel tone={p.tone} tone2="v" className="flex h-full flex-col p-4 md:p-6">
               <Scene name={p.scene} label={p.summary} />
               <div className="pulse-line my-6" aria-hidden="true" />
-              <p className="font-mono text-sm text-(--tone)">{p.client}</p>
-              <h3 className="display mt-2 text-2xl leading-tight md:text-[2rem]">{p.name}</h3>
+              <div className="@container"><h3 className="display text-[1.3rem] leading-tight sm:text-[min(1.75rem,5.5cqi)]">{p.client}</h3></div>
+              <p className="mt-2 font-mono text-[15px] text-(--tone)">{p.name}</p>
               <p className="mb-6 mt-3 leading-relaxed text-mute lg:min-h-[3.25rem]">{p.summary}</p>
               <Metrics items={p.metrics} />
               <div className="my-7"><Points items={p.points} /></div>

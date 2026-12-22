@@ -15,8 +15,8 @@ export default function Systems() {
                 <p className="mt-3 text-sm text-mute">{p.note}</p>
               </div>
               <div>
-                <p className="font-mono text-sm text-(--tone)">{p.kind}</p>
-                <h3 className="display mt-2 text-4xl md:text-5xl">{p.name}</h3>
+                <h3 className="display text-4xl md:text-5xl">{p.name}</h3>
+                <p className="mt-2 font-mono text-[15px] text-(--tone)">{p.kind}</p>
                 <p className="mb-6 mt-4 text-lg leading-relaxed text-mute">{p.blurb}</p>
                 <Points items={p.details} />
                 <div className="mt-6 flex flex-wrap gap-2">{p.stack.map((s) => <Chip key={s}>{s}</Chip>)}</div>
