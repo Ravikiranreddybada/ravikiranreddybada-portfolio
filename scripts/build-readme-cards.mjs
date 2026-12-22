@@ -8,29 +8,28 @@ import subsetFont from 'subset-font'
 import { experience, person, proof, skills, work, achievements, education } from '../src/data/profile.js'
 import { R, T, loop, move, sceneCss, scenes } from './scenes.js'
 
-const VERSION = 'v6' // Change when card art changes, so GitHub's image cache cannot serve old art.
+const VERSION = 'v7' // Change when card art changes, so GitHub's image cache cannot serve old art.
 const WIDE = 846
 const NARROW = 420
 const HALF = 415
 const out = path.resolve(process.argv[2] ?? '../github-profile/assets')
 
-// Neutral surfaces close to GitHub's own. Each project owns one colour in every card:
-// g = airport (sky), b = Airtel (amber), v = Kairos (violet), a = Sahay (pink), r = alerts only.
+// Neutral surfaces close to GitHub's own. Green leads. The other colours have one job each:
+// g = main green, v = second data series (mint or deep green), b = a person must act, r = alerts only.
 const themes = {
-  dark: { bg: '#0d1117', bg2: '#11161e', panel: '#171d27', line: '#2b3340', ink: '#f0f4f9', mute: '#9ba7b6', g: '#5cc4ff', b: '#ffb84d', v: '#b99bff', a: '#ff8fb8', r: '#ff6257', on: '#0d1117' },
-  light: { bg: '#ffffff', bg2: '#f7f9fb', panel: '#ffffff', line: '#d5dbe3', ink: '#12161d', mute: '#566171', g: '#0a6cb0', b: '#9a5200', v: '#6b3fd1', a: '#b8225f', r: '#cf222e', on: '#ffffff' },
+  dark: { bg: '#0d1117', bg2: '#11161e', panel: '#171d27', line: '#2b3340', ink: '#f0f4f9', mute: '#9ba7b6', g: '#3fd07a', v: '#b5f0c9', b: '#f2b84b', r: '#ff6257', on: '#0d1117' },
+  light: { bg: '#ffffff', bg2: '#f7f9fb', panel: '#ffffff', line: '#d5dbe3', ink: '#12161d', mute: '#566171', g: '#12813f', v: '#0b4f3a', b: '#9a5b00', r: '#cf222e', on: '#ffffff' },
 }
 
 const cardCss = `
 .be{stroke-dasharray:.16 .84;animation:be 6s linear infinite}@keyframes be{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .up{animation:up .8s cubic-bezier(.16,1,.3,1) both}@keyframes up{from{transform:translateY(14px)}}
 .sh{animation:sh 4.5s ease-in-out infinite}@keyframes sh{0%,20%{transform:translateX(0)}80%,100%{transform:translateX(var(--d))}}
-.ro{animation:ro 12s infinite}@keyframes ro{0%{opacity:0;transform:translateY(12px)}3%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-12px)}}
+.ro{animation:ro 12s infinite}@keyframes ro{0%{opacity:0;transform:translateY(12px)}2%,24%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-12px)}}
 .ti{animation:ti 6s infinite}@keyframes ti{0%{opacity:.18}6%,90%{opacity:1}100%{opacity:.18}}
 .wv{animation:wv var(--t) linear infinite}.wv.rv{animation-direction:reverse}@keyframes wv{to{transform:translateX(var(--w))}}
 .hl{opacity:0;animation:hl var(--t) infinite}@keyframes hl{0%,16%,100%{opacity:0}7%{opacity:.2}}
 .sw2{animation:sw2 5s linear infinite}@keyframes sw2{0%,12%,100%{opacity:1}5%{opacity:.3}}
-.tw{animation:tw 4s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.ro+.ro{opacity:0}}
 `
 
@@ -102,7 +101,7 @@ function hero(c, narrow) {
     const cy = 306
     s += `<path d="M${x} ${cy}H420" stroke="${c.line}"/>`
     let cx = x
-    for (const [l, t] of [['Airports', 'g'], ['Fleets', 'b'], ['Supply chain', 'v'], ['Healthcare', 'a']]) { const cw = chipW(l) + 14; s += R(cx, cy + 20, cw, 28, 8, c.panel, `stroke="${c.line}"`) + `<circle cx="${cx + 14}" cy="${cy + 34}" r="4" fill="${c[t]}"/>` + T(cx + 25, cy + 38, l, 11.5, c.ink, 'fm'); cx += cw + 8 }
+    for (const l of ['Airports', 'Fleets', 'Supply chain', 'Healthcare']) { const cw = chipW(l) + 14; s += R(cx, cy + 20, cw, 28, 8, c.panel, `stroke="${c.line}"`) + `<circle cx="${cx + 14}" cy="${cy + 34}" r="4" fill="${c.g}"/>` + T(cx + 25, cy + 38, l, 11.5, c.ink, 'fm'); cx += cw + 8 }
   } else s += T(x, ry + 28, 'Intern at BLP Industry.AI, Bengaluru', 14.5, c.mute)
   s += `<g transform="translate(${narrow ? 30 : 462} ${narrow ? 278 : 10}) scale(${narrow ? 0.95 : 1})">${loop(c, 'l')}</g>`
   return [w, h, s + beam('h', w, h)]
@@ -133,7 +132,7 @@ function projectCard(c, p, tone, title, subtitle, scene, metrics, items, stack, 
 function proofCard(c, narrow) {
   const w = narrow ? NARROW : WIDE, cw = narrow ? 182 : 190, ch = 182, h = narrow ? 488 : 278
   let s = frame(c, 'p', w, h, c.g, c.v) + T(26, 42, 'Measured before it ships', 22, c.ink, 'fd') + T(26, 64, 'One mark is one tool, one case, one run or one test', 13, c.mute)
-  const tones = { Kairos: c.v, Sahay: c.a }
+  const tones = { Kairos: c.v, Sahay: c.g }
   proof.forEach((m, i) => {
     const x = (narrow ? 22 : 26) + (narrow ? i % 2 : i) * (cw + (narrow ? 12 : 11.5)), y = 82 + (narrow ? Math.floor(i / 2) * (ch + 12) : 0), t = tones[m.from]
     s += R(x, y, cw, ch, 8, c.panel, `stroke="${c.line}"`) + T(x + 14, y + 44, m.value, 36, c.ink, 'fd', 'letter-spacing="-1"') + T(x + cw - 14, y + 30, m.from, 11.5, t, 'fm', 'text-anchor="end"')
@@ -195,10 +194,8 @@ function toolCard(c, narrow) {
 }
 
 function facts(c, narrow) {
-  const w = narrow ? NARROW : WIDE, h = narrow ? 330 : 262, x = narrow ? 24 : 262
-  let s = frame(c, 'n', w, h, c.g, c.v)
-  const mark = ['111110', '110011', '110011', '111110', '110110', '110011', '110011']
-  if (!narrow) mark.forEach((row, j) => [...row].forEach((on, i) => { if (on === '1') s += R(40 + i * 28, 36 + j * 28, 23, 23, 3, c.g, `class="tw" style="animation-delay:${(-(i + j) * 0.3).toFixed(1)}s"`) }))
+  const w = narrow ? NARROW : WIDE, h = narrow ? 374 : 304, x = 26
+  let s = frame(c, 'n', w, h, c.g, c.v) + T(x, 42, 'About me', 22, c.ink, 'fd')
   const rows = [
     ['Now', 'AI/ML Engineering Intern, BLP Industry.AI'],
     ['Study', `B.Tech CSE (AI & ML), ${education.school}`],
@@ -207,9 +204,9 @@ function facts(c, narrow) {
     ['Open to', 'AI/ML, GenAI, forward-deployed roles (2027)'],
   ]
   rows.forEach(([k, v], i) => {
-    const y = narrow ? 44 + i * 60 : 54 + i * 42
+    const y = narrow ? 88 + i * 60 : 92 + i * 42
     if (i) s += `<path d="M${x} ${y - (narrow ? 22 : 27)}H${w - 26}" stroke="${c.line}"/>`
-    s += T(x, y, k, 13, c.mute) + T(narrow ? x : x + 104, narrow ? y + 20 : y, v, 15, c.ink)
+    s += T(x, y, k, 13, c.mute) + T(narrow ? x : x + 150, narrow ? y + 20 : y, v, 15, c.ink)
   })
   return [w, h, s]
 }
@@ -246,8 +243,8 @@ for (const [theme, c] of Object.entries(themes)) {
     add(`facts${suffix}`, 'About Ravi', facts(c, narrow))
     add(`footer${suffix}`, 'Contact', footer(c, narrow))
   }
-  for (const p of experience.projects) add(p.id, p.client, projectCard(c, p.id, c[p.tone], p.client, p.name, p.scene, p.metrics, p.cards, p.stack.slice(0, 5), `${experience.company}, ${experience.dates.split(' - ')[0]} to now`))
-  for (const p of work) add(p.id, p.name, projectCard(c, p.id, c[p.tone], p.name, p.kind, p.scene, p.metrics, p.id === 'kairos' ? ['Six forecasting candidates, one promotion gate', 'Monte Carlo supply twin and approval ledger', 'Copilot checks every number against its source'] : ['Multilingual emergency rules, no LLM needed', 'A person confirms before every write', '78 golden and 24 held-out evaluation cases'], p.stack.slice(0, 5), p.id === 'kairos' ? 'Metrics: synthetic benchmark' : 'Designed to serve 1 lakh users daily'))
+  for (const p of experience.projects) add(p.id, p.client, projectCard(c, p.id, c.g, p.client, p.name, p.scene, p.metrics, p.cards, p.stack.slice(0, 5), `${experience.company}, ${experience.dates.split(' - ')[0]} to now`))
+  for (const p of work) add(p.id, p.name, projectCard(c, p.id, c.g, p.name, p.kind, p.scene, p.metrics, p.id === 'kairos' ? ['Six forecasting candidates, one promotion gate', 'Monte Carlo supply twin and approval ledger', 'Copilot checks every number against its source'] : ['Multilingual emergency rules, no LLM needed', 'A person confirms before every write', '78 golden and 24 held-out evaluation cases'], p.stack.slice(0, 5), p.id === 'kairos' ? 'Metrics: synthetic benchmark' : 'Designed to serve 1 lakh users daily'))
   ;[['portfolio', 'Portfolio', 'globe', 'g'], ['linkedin', 'LinkedIn', 'li', 'g'], ['email', 'Email me', 'mail', 'g'], ['repos', 'Projects', 'gh', 'g']].forEach(([id, l, ic, t], i) => add(`btn-${id}`, l, button(c, l, ic, c[t], i)))
 }
 await Promise.all(jobs)
