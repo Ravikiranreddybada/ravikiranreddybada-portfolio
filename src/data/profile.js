@@ -55,7 +55,7 @@ export const experience = {
       summary: 'Camera and GPS data become scoped vehicle views, trip replay and one clear alert per violation.',
       metrics: [
         { value: '350', label: 'labeled eval photos' },
-        { value: '6', label: 'test-bench use cases' },
+        { value: '6', label: 'tested use cases' },
         { value: '4', label: 'manager scopes' },
       ],
       cards: [
