@@ -4,7 +4,7 @@ import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { experience, person, work } from '../src/data/profile.js'
 
-const V = 'v9'
+const V = 'v10'
 const RAW = 'https://raw.githubusercontent.com/Ravikiranreddybada/ravikiranreddybada-portfolio/output'
 const out = path.resolve(process.argv[2] ?? '../github-profile/README.md')
 
@@ -70,7 +70,7 @@ ${picture('agents', 'How my agents work: guard, plan, human confirmation for wri
 
 ${picture('proof', 'Sahay: 22 agent tools and 141 counterfactual runs. Kairos: 42 golden evaluation cases and 233 tests.')}
 
-${picture('toolbelt', 'Tools: LangGraph, MCP, Claude, Gemini, PyTorch, scikit-learn, MLflow, Python, FastAPI, Kafka, PostgreSQL, TimescaleDB, MongoDB, Redis, TypeScript, React, Next.js, Docker, Kubernetes, Terraform.')}
+${picture('toolbelt', 'Tools: LangGraph, MCP, Claude, Gemini, PyTorch, scikit-learn, MLflow, Python, FastAPI, Kafka, PostgreSQL, TimescaleDB, MongoDB, Redis, Node.js, Express, BullMQ, Lua, Prisma, Elasticsearch, TypeScript, React, Next.js, Docker, Kubernetes, Terraform, GitHub Actions, Prometheus, Vitest.')}
 
 ${picture('facts', 'AI/ML Engineering Intern at BLP Industry.AI. B.Tech CSE (AI and ML), NIIT University. 2nd place as a solo entry in the Predictive Precision machine learning hackathon. 2nd place out of 96 in the siNUsoid vX CTF. AWS Certified Cloud Practitioner. Open to AI/ML, GenAI and forward-deployed roles for 2027.')}
 

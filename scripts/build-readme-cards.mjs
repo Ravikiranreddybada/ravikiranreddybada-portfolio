@@ -8,7 +8,7 @@ import subsetFont from 'subset-font'
 import { experience, person, proof, skills, work, achievements, education } from '../src/data/profile.js'
 import { R, T, loop, move, sceneCss, scenes } from './scenes.js'
 
-const VERSION = 'v9' // Change when card art changes, so GitHub's image cache cannot serve old art.
+const VERSION = 'v10' // Change when card art changes, so GitHub's image cache cannot serve old art.
 const WIDE = 846
 const NARROW = 420
 const HALF = 415
@@ -170,8 +170,8 @@ function agentCard(c, narrow) {
 
 const toolRows = [
   ['g', 'AGENTS AND ML', [['LangGraph', 'Langgraph'], ['MCP', 'Modelcontextprotocol'], ['Claude', 'Claude'], ['Gemini', 'Googlegemini'], ['PyTorch', 'Pytorch'], ['scikit-learn', 'Scikitlearn'], ['MLflow', 'Mlflow'], ['OpenCV', 'Opencv'], ['pandas', 'Pandas']]],
-  ['g', 'BACKEND AND DATA', [['Python', 'Python'], ['FastAPI', 'Fastapi'], ['Kafka', 'Apachekafka'], ['PostgreSQL', 'Postgresql'], ['TimescaleDB', 'Timescale'], ['MongoDB', 'Mongodb'], ['Redis', 'Redis'], ['DuckDB', 'Duckdb']]],
-  ['g', 'FRONTEND AND CLOUD', [['TypeScript', 'Typescript'], ['React', 'React'], ['Next.js', 'Nextdotjs'], ['Three.js', 'Threedotjs'], ['Docker', 'Docker'], ['Kubernetes', 'Kubernetes'], ['Terraform', 'Terraform'], ['GitHub Actions', 'Githubactions'], ['OpenTelemetry', 'Opentelemetry']]],
+  ['g', 'BACKEND AND DATA', [['Python', 'Python'], ['FastAPI', 'Fastapi'], ['Kafka', 'Apachekafka'], ['PostgreSQL', 'Postgresql'], ['TimescaleDB', 'Timescale'], ['MongoDB', 'Mongodb'], ['Redis', 'Redis'], ['DuckDB', 'Duckdb'], ['Node.js', 'Nodedotjs'], ['Express', 'Express'], ['BullMQ'], ['Lua', 'Lua'], ['Prisma', 'Prisma'], ['Elasticsearch', 'Elasticsearch']]],
+  ['g', 'FRONTEND AND CLOUD', [['TypeScript', 'Typescript'], ['React', 'React'], ['Next.js', 'Nextdotjs'], ['Three.js', 'Threedotjs'], ['Docker', 'Docker'], ['Kubernetes', 'Kubernetes'], ['Terraform', 'Terraform'], ['GitHub Actions', 'Githubactions'], ['OpenTelemetry', 'Opentelemetry'], ['Prometheus', 'Prometheus'], ['Vitest', 'Vitest']]],
 ]
 function toolCard(c, narrow) {
   const w = narrow ? NARROW : WIDE, left = 26, right = w - 20
@@ -182,7 +182,7 @@ function toolCard(c, narrow) {
     y += 20
     let x = left
     for (const [l, ic] of items) {
-      const cw = chipW(l, true)
+      const cw = chipW(l, ic)
       if (x + cw > right) { x = left; y += 36 }
       s += chip(c, x, y, l, c[t], ic) + `<rect x="${x}" y="${y}" width="${cw}" height="28" rx="8" fill="${c[t]}" class="hl" style="--t:${total * 0.4}s;animation-delay:${(n++ * 0.4).toFixed(1)}s"/>`
       x += cw + 8

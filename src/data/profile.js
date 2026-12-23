@@ -92,7 +92,7 @@ export const work = [
     note: 'Local load test: 4 worker replicas and an SMTP stub. The live demo sends to Ethereal test inboxes.',
     cards: ['Jobs come back after a Redis or worker failure', 'One Lua script holds spacing and hourly caps', 'Live dashboard, search and Slack alerts'],
     cardNote: 'Metrics: local load test, SMTP stub',
-    stack: ['TypeScript', 'BullMQ', 'Redis', 'PostgreSQL', 'Node.js', 'Express', 'Elasticsearch', 'Next.js'],
+    stack: ['TypeScript', 'BullMQ', 'Redis', 'PostgreSQL', 'Node.js', 'Express', 'Lua', 'Prisma', 'Elasticsearch', 'Server-Sent Events', 'Next.js', 'Docker', 'GitHub Actions', 'Vitest', 'Prometheus'],
     github: 'https://github.com/Ravikiranreddybada/reachinbox-scheduler', live: 'https://reachinbox.129-203-68-36.sslip.io',
   },
   {
@@ -147,11 +147,11 @@ export const agentSteps = [
 export const skills = [
   { group: 'Agents and LLMs', items: ['LangGraph', 'LangChain', 'MCP', 'Tool calling', 'Hybrid RAG', 'LLM evaluation', 'Claude API', 'Gemini'] },
   { group: 'ML and data', items: ['scikit-learn', 'LightGBM', 'PyTorch', 'TensorFlow', 'pandas', 'NumPy', 'SHAP', 'statsmodels'] },
-  { group: 'Data and backend', items: ['Python', 'SQL', 'FastAPI', 'Kafka', 'PostgreSQL', 'TimescaleDB', 'MongoDB', 'Redis', 'Firestore', 'DuckDB', 'Node.js', 'Express', 'BullMQ', 'Elasticsearch'] },
+  { group: 'Data and backend', items: ['Python', 'SQL', 'FastAPI', 'Kafka', 'PostgreSQL', 'TimescaleDB', 'MongoDB', 'Redis', 'Firestore', 'DuckDB', 'Node.js', 'Express', 'BullMQ', 'Lua', 'Prisma', 'Elasticsearch', 'Server-Sent Events'] },
   { group: 'Video and vision', items: ['DeepStream', 'YOLO', 'MediaMTX', 'WebRTC', 'OpenCV'] },
   { group: 'Frontend and 3D', items: ['TypeScript', 'JavaScript', 'React 19', 'Next.js', 'Three.js', 'React Three Fiber', 'Tailwind CSS'] },
   { group: 'MLOps and cloud', items: ['Docker', 'Kubernetes', 'GitHub Actions', 'Terraform', 'MLflow', 'OpenTelemetry', 'GCP', 'AWS'] },
-  { group: 'Engineering tools', items: ['Git', 'Claude Code', 'OpenAI Codex', 'Cursor', 'Ollama', 'Prometheus', 'Grafana'] },
+  { group: 'Engineering tools', items: ['Git', 'Claude Code', 'OpenAI Codex', 'Cursor', 'Ollama', 'Prometheus', 'Grafana', 'Vitest'] },
 ]
 
 // Project stacks use some longer names than the skills list.
