@@ -17,6 +17,8 @@ jobs:
           source: user
           target: Ravikiranreddybada
           out-dir: dist
+      # The output branch has only pictures, so Vercel must not build it as a site.
+      - run: echo '{"git":{"deploymentEnabled":false}}' > dist/vercel.json
       - uses: crazy-max/ghaction-github-pages@v5
         with:
           target_branch: output
