@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import * as queue from '../src/models/queue.js'
 import * as episode from '../src/models/episode.js'
 import * as stock from '../src/models/stock.js'
+import * as pace from '../src/models/pace.js'
 import * as noise from '../src/models/noise.js'
 import { approve, route } from '../src/models/approve.js'
 
@@ -24,6 +25,18 @@ test('a higher service target holds more safety stock and has fewer empty days',
   const empty = (service) => stock.simulate({ ...stock.params, service }).filter((d) => d.empty).length
   assert.ok(stock.plan({ service: 99, lead: 5 }).safety > stock.plan({ service: 80, lead: 5 }).safety)
   assert.ok(empty(80) > empty(99), `80: ${empty(80)}, 99: ${empty(99)}`)
+})
+test('two sends always keep the gap, and no 60 minutes hold more than the limit', () => {
+  for (const gap of [1, 2, 5]) for (const limit of [6, 10, 30]) {
+    const slots = pace.schedule(30, { gap, limit }).map((s) => s.slot)
+    slots.slice(1).forEach((t, i) => assert.ok(t - slots[i] >= gap, `gap ${gap}, limit ${limit}`))
+    for (const t of slots) assert.ok(slots.filter((u) => u > t - 60 && u <= t).length <= limit, `gap ${gap}, limit ${limit}`)
+  }
+})
+test('an email over the limit waits and is not dropped', () => {
+  const sends = pace.schedule(7, { gap: 1, limit: 6 })
+  assert.equal(sends.length, 7)
+  assert.deepEqual(sends.at(-1), { slot: 60, waited: true })
 })
 test('no noise keeps every dot at home', () => assert.deepEqual(noise.place({ x: 5, y: 9 }, 3, noise.params), { x: 5, y: 9 }))
 test('requests take the correct route', () => {

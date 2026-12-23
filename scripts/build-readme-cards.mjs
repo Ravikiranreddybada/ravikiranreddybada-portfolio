@@ -15,7 +15,7 @@ const HALF = 415
 const out = path.resolve(process.argv[2] ?? '../github-profile/assets')
 
 // Neutral surfaces close to GitHub's own. Each project has its own accent colour:
-// g = main colour and airport (blue), b = Airtel (amber), v = Kairos (violet), a = Sahay (pink), r = alerts only.
+// g = main colour, airport and ReachInbox (blue), b = Airtel (amber), v = Kairos (violet), a = Sahay (pink), r = alerts only.
 const themes = {
   dark: { bg: '#0d1117', bg2: '#11161e', panel: '#171d27', line: '#2b3340', ink: '#f0f4f9', mute: '#9ba7b6', g: '#5cc4ff', b: '#ffb84d', v: '#b99bff', a: '#ff8fb8', r: '#ff6257', on: '#0d1117' },
   light: { bg: '#ffffff', bg2: '#f7f9fb', panel: '#ffffff', line: '#d5dbe3', ink: '#12161d', mute: '#566171', g: '#0a6cb0', b: '#9a5200', v: '#6b3fd1', a: '#b8225f', r: '#cf222e', on: '#ffffff' },
@@ -244,7 +244,7 @@ for (const [theme, c] of Object.entries(themes)) {
     add(`footer${suffix}`, 'Contact', footer(c, narrow))
   }
   for (const p of experience.projects) add(p.id, p.client, projectCard(c, p.id, c[p.tone], p.client, p.name, p.scene, p.metrics, p.cards, p.stack.slice(0, 5), `${experience.company}, ${experience.dates.split(' - ')[0]} to now`))
-  for (const p of work) add(p.id, p.name, projectCard(c, p.id, c[p.tone], p.name, p.kind, p.scene, p.metrics, p.id === 'kairos' ? ['Six forecasting candidates, one promotion gate', 'Monte Carlo supply twin and approval ledger', 'Copilot checks every number against its source'] : ['Multilingual emergency rules, no LLM needed', 'A person confirms before every write', '78 golden and 24 held-out evaluation cases'], p.stack.slice(0, 5), p.id === 'kairos' ? 'Metrics: synthetic benchmark' : 'Designed to serve 1 lakh users daily'))
+  for (const p of work) add(p.id, p.name, projectCard(c, p.id, c[p.tone], p.name, p.kind, p.scene, p.metrics, p.cards, p.stack.slice(0, 5), p.cardNote))
   ;[['portfolio', 'Portfolio', 'globe', 'g'], ['linkedin', 'LinkedIn', 'li', 'g'], ['email', 'Email me', 'mail', 'g'], ['repos', 'Projects', 'gh', 'g']].forEach(([id, l, ic, t], i) => add(`btn-${id}`, l, button(c, l, ic, c[t], i)))
 }
 await Promise.all(jobs)

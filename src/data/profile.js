@@ -74,23 +74,26 @@ export const experience = {
   ],
 }
 
+// The order here is the order on the site and in the GitHub profile.
 export const work = [
   {
-    id: 'kairos', scene: 'forecast', tone: 'v', name: 'Kairos', kind: 'Supply-chain decision intelligence',
-    blurb: 'Demand forecasts become inventory policy, stress-tested decisions and grounded answers for planners.',
+    id: 'reachinbox', scene: 'mail', tone: 'g', name: 'ReachInbox', kind: 'Durable email scheduler',
+    blurb: 'Email campaigns survive restarts, respect every sending limit and show live status on a dashboard.',
     metrics: [
-      { value: '0.324', label: 'WAPE vs 0.53 naive' },
-      { value: '83.0%', label: 'interval coverage' },
-      { value: '16', label: 'typed agent tools' },
+      { value: '~250', label: 'emails/s, load test' },
+      { value: '0', label: 'repeats in 2,000' },
+      { value: '4', label: 'hourly quota scopes' },
     ],
     details: [
-      'Backtests six forecasting candidates by demand segment, then adds conformal intervals, WLS reconciliation and SHAP explanations.',
-      'Optimises safety stock, reorder point and EOQ, with a Monte Carlo supply twin and a four-eyes approval ledger.',
-      'Runs a LangGraph copilot with 16 typed tools, hybrid RAG, guarded text-to-SQL and a numeric grounding verifier.',
+      'Stores campaigns in PostgreSQL before it adds BullMQ delayed jobs. A leader-elected reconciler restores jobs that Redis lost.',
+      'Coordinates workers with compare-and-set claims, Redis delivery receipts and one Lua script for sender spacing and hourly caps. Emails over a cap wait and are not dropped.',
+      'Adds a Next.js dashboard with live updates, Elasticsearch search, Google and Slack OAuth, unsubscribe handling and Prometheus metrics.',
     ],
-    note: 'Forecast metrics come from a reproducible synthetic benchmark.',
-    stack: ['Python', 'LightGBM', 'SHAP', 'LangGraph', 'DuckDB', 'MCP', 'FastAPI', 'Kubernetes'],
-    github: 'https://github.com/Ravikiranreddybada/kairos', live: 'https://kairos-web-mu.vercel.app',
+    note: 'Local load test: 4 worker replicas and an SMTP stub. The live demo sends to Ethereal test inboxes.',
+    cards: ['Jobs come back after a Redis or worker failure', 'One Lua script holds spacing and hourly caps', 'Live dashboard, search and Slack alerts'],
+    cardNote: 'Metrics: local load test, SMTP stub',
+    stack: ['TypeScript', 'BullMQ', 'Redis', 'PostgreSQL', 'Node.js', 'Express', 'Elasticsearch', 'Next.js'],
+    github: 'https://github.com/Ravikiranreddybada/reachinbox-scheduler', live: 'https://reachinbox.129-203-68-36.sslip.io',
   },
   {
     id: 'sahay', scene: 'care', tone: 'a', name: 'Sahay', kind: 'Grounded healthcare assistant',
@@ -106,8 +109,29 @@ export const work = [
       'Gates delivery with 78 golden and 24 held-out cases, OpenTelemetry tracing and 123 tests.',
     ],
     note: 'Designed to serve 1 lakh daily users. This is an architecture target.',
+    cards: ['Multilingual emergency rules, no LLM needed', 'A person confirms before every write', '78 golden and 24 held-out evaluation cases'],
+    cardNote: 'Designed to serve 1 lakh users daily',
     stack: ['LangGraph', 'MCP', 'FastAPI', 'PostgreSQL', 'Redis', 'OpenTelemetry', 'Terraform', 'Next.js'],
     github: 'https://github.com/Ravikiranreddybada/sahay', live: 'https://sahay-web-nu.vercel.app',
+  },
+  {
+    id: 'kairos', scene: 'forecast', tone: 'v', name: 'Kairos', kind: 'Supply-chain decision intelligence',
+    blurb: 'Demand forecasts become inventory policy, stress-tested decisions and grounded answers for planners.',
+    metrics: [
+      { value: '0.324', label: 'WAPE vs 0.53 naive' },
+      { value: '83.0%', label: 'interval coverage' },
+      { value: '16', label: 'typed agent tools' },
+    ],
+    details: [
+      'Backtests six forecasting candidates by demand segment, then adds conformal intervals, WLS reconciliation and SHAP explanations.',
+      'Optimises safety stock, reorder point and EOQ, with a Monte Carlo supply twin and a four-eyes approval ledger.',
+      'Runs a LangGraph copilot with 16 typed tools, hybrid RAG, guarded text-to-SQL and a numeric grounding verifier.',
+    ],
+    note: 'Forecast metrics come from a reproducible synthetic benchmark.',
+    cards: ['Six forecasting candidates, one promotion gate', 'Monte Carlo supply twin and approval ledger', 'Copilot checks every number against its source'],
+    cardNote: 'Metrics: synthetic benchmark',
+    stack: ['Python', 'LightGBM', 'SHAP', 'LangGraph', 'DuckDB', 'MCP', 'FastAPI', 'Kubernetes'],
+    github: 'https://github.com/Ravikiranreddybada/kairos', live: 'https://kairos-web-mu.vercel.app',
   },
 ]
 
@@ -123,7 +147,7 @@ export const agentSteps = [
 export const skills = [
   { group: 'Agents and LLMs', items: ['LangGraph', 'LangChain', 'MCP', 'Tool calling', 'Hybrid RAG', 'LLM evaluation', 'Claude API', 'Gemini'] },
   { group: 'ML and data', items: ['scikit-learn', 'LightGBM', 'PyTorch', 'TensorFlow', 'pandas', 'NumPy', 'SHAP', 'statsmodels'] },
-  { group: 'Data and backend', items: ['Python', 'SQL', 'FastAPI', 'Kafka', 'PostgreSQL', 'TimescaleDB', 'MongoDB', 'Redis', 'Firestore', 'DuckDB'] },
+  { group: 'Data and backend', items: ['Python', 'SQL', 'FastAPI', 'Kafka', 'PostgreSQL', 'TimescaleDB', 'MongoDB', 'Redis', 'Firestore', 'DuckDB', 'Node.js', 'Express', 'BullMQ', 'Elasticsearch'] },
   { group: 'Video and vision', items: ['DeepStream', 'YOLO', 'MediaMTX', 'WebRTC', 'OpenCV'] },
   { group: 'Frontend and 3D', items: ['TypeScript', 'JavaScript', 'React 19', 'Next.js', 'Three.js', 'React Three Fiber', 'Tailwind CSS'] },
   { group: 'MLOps and cloud', items: ['Docker', 'Kubernetes', 'GitHub Actions', 'Terraform', 'MLflow', 'OpenTelemetry', 'GCP', 'AWS'] },

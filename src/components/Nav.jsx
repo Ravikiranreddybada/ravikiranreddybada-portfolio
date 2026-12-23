@@ -3,7 +3,7 @@ import { List, Moon, Pause, Play, Sun, X } from '@phosphor-icons/react'
 import { person } from '../data/profile'
 import { setMotion, setTheme, useMotion, useTheme } from '../labs/hooks'
 
-const items = [['work', 'Client work'], ['kairos', 'Kairos'], ['sahay', 'Sahay'], ['proof', 'Proof'], ['tools', 'Tools'], ['about', 'About']]
+const items = [['work', 'Client work'], ['reachinbox', 'ReachInbox'], ['sahay', 'Sahay'], ['kairos', 'Kairos'], ['proof', 'Proof'], ['tools', 'Tools'], ['about', 'About']]
 
 function useCurrentSection() {
   const [current, setCurrent] = useState(null)
@@ -39,7 +39,7 @@ export default function Nav() {
         <a href="#top" className="py-2 text-lg font-extrabold tracking-tight">Ravi Kiran</a>
         <div className="hidden lg:flex">
           {items.map(([id, label]) => (
-            <a key={id} href={`#${id}`} aria-current={current === id ? 'true' : undefined} className="border-b-4 border-transparent px-4 pb-1 pt-2 hover:text-run aria-[current]:border-run aria-[current]:font-bold">{label}</a>
+            <a key={id} href={`#${id}`} aria-current={current === id ? 'true' : undefined} className="border-b-4 border-transparent px-3 pb-1 xl:px-4 pt-2 hover:text-run aria-[current]:border-run aria-[current]:font-bold">{label}</a>
           ))}
         </div>
         <div className="flex items-center">

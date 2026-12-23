@@ -148,4 +148,22 @@ export function loop(c, p) {
   return s
 }
 
-export const scenes = { airport, fleet, forecast, care }
+// Emails wait in a queue, one gate spaces them, and workers send them.
+export function mail(c) {
+  const lanes = [['b', 38, 6.4], ['v', 88, 7.2], ['a', 138, 8]]
+  const letter = (col) => `<rect x="-9" y="-6" width="18" height="12" rx="2" fill="${c.panel}" stroke="${col}" stroke-width="1.6"/><path d="M-8-5L0 1.5L8-5" fill="none" stroke="${col}" stroke-width="1.6"/>`
+  let s = ''
+  lanes.forEach(([tone, y, dur], i) => {
+    const col = c[tone]
+    s += `<path d="M92 ${y}H320" stroke="${c.line}" stroke-width="2"/><path d="M226 ${y}H320" stroke="${col}" stroke-opacity=".7" stroke-width="1.5" class="da"/>`
+    s += R(12, y - 16, 80, 32, 8, c.panel, `stroke="${col}"`) + T(52, y + 4, `SENDER ${i + 1}`, 10.5, c.ink, 'fm', 'text-anchor="middle"')
+    s += R(320, y - 16, 84, 32, 8, c.panel, `stroke="${c.g}" stroke-opacity=".6"`) + `<circle cx="332" cy="${y}" r="3" fill="${c.g}" class="pu" style="animation-delay:${i * 0.5}s"/>` + T(341, y + 4, `WORKER ${i + 1}`, 10.5, c.ink, 'fm')
+    s += [120, 262].map((x) => `<g class="still" transform="translate(${x} ${y})">${letter(col)}</g>`).join('')
+    for (let k = 0; k < 3; k++) s += move(`M104 ${y}H308`, dur, -(k * dur) / 3 - i * 0.7, letter(col))
+  })
+  s += R(166, 14, 60, 148, 10, c.panel, `stroke="${c.g}" stroke-width="1.6"`) + `<circle cx="196" cy="62" r="17" fill="none" stroke="${c.g}" stroke-width="2"/><path d="M196 51V62L204 67" fill="none" stroke="${c.g}" stroke-width="2" stroke-linecap="round"/><circle cx="196" cy="62" r="24" fill="none" stroke="${c.g}" class="ri"/>`
+  s += ['SPACING', '+ HOURLY', 'CAPS'].map((l, i) => T(196, 106 + i * 15, l, 10.5, c.ink, 'fm', 'text-anchor="middle"')).join('')
+  return s + strip(c, 180, ['EXPRESS', 'BULLMQ', 'REDIS', 'POSTGRESQL'], ['g', 'b', 'v', 'a'])
+}
+
+export const scenes = { airport, fleet, forecast, care, mail }

@@ -15,7 +15,7 @@ The portfolio of **Bada Ravi Kiran Reddy**, AI/ML Engineering Intern at BLP Indu
 src/data/profile.js      all text and numbers
         |
         +--> src/components/*                  the website (React, Tailwind)
-        |      src/models/*                    five small models: plain functions, no UI
+        |      src/models/*                    six small models: plain functions, no UI
         |      src/labs/*                      the controls and drawings for the models
         |
         +--> scripts/build-readme-cards.mjs    animated SVG cards for the GitHub profile
