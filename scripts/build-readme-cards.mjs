@@ -8,7 +8,7 @@ import subsetFont from 'subset-font'
 import { experience, person, proof, skills, work, achievements, education } from '../src/data/profile.js'
 import { R, T, loop, move, sceneCss, scenes } from './scenes.js'
 
-const VERSION = 'v8' // Change when card art changes, so GitHub's image cache cannot serve old art.
+const VERSION = 'v9' // Change when card art changes, so GitHub's image cache cannot serve old art.
 const WIDE = 846
 const NARROW = 420
 const HALF = 415
@@ -194,13 +194,14 @@ function toolCard(c, narrow) {
 }
 
 function facts(c, narrow) {
-  const w = narrow ? NARROW : WIDE, h = narrow ? 374 : 304, x = 26
+  const w = narrow ? NARROW : WIDE, h = narrow ? 434 : 346, x = 26
   let s = frame(c, 'n', w, h, c.g, c.v) + T(x, 42, 'About me', 22, c.ink, 'fd')
   const rows = [
     ['Now', 'AI/ML Engineering Intern, BLP Industry.AI'],
     ['Study', `B.Tech CSE (AI & ML), ${education.school}`],
-    ['Award', `${achievements[0].title}, siNUsoid vX CTF`],
-    ['Certificate', achievements[1].title],
+    ['ML award', '2nd place, solo, Predictive Precision'],
+    ['CTF award', `${achievements[1].title}, siNUsoid vX`],
+    ['Certificate', achievements[2].title],
     ['Open to', 'AI/ML, GenAI, forward-deployed roles (2027)'],
   ]
   rows.forEach(([k, v], i) => {

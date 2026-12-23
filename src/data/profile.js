@@ -160,6 +160,7 @@ export const stackNames = (stack) => stack.map((t) => alias[t] ?? t)
 
 export const education = { school: 'NIIT University', place: 'Neemrana, Rajasthan', degree: 'B.Tech, Computer Science and Engineering (AI & ML)', dates: '2023 - 2027' }
 export const achievements = [
+  { title: '2nd place, solo entry', text: 'Predictive Precision, a machine learning hackathon' },
   { title: '2nd place out of 96', text: 'Abstruse cryptic hunt and CTF, siNUsoid vX, NIIT University, 2026' },
   { title: 'AWS Certified Cloud Practitioner', text: 'Amazon Web Services, Jun 2025' },
 ]
