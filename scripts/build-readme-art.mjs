@@ -5,7 +5,7 @@ import path from 'node:path'
 import { alts, labels, VERSION } from './readme/alts.js'
 import { sections } from './readme/content.js'
 import { NARROW, resetIds, svg, themes, WIDE } from './readme/kit.js'
-import { agents, divider, footer, hero, label, tools } from './readme/page.js'
+import { agents, divider, footer, hero, label, parallel, tools } from './readme/page.js'
 import { projectArt } from './readme/projects.js'
 
 const out = path.resolve(process.argv[2] ?? '../github-profile/assets')
@@ -30,4 +30,5 @@ for (const [id, value] of Object.entries(labels)) {
   }
 }
 await save(`divider-${VERSION}`, '', divider())
+await save(`between-${VERSION}`, '', parallel())
 console.log(`Wrote art ${VERSION} to ${out}`)

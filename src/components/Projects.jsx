@@ -7,7 +7,7 @@ import { Out, Stack } from './ui'
 const pictures = {
   bial: { form: 'airport', lab: 'queue', label: 'Pixels form an airport queue. People move along three lanes to five counters. Three counters are open.' },
   cosmos: { form: 'robot', label: 'Pixels form a robot arm. It works, then it stops and its joints turn red.' },
-  supmail: { form: 'mail', lab: 'pace', label: 'Pixels form an envelope. Twenty-five lines race to it, and one line gets through.' },
+  supmail: { form: 'mail', lab: 'send', label: 'Pixels form an envelope. Twenty-five lines race to it, and one line gets through.' },
   sahay: { form: 'care', lab: 'approve', label: 'Pixels form a beating heart. It is linked to a cross, a house, a flask and a shield: a hospital, a clinic, a lab and an insurer.' },
 }
 const shots = {

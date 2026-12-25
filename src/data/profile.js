@@ -28,10 +28,10 @@ export const experience = { company: 'BLP Industry.AI', role: 'AI/ML Engineering
 
 export const agentSteps = [
   { name: 'GUARD', tone: 'r', short: 'block bad input', title: 'Stop bad input first', text: 'The guard checks each message for prompt injection and private data. In Sahay, emergency rules in English, Hinglish and Devanagari need no LLM. A model check can only raise the urgency.' },
-  { name: 'PLAN', tone: 'b', short: 'route and pick tools', title: 'Choose the path and the tools', text: 'A LangGraph router classifies the request and selects typed tools. Loops have a limit, so the agent cannot run without end.' },
+  { name: 'PLAN', tone: 'b', short: 'route and pick tools', title: 'Choose the path and the tools', text: 'One LangGraph graph serves every organisation. It picks the path and the typed tools. If an agent is off, its tools are refused. Loops have a limit.' },
   { name: 'CONFIRM', tone: 'a', short: 'person approves writes', title: 'A person approves every write', text: 'The graph stops before an action that changes data. It continues only after the user confirms, and an idempotency key prevents a double action.' },
   { name: 'ACT', tone: 'v', short: 'typed MCP tools', title: 'Call typed tools', text: 'Sahay serves 27 tools from 5 authenticated MCP servers. The server adds the user ID, so one user cannot read the data of another user.' },
-  { name: 'VERIFY', tone: 'g', short: 'check every number', title: 'Check the answer against its source', text: 'In Kairos, a verifier traces every figure to a tool call and a model run. Sahay scores each answer on 9 criteria, such as fake citations and invented numbers. An answer that fails is written again.' },
+  { name: 'VERIFY', tone: 'g', short: 'check every number', title: 'Check the answer against its source', text: 'Nine checks look for invented numbers, fake citations and unsupported safety claims. An answer that fails is written again.' },
   { name: 'ANSWER', tone: 'g', short: 'with its evidence', title: 'Reply with the evidence', text: 'The user gets the answer together with the evidence behind it. If every model is down, Sahay still returns a safe fallback reply.' },
 ]
 

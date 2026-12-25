@@ -11,7 +11,7 @@ const WINDOW = 40
 const CYCLE = 26
 const START = 58 // the first frame of a problem, so a still page shows an alert
 const dials = {
-  clear: { label: 'good frames in a row before the problem counts as over', options: range(1, 5) },
+  clear: { label: 'safe checks in a row before the problem counts as over', options: range(1, 5) },
 }
 
 // Made-up answers from the picture check. In every cycle the belt is off two times.
@@ -99,13 +99,13 @@ export default function EpisodeLab() {
       <div ref={ref} className={`scene panel lg:sticky lg:top-24 ${visible ? '' : 'idle'}`}>
         <Scene frames={frames} />
         <Readouts items={[
-          { label: 'bad frames', value: frames.filter((f) => f.beltOff).length },
-          { label: 'alerts sent', value: frames.filter((f) => f.status === 'alert').length, status: 'alert' },
+          { label: 'checks with no seatbelt', value: frames.filter((f) => f.beltOff).length },
+          { label: 'alerts to the manager', value: frames.filter((f) => f.status === 'alert').length, status: 'alert' },
           { label: 'status', value: last.status, status: last.status },
         ]} />
-        <Hint>set <b>clear</b> to 1. One doubtful picture now sends a second alert for the same problem.</Hint>
+        <Hint>set <b>clear</b> to 1. One doubtful picture now sends the manager a second alert for the same problem.</Hint>
       </div>
-      <Code file="episode.js" raw={raw} dials={dials} values={p} onChange={(k, v) => setP((old) => ({ ...old, [k]: v }))} onReset={() => { setP(params); setNow(START) }} on={last.status} result={`${frames.filter((f) => f.status === 'alert').length} alerts sent.`} />
+      <Code file="episode.js" raw={raw} dials={dials} values={p} onChange={(k, v) => setP((old) => ({ ...old, [k]: v }))} onReset={() => { setP(params); setNow(START) }} on={last.status} result={`${frames.filter((f) => f.status === 'alert').length} alerts sent to the manager.`} />
     </div>
   )
 }

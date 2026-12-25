@@ -12,7 +12,7 @@ export const sections = {
 // The four main projects. Each one gets a large drawing.
 export const office = [
   {
-    id: 'bial', name: 'Bengaluru Airport', kind: 'Live queue and wait-time system',
+    id: 'bial', name: 'Bengaluru International Airport', kind: 'Live queue and wait-time system',
     tagline: 'Turns airport cameras into one answer: how long will people wait?',
     what: 'Terminal teams see how full each area is, how long each queue is and how long people wait. They get an alert when a queue gets too long.',
     how: 'Camera video goes through YOLO detection and tracking on NVIDIA DeepStream. Kafka carries each event to TimescaleDB, and FastAPI serves live and past data. The wait time comes from three signals: people in the queue, people who leave it and open counters. I also built a copy of the camera network that replays a full airport day, so we can test away from the airport.',
@@ -71,7 +71,7 @@ export const personal = [
 // Smaller projects. Each one gets one still row.
 export const more = [
   { id: 'sydney', tone: 'sky', name: 'Sydney Airport', section: 'work', value: '3D', label: 'Three.js and React Three Fiber', plant: true, text: 'A 3D twin of the airport cooling plant, built with React Three Fiber. Eight chillers show real plant data, past data can be replayed, and an AI assistant answers questions.', stack: ['Three.js', 'React Three Fiber', 'React', 'TypeScript', 'Python', 'FastAPI', 'Firestore', 'Gemini API', 'GCP', 'Docker'] },
-  { id: 'airtel', tone: 'pink', name: 'Airtel', section: 'work', value: 'Live', label: 'map, video and driver alerts', text: 'Watches driver cameras and GPS for a vehicle fleet. The first bad frame sends one alert, then it stays quiet until the problem ends.', stack: ['Python', 'FastAPI', 'Gemini API', 'PostgreSQL', 'MediaMTX', 'WebRTC', 'Next.js', 'Docker'] },
+  { id: 'airtel', tone: 'pink', name: 'Airtel', section: 'work', value: 'Live', label: 'map, video and driver safety alerts', text: 'Safety AI for a vehicle fleet. No seatbelt, phone use or a blocked camera sends an alert to the responsible manager, with a picture, place and speed.', stack: ['Python', 'FastAPI', 'Gemini API', 'PostgreSQL', 'MediaMTX', 'WebRTC', 'Next.js', 'Docker'] },
   { id: 'kairos', tone: 'lilac', name: 'Kairos', section: 'own', value: '39%', label: 'less forecast error than a simple seasonal guess', text: 'Predicts what a store will sell and how much to order. An AI assistant explains each number. Tested on synthetic data.', live: 'https://kairos-web-mu.vercel.app', github: 'https://github.com/Ravikiranreddybada/kairos', stack: ['Python', 'LightGBM', 'SHAP', 'LangGraph', 'DuckDB', 'MCP', 'FastAPI', 'Kubernetes'] },
 ]
 

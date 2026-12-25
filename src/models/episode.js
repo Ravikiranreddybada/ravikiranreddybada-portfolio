@@ -1,9 +1,9 @@
 export const params = {
-  clear: 2, // good frames in a row
+  clear: 2, // safe checks in a row
 }
 
-// One step is one camera frame.
-// One problem gives one alert.
+// One step is one safety check.
+// One problem, one manager alert.
 export function step(before, beltOff, p) {
   const good = beltOff ? 0 : before.good + 1
   const cleared = good >= p.clear

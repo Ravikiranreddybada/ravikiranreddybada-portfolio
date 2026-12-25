@@ -92,7 +92,7 @@ export function nameForm(count, colors, slot) {
   return form.close()
 }
 
-// Bengaluru Airport: people move along a queue to five counters. Three counters are open.
+// Bengaluru International Airport: people move along a queue to five counters. Three counters are open.
 const PEOPLE = 22
 const LANES = [2.7, 1.1, -0.5]
 const LANE = 8.4, STEP_MS = 1500, TURN = 1.6

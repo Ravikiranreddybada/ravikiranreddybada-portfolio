@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import ApproveLab from '../labs/ApproveLab'
 import EpisodeLab from '../labs/EpisodeLab'
-import PaceLab from '../labs/PaceLab'
 import QueueLab from '../labs/QueueLab'
+import SendLab from '../labs/SendLab'
 import StockLab from '../labs/StockLab'
 import { Section } from './ui'
 
 const labs = [
   { id: 'queue', name: 'Airport queue', Lab: QueueLab, lead: 'How open desks and arrivals change the wait, and when an alert starts.' },
-  { id: 'approve', name: 'Sahay approval', Lab: ApproveLab, lead: 'You are the person who approves. This is a six-step version of the real agent, without an AI model.' },
-  { id: 'pace', name: 'SupMail sending', Lab: PaceLab, lead: 'The rule for sending: a gap between two emails, and a limit for any 60 minutes.' },
-  { id: 'episode', name: 'Airtel alerts', Lab: EpisodeLab, lead: 'The first bad camera frame sends one alert. Then it stays quiet until the problem ends.' },
+  { id: 'approve', name: 'Sahay approval', Lab: ApproveLab, lead: 'Pick an organisation and ask. You approve each write. This is a six-step version of the real agent, without an AI model.' },
+  { id: 'send', name: 'SupMail sending', Lab: SendLab, lead: 'A send breaks in the middle. Does SupMail send the email again?' },
+  { id: 'episode', name: 'Airtel safety alerts', Lab: EpisodeLab, lead: 'The safety AI sees a driver with no seatbelt and alerts the responsible manager. One problem gives one alert.' },
   { id: 'stock', name: 'Kairos stock', Lab: StockLab, lead: 'The main trade-off: more safety stock, or more days with an empty shelf.' },
 ]
 

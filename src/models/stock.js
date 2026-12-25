@@ -3,6 +3,7 @@ import { random } from './random.js'
 export const params = {
   service: 95, // percent
   lead: 5, // days to deliver
+  late: 1, // days it can be late
 }
 
 const Z = {
@@ -14,7 +15,9 @@ const SPREAD = 18
 const LOT = 180 // units per order
 
 export function plan(p) {
-  const risk = SPREAD * Math.sqrt(p.lead)
+  // Both sales and delivery time can change.
+  const risk = Math.sqrt(
+    p.lead * SPREAD ** 2 + (MEAN * p.late) ** 2)
   const safety = Z[p.service] * risk
   const reorder = MEAN * p.lead + safety
   return { safety, reorder }
@@ -34,10 +37,15 @@ export function simulate(p) {
     stock -= sold(day)
     const empty = stock < 0
     stock = Math.max(0, stock)
-    if (stock <= reorder) due ??= day + p.lead
+    if (stock <= reorder) due ??= day + p.lead + delay(day, p.late)
     days.push({ stock, empty })
   }
   return days
+}
+
+// An order can arrive some days late.
+function delay(day, late) {
+  return Math.floor(random(day + 0.9) * (late + 1))
 }
 
 // Three random numbers make a bell shape.

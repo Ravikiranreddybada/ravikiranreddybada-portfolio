@@ -5,14 +5,16 @@ import Code from './Code'
 import { Hint, Readouts } from './parts'
 import { range } from './format'
 
-const W = 760, H = 430, BASE = 390, TOP_UNITS = 340
+const W = 760, H = 430, BASE = 390, TOP_UNITS = 340 // the chart grows if the stock goes higher
 const dials = {
   service: { label: 'service target in percent', options: [80, 90, 95, 99] },
   lead: { label: 'days until delivery', options: range(1, 7) },
+  late: { label: 'days a delivery can be late', options: range(0, 3) },
 }
-const y = (units) => BASE - (units / TOP_UNITS) * (BASE - 30)
 
 function Scene({ days, safety, reorder }) {
+  const top = Math.max(TOP_UNITS, ...days.map((d) => d.stock))
+  const y = (units) => BASE - (units / top) * (BASE - 30)
   const x = (i) => (i * W) / (days.length - 1)
   const line = days.map((d, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(d.stock).toFixed(1)}`).join('')
   const empty = days.flatMap((d, i) => (d.empty ? [i] : []))
@@ -51,7 +53,7 @@ export default function StockLab() {
         ]} />
         <Hint>set <b>service</b> to 80. You hold less stock, and some days the shelf is empty.</Hint>
       </div>
-      <Code file="stock.js" raw={raw} dials={dials} values={p} onChange={(k, v) => setP((old) => ({ ...old, [k]: v }))} onReset={() => setP(params)} limit={21} result={`Safety stock: ${Math.round(safety)} units. Days with no stock: ${empty}.`} />
+      <Code file="stock.js" raw={raw} dials={dials} values={p} onChange={(k, v) => setP((old) => ({ ...old, [k]: v }))} onReset={() => setP(params)} limit={24} result={`Safety stock: ${Math.round(safety)} units. Days with no stock: ${empty}.`} />
     </div>
   )
 }

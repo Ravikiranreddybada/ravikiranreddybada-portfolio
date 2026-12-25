@@ -128,6 +128,12 @@ export function divider() {
   return [846, 60, bars, '.b{transform-box:fill-box;transform-origin:center;animation:b 2.1s ease-in-out infinite}@keyframes b{0%,100%{transform:scaleY(.35)}50%{transform:none}}']
 }
 
+// Two parallel lines that move in opposite directions. They show where one project ends.
+export function parallel() {
+  const line = (y, color, way) => `<path class="${way}" d="M0 ${y}H846" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-dasharray="26 14" fill="none"/>`
+  return [846, 40, line(15, cycle[0], 'l') + line(25, cycle[1], 'r'), '.l{animation:l 1.6s linear infinite}@keyframes l{to{stroke-dashoffset:-40}}.r{animation:r 1.6s linear infinite}@keyframes r{to{stroke-dashoffset:40}}']
+}
+
 export function footer(c, narrow) {
   const { w } = c
   const size = narrow ? 24 : 30

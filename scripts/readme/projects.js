@@ -1,6 +1,6 @@
 // Project art. A main project has a title, one calm drawing and three numbers.
 // Only one thing moves in each drawing, so the words stay easy to read.
-import { more, office, personal, sections } from './content.js'
+import { more, office, personal, sections, toolCards, awardCards } from './content.js'
 import { ON_TOKEN, cycle, measure, note, stroke, text, tokens, wrap } from './kit.js'
 
 const { yellow, pink, mint, sky, lilac } = tokens
@@ -117,7 +117,9 @@ function numbers(items, c, narrow, y, color) {
 }
 
 const main = (p, draw, section) => (c, narrow) => {
-  const size = narrow ? 42 : 60, sub = narrow ? 19 : 22
+  const full = narrow ? 42 : 60, sub = narrow ? 19 : 22
+  // A long name gets a smaller size, so it stays on one line.
+  const size = Math.min(full, Math.floor(full * (c.w - 8) / measure(p.name, full, 'Big')))
   const title = text(-2, size * 0.86, p.name, size, c[section], 'Big', 'letter-spacing="-1"')
   const kindY = size * 0.86 + (narrow ? 30 : 36)
   const tag = wrap(p.tagline, sub, c.w - 4)
@@ -153,7 +155,7 @@ const opener = ({ tone, title, side }) => (c, narrow) => {
 
 // A small project: one flat colour block with its number, then the words. Nothing moves.
 const row = (p) => (c, narrow) => {
-  const kind = sections[p.section].tag, color = c[p.section]
+  const kind = p.tag ?? sections[p.section].tag, color = c[p.section]
   if (narrow) {
     const words = wrap(p.text, 17, c.w - 4), label = wrap(p.label, 16, c.w - measure(p.value, 34, 'Big') - 42)
     return [c.w, 122 + words.length * 23, `<rect width="${c.w}" height="62" fill="${tokens[p.tone]}"/>${text(12, 43, p.value, 34, ON_TOKEN, 'Big')}${lines(label, measure(p.value, 34, 'Big') + 28, label.length > 1 ? 27 : 37, 16, 20, ON_TOKEN)}`
@@ -169,5 +171,5 @@ export const projectArt = {
   ...Object.fromEntries(Object.entries(sections).map(([id, s]) => [id, opener(s)])),
   ...Object.fromEntries(office.map((p) => [p.id, main(p, draws[p.id], 'work')])),
   ...Object.fromEntries(personal.map((p) => [p.id, main(p, draws[p.id], 'own')])),
-  ...Object.fromEntries(more.map((p) => [p.id, row(p)])),
+  ...Object.fromEntries([...more, ...toolCards, ...awardCards].map((p) => [p.id, row(p)])),
 }
