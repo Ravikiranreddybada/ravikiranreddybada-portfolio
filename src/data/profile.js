@@ -18,7 +18,7 @@ export const about = [
 ]
 
 export const proof = [
-  { id: 'tools', value: '22', label: 'agent tools across 5 authenticated MCP servers', from: 'Sahay' },
+  { id: 'tools', value: '27', label: 'agent tools across 5 authenticated MCP servers', from: 'Sahay' },
   { id: 'evals', value: '42', label: 'golden cases gate every copilot change in CI', from: 'Kairos' },
   { id: 'fair', value: '141', label: 'counterfactual runs check for biased decisions', from: 'Sahay' },
   { id: 'tests', value: '233', label: 'tests, with ruff and mypy clean', from: 'Kairos' },
@@ -96,17 +96,17 @@ export const work = [
     github: 'https://github.com/Ravikiranreddybada/reachinbox-scheduler', live: 'https://reachinbox.129-203-68-36.sslip.io',
   },
   {
-    id: 'sahay', scene: 'care', tone: 'a', name: 'Sahay', kind: 'Grounded healthcare assistant',
-    blurb: 'A care assistant for orders, reports, claims and family records. Every write waits for a person.',
+    id: 'sahay', scene: 'care', tone: 'a', name: 'Sahay', kind: 'Multi-tenant healthcare AI',
+    blurb: 'One agent engine serves a hospital, a clinic, a lab and an insurer. Every write waits for a person.',
     metrics: [
-      { value: '22', label: 'agent tools' },
+      { value: '27', label: 'agent tools' },
       { value: '141', label: 'counterfactual runs' },
-      { value: '₹2.3', label: 'per conversation' },
+      { value: '4', label: 'demo organisations' },
     ],
     details: [
-      'Uses an 11-node LangGraph runtime with durable checkpoints, bounded loops and human confirmation for every write.',
+      'Runs four fictional organisations on one LangGraph engine. Each has its own agents, documents, reports and admin console.',
       'Adds multilingual emergency triage from rules that need no LLM, a 9-criterion verifier and a 13-rule threat pack.',
-      'Gates delivery with 78 golden and 24 held-out cases, OpenTelemetry tracing and 123 tests.',
+      'Gates delivery with 78 golden and 24 held-out cases on the offline engine, OpenTelemetry tracing and 900+ backend tests.',
     ],
     note: 'Designed to serve 1 lakh daily users. This is an architecture target.',
     cards: ['Multilingual emergency rules, no LLM needed', 'A person confirms before every write', '78 golden and 24 held-out evaluation cases'],
@@ -139,7 +139,7 @@ export const agentSteps = [
   { name: 'GUARD', tone: 'r', short: 'block bad input', title: 'Stop bad input first', text: 'The guard checks each message for prompt injection and private data. In Sahay, emergency rules in English, Hinglish and Devanagari need no LLM. A model check can only raise the urgency.' },
   { name: 'PLAN', tone: 'b', short: 'route and pick tools', title: 'Choose the path and the tools', text: 'A LangGraph router classifies the request and selects typed tools. Loops have a limit, so the agent cannot run without end.' },
   { name: 'CONFIRM', tone: 'a', short: 'person approves writes', title: 'A person approves every write', text: 'The graph stops before an action that changes data. It continues only after the user confirms, and an idempotency key prevents a double action.' },
-  { name: 'ACT', tone: 'v', short: 'typed MCP tools', title: 'Call typed tools', text: 'Sahay serves 22 tools from 5 authenticated MCP servers. The server adds the user ID, so one user cannot read the data of another user.' },
+  { name: 'ACT', tone: 'v', short: 'typed MCP tools', title: 'Call typed tools', text: 'Sahay serves 27 tools from 5 authenticated MCP servers. The server adds the user ID, so one user cannot read the data of another user.' },
   { name: 'VERIFY', tone: 'g', short: 'check every number', title: 'Check the answer against its source', text: 'In Kairos, a verifier traces every figure to a tool call and a model run. Sahay scores each answer on 9 criteria, such as fake citations and invented numbers. An answer that fails is written again.' },
   { name: 'ANSWER', tone: 'g', short: 'with its evidence', title: 'Reply with the evidence', text: 'The user gets the answer together with the evidence behind it. If every model is down, Sahay still returns a safe fallback reply.' },
 ]

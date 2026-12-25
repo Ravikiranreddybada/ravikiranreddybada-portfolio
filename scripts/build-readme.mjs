@@ -68,7 +68,7 @@ ${work.map((p) => `**${p.name}** [Live demo](${p.live}) / [Source](${p.github})`
 
 ${picture('agents', 'How my agents work: guard, plan, human confirmation for writes, act with typed MCP tools, verify, answer. An ungrounded answer is written again.')}
 
-${picture('proof', 'Sahay: 22 agent tools and 141 counterfactual runs. Kairos: 42 golden evaluation cases and 233 tests.')}
+${picture('proof', 'Sahay: 27 agent tools and 141 counterfactual runs. Kairos: 42 golden evaluation cases and 233 tests.')}
 
 ${picture('toolbelt', 'Tools: LangGraph, MCP, Claude, Gemini, PyTorch, scikit-learn, MLflow, Python, FastAPI, Kafka, PostgreSQL, TimescaleDB, MongoDB, Redis, Node.js, Express, BullMQ, Lua, Prisma, Elasticsearch, TypeScript, React, Next.js, Docker, Kubernetes, Terraform, GitHub Actions, Prometheus, Vitest.')}
 

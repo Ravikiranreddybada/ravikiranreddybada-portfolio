@@ -164,7 +164,7 @@ function agentCard(c, narrow) {
     s += narrow ? T(x + 12, y + 45, b, 13, c.mute) : lines(x + 12, y + 45, b, 16, 11.5, 14, c.mute)
   })
   s += `<style>@keyframes nd{0%,20%,100%{opacity:0}8%{opacity:1}}.node{opacity:0}</style>`
-  if (!narrow) s += T(26, 248, 'SAHAY: 22 TOOLS, 5 MCP SERVERS', 11.5, c.mute, 'fm') + T(820, 248, 'KAIROS: 16 TYPED READ-ONLY TOOLS', 11.5, c.mute, 'fm', 'text-anchor="end"')
+  if (!narrow) s += T(26, 248, 'SAHAY: 27 TOOLS, 5 MCP SERVERS', 11.5, c.mute, 'fm') + T(820, 248, 'KAIROS: 16 TYPED READ-ONLY TOOLS', 11.5, c.mute, 'fm', 'text-anchor="end"')
   return [w, h, s]
 }
 
