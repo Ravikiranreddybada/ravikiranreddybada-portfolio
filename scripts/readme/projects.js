@@ -91,29 +91,29 @@ function care(c, narrow) {
 }
 
 // The font has no arrow, so "a → b" gets a drawn one. Returns the art and its true width.
-function figure(value, x, y, size, c) {
-  const say = (v, at) => text(at.toFixed(1), y, v, size, c.ink, 'Big')
+function figure(value, x, y, size, color) {
+  const say = (v, at) => text(at.toFixed(1), y, v, size, color, 'Big')
   const [from, to] = value.split(' → ')
   const w = measure(from, size, 'Big')
   if (!to) return { w, body: say(from, x) }
   const a = x + w + size * 0.24, b = a + size * 0.72, my = y - size * 0.34, head = size * 0.2
-  const shaft = `<path d="M${a.toFixed(1)} ${my}H${b.toFixed(1)}M${(b - head).toFixed(1)} ${my - head}L${b.toFixed(1)} ${my}L${(b - head).toFixed(1)} ${my + head}" fill="none" stroke="${c.ink}" stroke-width="${size * 0.1}"/>`
+  const shaft = `<path d="M${a.toFixed(1)} ${my}H${b.toFixed(1)}M${(b - head).toFixed(1)} ${my - head}L${b.toFixed(1)} ${my}L${(b - head).toFixed(1)} ${my + head}" fill="none" stroke="${color}" stroke-width="${size * 0.1}"/>`
   const end = b + size * 0.24
   return { w: end + measure(to, size, 'Big') - x, body: say(from, x) + shaft + say(to, end) }
 }
 
-function numbers(items, c, narrow, y) {
+function numbers(items, c, narrow, y, color) {
   if (narrow) {
     const size = 34, step = 62
     return { h: items.length * step, body: items.map(([v, l], i) => {
-      const fig = figure(v, 0, y + 32 + i * step, size, c)
+      const fig = figure(v, 0, y + 32 + i * step, size, color)
       const x = Math.max(116, fig.w + 14)
       const rows = wrap(l, 17, c.w - x)
-      return fig.body + lines(rows, x, y + (rows.length > 1 ? 17 : 27) + i * step, 17, 21, c.ink)
+      return fig.body + lines(rows, x, y + (rows.length > 1 ? 17 : 27) + i * step, 17, 21, c.soft)
     }).join('') }
   }
   const col = c.w / 3
-  return { h: 98, body: items.map(([v, l], i) => figure(v, i * col, y + 36, 42, c).body + lines(wrap(l, 18, col - 34), (i * col).toFixed(1), y + 64, 18, 23, c.ink)).join('') }
+  return { h: 98, body: items.map(([v, l], i) => figure(v, i * col, y + 36, 42, color).body + lines(wrap(l, 18, col - 34), (i * col).toFixed(1), y + 64, 18, 23, c.soft)).join('') }
 }
 
 const main = (p, draw, section) => (c, narrow) => {
@@ -124,9 +124,9 @@ const main = (p, draw, section) => (c, narrow) => {
   const tagY = kindY + (narrow ? 32 : 36), lead = sub * 1.3
   const top = tagY + (tag.length - 1) * lead + 26
   const art = draw(c, narrow)
-  const nums = p.numbers ? numbers(p.numbers, c, narrow, top + art.h + 14) : { h: -8, body: '' }
+  const nums = p.numbers ? numbers(p.numbers, c, narrow, top + art.h + 14, c[section]) : { h: -8, body: '' }
   return [c.w, top + art.h + 14 + nums.h,
-    title + text(0, kindY, p.kind, sub, c.mute) + lines(tag, 0, tagY, sub, lead, c.ink) + `<g transform="translate(0 ${top})">${art.body}</g>` + nums.body,
+    title + text(0, kindY, p.kind, sub, c.soft) + lines(tag, 0, tagY, sub, lead, c.ink) + `<g transform="translate(0 ${top})">${art.body}</g>` + nums.body,
     STILL_PEN + art.css]
 }
 
@@ -157,11 +157,11 @@ const row = (p) => (c, narrow) => {
   if (narrow) {
     const words = wrap(p.text, 17, c.w - 4), label = wrap(p.label, 16, c.w - measure(p.value, 34, 'Big') - 42)
     return [c.w, 122 + words.length * 23, `<rect width="${c.w}" height="62" fill="${tokens[p.tone]}"/>${text(12, 43, p.value, 34, ON_TOKEN, 'Big')}${lines(label, measure(p.value, 34, 'Big') + 28, label.length > 1 ? 27 : 37, 16, 20, ON_TOKEN)}`
-      + text(0, 94, p.name, 26, color, 'Big') + text(measure(p.name, 26, 'Big') + 12, 94, kind, 16, c.mute) + lines(words, 0, 120, 17, 23, c.ink)]
+      + text(0, 94, p.name, 26, color, 'Big') + text(measure(p.name, 26, 'Big') + 12, 94, kind, 16, c.soft) + lines(words, 0, 120, 17, 23, c.ink)]
   }
   const left = 268
   return [c.w, 126, `<rect width="${left - 24}" height="114" fill="${tokens[p.tone]}"/>${text(14, 48, p.value, 40, ON_TOKEN, 'Big', 'letter-spacing="-.6"')}${lines(p.plant ? ['Three.js', '+ R3F'] : wrap(p.label, 17, left - 52), 14, 76, 17, 22, ON_TOKEN)}${p.plant ? plant(164, 29, 0.92) : ''}`
-    + text(left, 27, p.name, 30, color, 'Big') + text(left + measure(p.name, 30, 'Big') + 14, 27, kind, 17, c.mute) + lines(wrap(p.text, 18, c.w - left), left, 58, 18, 25, c.ink)]
+    + text(left, 27, p.name, 30, color, 'Big') + text(left + measure(p.name, 30, 'Big') + 14, 27, kind, 17, c.soft) + lines(wrap(p.text, 18, c.w - left), left, 58, 18, 25, c.ink)]
 }
 
 const draws = { bial: airport, cosmos: robot, supmail: race, sahay: care }

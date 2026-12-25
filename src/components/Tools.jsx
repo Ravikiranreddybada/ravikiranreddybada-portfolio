@@ -1,11 +1,9 @@
 import { useState } from 'react'
-import { experience, skills, stackNames, work } from '../data/profile'
+import { skills, stackNames } from '../data/profile'
+import { more, office, personal, small } from '../data/projects'
 import { Section } from './ui'
 
-const projects = [
-  ...experience.projects.map((p) => ({ id: p.id, name: p.client, stack: stackNames(p.stack) })),
-  ...work.map((p) => ({ id: p.id, name: p.name, stack: stackNames(p.stack) })),
-]
+const projects = [...office, ...more, ...personal, ...small].filter((p) => p.stack).map((p) => ({ id: p.name, name: p.name, stack: stackNames(p.stack) }))
 
 export default function Tools() {
   const [picked, setPicked] = useState(null)
@@ -15,7 +13,7 @@ export default function Tools() {
     <Section id="tools" title="Tools" intro="Choose a project to see the main tools it uses.">
       <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Projects">
         {[{ id: null, name: 'All tools' }, ...projects].map((p) => (
-          <button key={p.name} type="button" aria-pressed={picked === p.id} onClick={() => setPicked(p.id)} className="choice aria-pressed:bg-run aria-pressed:text-bg">{p.name}</button>
+          <button key={p.name} type="button" aria-pressed={picked === p.id} onClick={() => setPicked(p.id)} className="btn aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg">{p.name}</button>
         ))}
       </div>
       <p className="sr-only" role="status">{project && `${project.name} uses ${stack.join(', ')}.`}</p>

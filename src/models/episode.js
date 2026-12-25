@@ -1,21 +1,15 @@
 export const params = {
-  needed: 3, // in a row
-  score: 60, // percent
+  clear: 2, // good frames in a row
 }
 
 // One step is one camera frame.
-// One violation gives one alert.
-export function step(before, frame, p) {
-  const bad = frame >= p.score
-  const run = bad ? before.run + 1 : 0
+// One problem gives one alert.
+export function step(before, beltOff, p) {
+  const good = beltOff ? 0 : before.good + 1
+  const cleared = good >= p.clear
+  const open = beltOff || (before.open && !cleared)
   let status = 'clear' //@clear
-  if (bad) status = 'counting' //@counting
-  if (run >= p.needed) status = 'alert' //@alert
-  if (bad && before.open) status = 'sent' //@sent
-  const open = isOpen(status)
-  return { run, open, status }
-}
-
-function isOpen(status) {
-  return ['alert', 'sent'].includes(status)
+  if (open) status = 'quiet' //@quiet
+  if (beltOff && !before.open) status = 'alert' //@alert
+  return { good, open, status }
 }

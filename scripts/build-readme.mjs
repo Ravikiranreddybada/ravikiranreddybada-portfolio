@@ -3,7 +3,7 @@
 import { writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { achievements, education, person } from '../src/data/profile.js'
-import { alts, VERSION } from './readme/alts.js'
+import { alts, labels, VERSION } from './readme/alts.js'
 import { more, office, personal, small } from './readme/content.js'
 
 const RAW = 'https://raw.githubusercontent.com/Ravikiranreddybada/ravikiranreddybada-portfolio/output'
@@ -17,13 +17,16 @@ const divider = `<img src="assets/divider-${VERSION}.svg" width="100%" alt="">`
 const link = (href, body) => `<a href="${href}">${body}</a>`
 const links = (p) => `**[Try it live](${p.live})** or **[read the code](${p.github})**`
 
-const project = (p) => [
+// A small coloured heading. Its alt text is the same words, so a screen reader still reads it.
+const heading = (id, section) => `<picture>${source('(prefers-color-scheme: dark)', `${id}-${section}-${VERSION}-dark`)}<img alt="${labels[id]}" src="assets/${id}-${section}-${VERSION}-light.svg" height="24"></picture>`
+
+const project = (section) => (p) => [
   p.live ? link(p.live, picture(p.id)) : picture(p.id),
-  `**What it does.** ${p.what}`,
-  `**How I built it.** ${p.how}`,
-  `**Built with** ${p.stack.join(', ')}.`,
+  `${heading('what', section)}<br>${p.what}`,
+  `${heading('how', section)}<br>${p.how}`,
+  `${heading('stack', section)}<br>${p.stack.map((s) => `\`${s.replaceAll(' ', '\u00a0')}\``).join(' ')}`,
   p.live && `${links(p)}.`,
-  p.note && `<sub>${p.note}</sub>`,
+  p.note && `> ${p.note}`,
 ].filter(Boolean).join('\n\n')
 
 const row = (p) => (p.live ? `${link(p.live, picture(p.id))}\n\n${p.name}: ${links(p)}.` : picture(p.id))
@@ -37,13 +40,13 @@ ${divider}
 
 ${picture('work')}
 
-${office.map(project).join('\n\n<br>\n\n')}
+${office.map(project('work')).join('\n\n<br>\n\n')}
 
 ${divider}
 
 ${picture('own')}
 
-${personal.map(project).join('\n\n<br>\n\n')}
+${personal.map(project('own')).join('\n\n<br>\n\n')}
 
 ${divider}
 

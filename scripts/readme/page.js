@@ -59,7 +59,8 @@ export function hero(c, narrow) {
   const py = fy + (say.length - 1) * fl + 50
   s += pixels(c, py)
   const ry = py + 102
-  s += role.map((l, i) => text(0, ry + i * 25, l, narrow ? 17 : 18, c.ink)).join('')
+  // The first line is the job. The other lines say what he is open to, in green.
+  s += role.map((l, i) => text(0, ry + i * 25, l, narrow ? 17 : 18, i ? c.own : c.ink)).join('')
   return [w, Math.ceil(ry + (role.length - 1) * 25 + 14), s, '.last{animation:last 13s cubic-bezier(.3,0,.2,1) infinite}@keyframes last{0%,38%{transform:none;opacity:1}40%{opacity:0}41%{transform:translateY(-46px);opacity:0}43%{opacity:1}50%,100%{transform:none;opacity:1}}']
 }
 
@@ -111,6 +112,9 @@ export function tools(c, narrow) {
   }
   return [w, y - 10, s]
 }
+
+// A small heading in the colour of its section, because GitHub removes text colours from a README.
+export const label = (value, section) => (c) => [Math.ceil(measure(value, 18, 'Big')) + 2, 24, text(0, 18, value, 18, c[section], 'Big')]
 
 // Bars rise and fall like next-token odds. The pen picks one.
 export function divider() {

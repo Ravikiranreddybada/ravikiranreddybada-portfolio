@@ -7,15 +7,20 @@ const rows = [
 ]
 
 export default function About() {
+  const words = about[0].split(' ')
   return (
     <Section id="about" title="About me">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-16">
-        <img src={person.photo} alt="Ravi Kiran, with crossed arms, in a black T-shirt and a red cap" loading="lazy" width="640" height="640" className="aspect-square w-full max-w-lg rounded-[0.875rem] border border-line object-cover" />
-        <div>
-          <p className="text-[clamp(1.5rem,2.6vw,2.25rem)] font-bold leading-tight tracking-[-0.02em]">{about[0]}</p>
-          {about.slice(1).map((t) => <p key={t} className="mt-5 max-w-[62ch] text-lg">{t}</p>)}
-          <dl className="mt-10">
-            {rows.map((r) => <div key={r.title} className="border-t border-line py-4"><dt className="text-lg font-bold">{r.title}</dt><dd className="text-mute">{r.text}</dd></div>)}
+      <p className="words display max-w-[24ch] text-[clamp(1.875rem,4.4vw,4rem)] leading-[1.08]">
+        {words.map((w, i) => <span key={i} style={{ '--i': i / words.length }}>{w} </span>)}
+      </p>
+      <div className="mt-20 grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div data-form="photo" className="portrait lg:sticky lg:top-24">
+          <img src={person.photo} alt="Ravi Kiran stands with crossed arms. He wears a black T-shirt and a red cap." loading="lazy" width="880" height="1100" className="size-full object-cover" />
+        </div>
+        <div className="lg:pt-6">
+          {about.slice(1).map((t) => <p key={t} className="mb-6 max-w-[58ch] text-xl leading-relaxed">{t}</p>)}
+          <dl className="mt-12">
+            {rows.map((r) => <div key={r.title} className="border-t border-line py-5"><dt className="text-lg font-bold">{r.title}</dt><dd className="mt-1 text-mute">{r.text}</dd></div>)}
           </dl>
         </div>
       </div>

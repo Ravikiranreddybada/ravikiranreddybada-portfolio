@@ -2,9 +2,10 @@
 // Usage: npm run art -- [output directory]
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { alts, VERSION } from './readme/alts.js'
+import { alts, labels, VERSION } from './readme/alts.js'
+import { sections } from './readme/content.js'
 import { NARROW, resetIds, svg, themes, WIDE } from './readme/kit.js'
-import { agents, divider, footer, hero, tools } from './readme/page.js'
+import { agents, divider, footer, hero, label, tools } from './readme/page.js'
 import { projectArt } from './readme/projects.js'
 
 const out = path.resolve(process.argv[2] ?? '../github-profile/assets')
@@ -18,6 +19,13 @@ for (const [name, draw] of Object.entries({ hero, ...projectArt, agents, tools, 
     for (const narrow of [false, true]) {
       resetIds()
       await save(`${name}${narrow ? '-narrow' : ''}-${VERSION}-${theme}`, alts[name], draw({ ...colors, w: narrow ? NARROW : WIDE }, narrow))
+    }
+  }
+}
+for (const [id, value] of Object.entries(labels)) {
+  for (const section of Object.keys(sections)) {
+    for (const [theme, colors] of Object.entries(themes)) {
+      await save(`${id}-${section}-${VERSION}-${theme}`, value, label(value, section)(colors))
     }
   }
 }

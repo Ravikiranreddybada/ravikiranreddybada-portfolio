@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
 
 const root = () => document.documentElement
-const BAR = { light: '#f3f6fa', dark: '#0d1117' }
+const BAR = { light: '#f3f6fa', dark: '#080b10' }
 
 // Theme and motion live on <html>. Every component reads that one place.
 function watchRoot(onChange) {
@@ -10,7 +11,15 @@ function watchRoot(onChange) {
   return () => observer.disconnect()
 }
 export const useTheme = () => useSyncExternalStore(watchRoot, () => (root().dataset.theme === 'dark' ? 'dark' : 'light'))
-export function setTheme(theme) {
+export function setTheme(theme, from) {
+  // The new theme opens as a circle from the button.
+  const calm = root().dataset.motion === 'off' || reduceQuery().matches
+  if (!from || calm || !document.startViewTransition) { applyTheme(theme); return }
+  root().style.setProperty('--from-x', `${from.x}px`)
+  root().style.setProperty('--from-y', `${from.y}px`)
+  document.startViewTransition(() => flushSync(() => applyTheme(theme)))
+}
+function applyTheme(theme) {
   root().dataset.theme = theme
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR[theme])
   try { localStorage.setItem('theme', theme) } catch { /* storage blocked: the choice still works for this visit */ }

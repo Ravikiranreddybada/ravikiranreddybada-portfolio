@@ -1,10 +1,12 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/martian-mono/standard.css';
 @import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource-variable/archivo/wdth.css';
 
 /* One job per colour:
    --you   amber   a value or choice that belongs to the visitor, always behind dark text
-   --run   blue    data, links, main actions and the line of code that runs now
+   --run   blue    work projects, links, main actions and the line of code that runs now
+   --own   green   my own projects
    --hot   red     an alert
    Everything else is ink on GitHub-like neutrals. */
 :root {
@@ -18,23 +20,23 @@
   --run: #0a6cb0;
   --run-soft: #dceefb;
   --hot: #cf222e;
-  --block: #0b4a78;
+  --own: #0a7547;
+  --own-soft: #d9f2e6;
   --figure: #2b3a4d;
-  --glow: rgb(10 108 176 / 0.12);
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --bg: #0d1117;
-  --sheet: #151b25;
-  --line: #2b3340;
+  --bg: #080b10;
+  --sheet: #10151d;
+  --line: #28303d;
   --ink: #f0f4f9;
   --mute: #9ba7b6;
   --run: #5cc4ff;
   --run-soft: #14344b;
   --hot: #ff7369;
-  --block: #0b3d63;
+  --own: #4fdba8;
+  --own-soft: #123b2f;
   --figure: #4b5f78;
-  --glow: rgb(92 196 255 / 0.13);
   color-scheme: dark;
 }
 
@@ -51,12 +53,15 @@
   --color-run: var(--run);
   --color-run-soft: var(--run-soft);
   --color-hot: var(--hot);
-  --color-block: var(--block);
+  --color-accent: var(--accent, var(--run));
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; scrollbar-color: var(--mute) transparent; }
+  [data-kind='work'] { --accent: var(--run); }
+  [data-kind='own'] { --accent: var(--own); }
+  input { caret-color: currentColor; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); overflow-x: clip; font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
   .font-mono { font-stretch: 75%; }
   h1, h2, h3 { font-weight: 800; letter-spacing: -0.035em; line-height: 1; text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -71,13 +76,51 @@
   /* One surface for every drawing, code file and table of numbers. */
   .panel { background: var(--sheet); border: 1px solid var(--line); border-radius: 0.875rem; overflow: clip; }
 
-  /* Dot grid and soft light behind the first screen. */
-  .backdrop { position: relative; isolation: isolate; }
-  .backdrop::before {
-    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(60rem 32rem at 78% 18%, var(--glow), transparent 70%), radial-gradient(circle, var(--line) 1px, transparent 1.5px) 0 0 / 26px 26px;
-    mask-image: linear-gradient(#000 55%, transparent);
+  /* The large voice of the page. The pixel name uses the same face. */
+  .display { font-family: 'Archivo Variable', var(--font-sans); font-weight: 800; font-stretch: 112%; letter-spacing: -0.03em; line-height: 0.98; text-wrap: balance; }
+
+  /* All pixels live in one canvas behind the page. */
+  .field { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .field canvas { display: block; width: 100%; height: 100%; }
+
+  .name { container-type: inline-size; font-family: 'Archivo Variable', var(--font-sans); font-weight: 900; font-stretch: 125%; line-height: 0.84; letter-spacing: -0.03em; margin-left: -0.35rem; }
+  .name-row { display: block; font-size: min(11.55cqw, 26svh); white-space: nowrap; }
+  .name-row > span { display: inline-block; }
+  @media (width < 40rem) { .name-row { font-size: 21.4cqw; } .name-row > span { display: block; } }
+  [data-field='on'] .name { color: transparent; }
+
+  /* A project: the picture stays on the screen while the text moves past it. */
+  .project { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+  .project-art > div { height: 46svh; }
+  .project-text { padding-bottom: 5rem; }
+  [data-field='off'] .project-art { display: none; }
+  @media (width >= 64rem) {
+    .project { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 6rem); }
+    .project[data-flip='true'] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+    .project[data-flip='true'] .project-art { order: 2; }
+    .project-art > div { position: sticky; top: 4rem; height: calc(100svh - 4rem); }
+    .project-text { padding-block: 26svh 24svh; }
   }
+
+  .row { display: grid; gap: 0.75rem 2.5rem; padding-block: 1.75rem; border-top: 1px solid var(--line); }
+  @media (width >= 48rem) { .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) 11rem; align-items: baseline; } }
+
+  .portrait { aspect-ratio: 4 / 5; width: 100%; max-width: 38rem; height: fit-content; }
+  .portrait img { opacity: var(--landed, 1); }
+
+  .nav-bar { position: absolute; left: 0; bottom: 0.375rem; width: 1px; height: 2px; background: var(--run); transform-origin: 0 0; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s; }
+
+  /* The detection box that follows the mouse. */
+  .pointer-box { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; opacity: 0; color: var(--run); transition: opacity 0.2s, color 0.2s; contain: layout; will-change: transform; }
+  .pointer-box[data-seen='yes'] { opacity: 1; }
+  .pointer-box i { position: absolute; width: 9px; height: 9px; border: 2px solid currentColor; }
+  .pointer-box i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+  .pointer-box i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+  .pointer-box i:nth-child(3) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+  .pointer-box i:nth-child(4) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+  .pointer-box span { position: absolute; left: 0; bottom: calc(100% + 3px); padding: 1px 5px; background: currentColor; font-family: var(--font-mono); font-stretch: 75%; font-size: 0.6875rem; line-height: 1.4; opacity: 0; transform: translateY(4px); transition: opacity 0.15s, transform 0.2s; }
+  .pointer-box span::first-line { color: var(--bg); }
+  .pointer-box[data-lock='on'] span { opacity: 1; transform: none; }
 
   /* A value that the visitor can change. */
   .dial { border-radius: 0.5rem; display: inline-flex; align-items: center; background: var(--you); color: var(--you-ink); font-weight: 700; vertical-align: middle; }
@@ -97,12 +140,14 @@
   .code-line[data-on='true'] { background: var(--run-soft); box-shadow: inset 4px 0 0 var(--run); }
   .code-param { padding-block: 0.375rem; }
 
-  .link { color: var(--run); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .link { color: var(--accent, var(--run)); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .link:hover { text-decoration-thickness: 4px; }
   .btn { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3rem; padding: 0.625rem 1.25rem; border: 1.5px solid var(--line); border-radius: 0.625rem; background: var(--sheet); font-weight: 700; transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s; }
   .btn:hover { border-color: var(--run); color: var(--run); }
   .btn-solid { background: var(--run); border-color: var(--run); color: var(--bg); }
   .btn-solid:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .btn-accent:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
   .btn:active { transform: translateY(2px); }
 }
 
@@ -130,11 +175,27 @@
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     [data-motion='on'] .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    [data-motion='on'] .slide { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    [data-motion='on'] .unveil { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    [data-motion='on'] .words { view-timeline: --words block; }
+    [data-motion='on'] .words span { animation: read linear both; animation-timeline: --words; animation-range: cover calc(18% + var(--i) * 32%) cover calc(26% + var(--i) * 32%); }
     [data-motion='on'] .marks > i { animation: mark linear both; animation-timeline: view(); animation-range: entry calc(var(--i) * 0.3%) entry calc(25% + var(--i) * 0.3%); }
   }
 }
 @keyframes rise { from { transform: translateY(36px); } }
 @keyframes mark { from { transform: scale(0); } }
+@keyframes slide { from { transform: translateX(-12%); } }
+@keyframes unveil { from { clip-path: inset(0 0 45% 0); } to { clip-path: inset(0); } }
+@keyframes read { from { color: var(--mute); } }
+
+/* A new small model replaces the old one. */
+[data-motion='on'] .swap { animation: swap 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes swap { from { opacity: 0; transform: translateY(14px); } }
+
+/* The new theme opens as a circle from its button. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: open-circle 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
+@keyframes open-circle { from { clip-path: circle(0 at var(--from-x) var(--from-y)); } to { clip-path: circle(150vmax at var(--from-x) var(--from-y)); } }
 
 .idle * { animation-play-state: paused !important; }
 /* Without motion, new shapes must show at once, so the animation is removed and not paused. */

@@ -3,7 +3,10 @@ import { person } from '../../src/data/profile.js'
 import { headline, more, office, personal, sections, toolGroups } from './content.js'
 
 // Change this when the art changes, so GitHub's image cache cannot serve old art.
-export const VERSION = 'v12'
+export const VERSION = 'v13'
+
+// The small headings above the text of each main project.
+export const labels = { what: 'What it does', how: 'How I built it', stack: 'Built with' }
 
 const big = (p) => `${p.name}: ${p.kind}. ${p.tagline} ${(p.numbers ?? []).map(([v, l]) => `${v.replace('→', 'to')} ${l}. `).join('')}Drawing: ${p.drawing}`
 const row = (p) => `${p.name}. ${sections[p.section].tag}. ${p.text} ${p.value} ${p.label}.`

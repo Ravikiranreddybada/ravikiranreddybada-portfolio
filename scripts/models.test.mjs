@@ -4,11 +4,11 @@ import * as queue from '../src/models/queue.js'
 import * as episode from '../src/models/episode.js'
 import * as stock from '../src/models/stock.js'
 import * as pace from '../src/models/pace.js'
-import * as noise from '../src/models/noise.js'
 import { approve, route } from '../src/models/approve.js'
+import { clamp, follow, smooth } from '../src/motion/loop.js'
 
 const runQueue = (p, n) => { let s = { people: 30 }; for (let i = 0; i < n; i++) s = queue.step(s.people, p); return s }
-const statuses = (frames, p) => { let s = { run: 0, open: false }; return frames.map((f) => (s = episode.step(s, f, p)).status) }
+const statuses = (frames, p) => { let s = { good: 0, open: false }; return frames.map((f) => (s = episode.step(s, f, p)).status) }
 const alerts = (frames, p) => statuses(frames, p).filter((s) => s === 'alert').length
 
 test('queue stays calm at the default values', () => assert.equal(runQueue(queue.params, 30).status, 'calm'))
@@ -17,10 +17,11 @@ test('queue stays inside the room and above zero', () => {
   assert.equal(runQueue({ desks: 1, arrivals: 10 }, 50).people, 48)
   assert.equal(runQueue({ desks: 8, arrivals: 1 }, 50).people, 0)
 })
-test('one long violation gives one alert', () => assert.equal(alerts([90, 90, 90, 90, 90, 90], episode.params), 1))
-test('a short glitch gives no alert', () => assert.equal(alerts([90, 10, 90, 90, 10], episode.params), 0))
-test('a new violation after a clear frame gives a new alert', () => assert.equal(alerts([90, 90, 90, 10, 90, 90, 90], episode.params), 2))
-test('one frame is enough when needed is 1', () => assert.deepEqual(statuses([90, 90, 10, 90], { needed: 1, score: 60 }), ['alert', 'sent', 'clear', 'alert']))
+const OFF = true, ON = false
+test('the first bad frame sends the alert, and then it stays quiet', () => assert.deepEqual(statuses([ON, OFF, OFF, OFF], episode.params), ['clear', 'alert', 'quiet', 'quiet']))
+test('one doubtful frame does not send a second alert', () => assert.equal(alerts([OFF, OFF, ON, OFF, OFF], episode.params), 1))
+test('two good frames end the problem, so the next bad frame sends a new alert', () => assert.deepEqual(statuses([OFF, ON, ON, OFF], episode.params), ['alert', 'quiet', 'clear', 'alert']))
+test('with a clear rule of 1, one doubtful frame sends a second alert', () => assert.equal(alerts([OFF, ON, OFF], { clear: 1 }), 2))
 test('a higher service target holds more safety stock and has fewer empty days', () => {
   const empty = (service) => stock.simulate({ ...stock.params, service }).filter((d) => d.empty).length
   assert.ok(stock.plan({ service: 99, lead: 5 }).safety > stock.plan({ service: 80, lead: 5 }).safety)
@@ -38,7 +39,6 @@ test('an email over the limit waits and is not dropped', () => {
   assert.equal(sends.length, 7)
   assert.deepEqual(sends.at(-1), { slot: 60, waited: true })
 })
-test('no noise keeps every dot at home', () => assert.deepEqual(noise.place({ x: 5, y: 9 }, 3, noise.params), { x: 5, y: 9 }))
 test('requests take the correct route', () => {
   assert.equal(route('Cancel my order'), 'write')
   assert.equal(route('Where is my order?'), 'read')
@@ -57,4 +57,11 @@ test('a write runs only once, and only after a yes', () => {
   assert.deepEqual(approve([], 'a', false), { done: [], result: 'stopped' })
   const first = approve([], 'a', true)
   assert.deepEqual(approve(first.done, 'a', true), { done: ['a'], result: 'already done' })
+})
+test('motion has the same speed at 60 and at 120 frames per second', () => {
+  const run = (frames, gap) => { let v = 0; for (let i = 0; i < frames; i++) v = follow(v, 100, gap, 60); return v }
+  assert.ok(Math.abs(run(12, 1000 / 60) - run(24, 1000 / 120)) < 1e-9)
+})
+test('clamp and smooth stay between 0 and 1', () => {
+  assert.deepEqual([clamp(-2), clamp(3), smooth(-1), smooth(0.5), smooth(2)], [0, 1, 0, 0.5, 1])
 })
