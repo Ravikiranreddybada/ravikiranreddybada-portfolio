@@ -7,19 +7,20 @@ import { ON_TOKEN, arrow, band, cycle, measure, note, strike, stroke, text, toke
 const split = (value) => encode(value).map((id) => decode([id]))
 const DRAFT = 'Passionate AI enthusiast leveraging cutting-edge technologies to deliver innovative solutions.'
 
-// Loose squares on the left become an ordered grid on the right. The last one drops in red.
-function pixels(c, y) {
-  const cell = 14, cols = Math.floor(c.w / cell), rows = 4
-  const rnd = (i) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v) }
-  return Array.from({ length: cols * rows }, (_, i) => {
-    const col = Math.floor(i / rows), row = i % rows
-    const mess = Math.max(0, 1 - col / (cols * 0.62)) ** 1.4
-    if (rnd(i + 900) < mess * 0.45) return ''
-    const last = i === cols * rows - 1
-    const dx = (rnd(i) - 0.5) * 44 * mess, dy = (rnd(i + 300) - 0.5) * 54 * mess
-    const color = mess > 0 ? cycle[Math.floor(rnd(i + 600) * 5)] : cycle[Math.floor((col + row) / 4) % 5]
-    return `<g transform="translate(${Math.max(0, col * cell + dx).toFixed(1)} ${(y + row * cell + dy).toFixed(1)}) rotate(${((rnd(i + 50) - 0.5) * 90 * mess).toFixed(0)} 6 6)"><rect${last ? ' class="last"' : ''} width="12.5" height="12.5" fill="${last ? c.pen : color}"/></g>`
-  }).join('')
+// A tangled line on the left becomes a straight line that ends in one pixel.
+function thread(c, y) {
+  const end = c.w - 22
+  const knot = `M9 ${y}c30-40 52 34 28 30s2-62 40-48 6 62-12 40 30-52 56-30-4 46-16 28 26-36 52-20`
+  const turn = c.w < 500 ? 210 : 360
+  const path = `${knot}S${turn - 40} ${y} ${turn} ${y}H${end}`
+  const stops = cycle.map((color, i) => `<stop offset="${i / (cycle.length - 1)}" stop-color="${color}"/>`).join('')
+  const size = c.w < 500 ? 19 : 22
+  return `<linearGradient id="t" gradientUnits="userSpaceOnUse" x1="0" x2="${end}" y1="0" y2="0">${stops}</linearGradient>`
+    + `<path d="${path}" fill="none" stroke="url(#t)" stroke-width="4" stroke-linecap="round"/>`
+    + `<rect x="${end}" y="${y - 11}" width="22" height="22" fill="${tokens.mint}"/>`
+    + `<circle class="d" r="7" fill="${c.ink}" style="offset-path:path('${path}')"/>`
+    + text(0, y + 54, 'messy data', size, c.soft)
+    + text(c.w, y + 54, 'last pixel', size, c.soft, 'Txt', 'text-anchor="end"')
 }
 
 export function hero(c, narrow) {
@@ -56,12 +57,12 @@ export function hero(c, narrow) {
   s += stroke(`M${ux} ${uy + 1}Q${ux + uw * 0.5} ${uy - 4} ${ux + uw} ${uy}Q${ux + uw * 0.5} ${uy + 2} ${ux + uw * 0.16} ${uy + 7}`, c, 4.4, 3.4)
 
   const role = [`${person.title}.`, 'Open to AI/ML, GenAI and forward-deployed roles for 2027.'].flatMap((l) => wrap(l, narrow ? 17 : 18, w))
-  const py = fy + (say.length - 1) * fl + 50
-  s += pixels(c, py)
-  const ry = py + 102
+  const py = fy + (say.length - 1) * fl + 30
+  s += thread(c, py + 36)
+  const ry = py + 134
   // The first line is the job. The other lines say what he is open to, in green.
   s += role.map((l, i) => text(0, ry + i * 25, l, narrow ? 17 : 18, i ? c.own : c.ink)).join('')
-  return [w, Math.ceil(ry + (role.length - 1) * 25 + 14), s, '.last{animation:last 13s cubic-bezier(.3,0,.2,1) infinite}@keyframes last{0%,38%{transform:none;opacity:1}40%{opacity:0}41%{transform:translateY(-46px);opacity:0}43%{opacity:1}50%,100%{transform:none;opacity:1}}']
+  return [w, Math.ceil(ry + (role.length - 1) * 25 + 14), s, '.d{offset-distance:100%;animation:d 6s cubic-bezier(.5,0,.2,1) infinite}@keyframes d{0%{offset-distance:0%}70%,100%{offset-distance:100%}}']
 }
 
 const STEPS = [['Guard', 'yellow'], ['Plan', 'pink'], ['Confirm', 'mint'], ['Act', 'sky'], ['Verify', 'lilac'], ['Answer', 'yellow']]
@@ -81,30 +82,30 @@ export function agents(c, narrow) {
     return [400, 6 * h + 6, s, `${extraCss}@keyframes go{0%,8%{transform:${y(0)}}16%{transform:${y(1)}}24%,36%{transform:${y(2)}}44%{transform:${y(3)}}52%,56%{transform:${y(4)}}64%{transform:${y(3)}}74%,78%{transform:${y(4)}}86%,100%{transform:${y(5)}}}`]
   }
   const y0 = 62, h = 72, seg = 141
-  let s = STEPS.map(([n, t], i) => `<rect x="${i * seg}" y="${y0}" width="${seg + 0.5}" height="${h}" fill="${tokens[t]}"/>${text(i * seg + 14, y0 + 42, n, 29, ON_TOKEN, 'Big')}`).join('')
+  let s = STEPS.map(([n, t], i) => `<rect x="${i * seg}" y="${y0}" width="${seg + 0.5}" height="${h}" fill="${tokens[t]}"/>${text(i * seg + 14, y0 + 42, n, 30, ON_TOKEN, 'Big')}`).join('')
   s += `<circle class="go" cx="${5 * seg + 24}" cy="${y0 + 58}" r="6.5" fill="${ON_TOKEN}"/>`
-  s += note(4, 40, 'bad input stops here', c, 0.2, 31, -2)
-  s += note(286, 42, 'a person signs here', c, 0.9, 31, -3)
+  s += note(4, 40, 'bad input stops here', c, 0.2, 33, -2)
+  s += note(330, 42, 'a person signs here', c, 0.9, 33, -3)
   s += stroke(`M${4.6 * seg} ${y0 + h + 8}C${4.5 * seg} ${y0 + h + 56} ${3.6 * seg} ${y0 + h + 58} ${3.45 * seg} ${y0 + h + 10}M${3.45 * seg - 9} ${y0 + h + 20}L${3.45 * seg} ${y0 + h + 9}L${3.45 * seg + 11} ${y0 + h + 18}`, c, 2.4, 3)
-  s += note(4.66 * seg, y0 + h + 50, 'no source? redo it', c, 3, 31, -2)
+  s += note(4.66 * seg, y0 + h + 50, 'no source? redo it', c, 3, 33, -2)
   const x = (i) => `translateX(${(i - 5) * seg}px)`
   return [846, 200, s, `${extraCss}@keyframes go{0%,8%{transform:${x(0)}}16%{transform:${x(1)}}24%,36%{transform:${x(2)}}44%{transform:${x(3)}}52%,56%{transform:${x(4)}}64%{transform:${x(3)}}74%,78%{transform:${x(4)}}86%,100%{transform:${x(5)}}}`]
 }
 
 export function tools(c, narrow) {
   const { w } = c
-  const left = narrow ? 0 : 176
-  const size = narrow ? 18 : 19, h = narrow ? 34 : 35, pad = 8
+  const left = narrow ? 0 : 164
+  const size = narrow ? 19 : 25, h = narrow ? 36 : 46, pad = 10
   let y = 0, s = '', n = 0
   for (const { group, items } of toolGroups) {
-    s += text(0, narrow ? y + 18 : y + 24, group, 17, c.ink, 'Big')
-    if (narrow) y += 28
+    s += text(0, narrow ? y + 20 : y + 31, group, narrow ? 20 : 26, c.ink, 'Big')
+    if (narrow) y += 30
     const rows = items.reduce((acc, item) => {
       const used = acc.at(-1).reduce((sum, t) => sum + measure(t, size) + pad * 2, 0)
       return used + measure(item, size) + pad * 2 <= w - left ? [...acc.slice(0, -1), [...acc.at(-1), item]] : [...acc, [item]]
     }, [[]])
     for (const row of rows) {
-      s += band(left, y, row, size, 'Txt', { h: h + 0.5, pad, base: 23.5, offset: n })
+      s += band(left, y, row, size, 'Txt', { h: h + 0.5, pad, base: h * 0.68, offset: n })
       n += row.length + 1
       y += h
     }
@@ -114,18 +115,14 @@ export function tools(c, narrow) {
 }
 
 // A small heading in the colour of its section, because GitHub removes text colours from a README.
-export const label = (value, section) => (c) => [Math.ceil(measure(value, 18, 'Big')) + 2, 24, text(0, 18, value, 18, c[section], 'Big')]
+export const label = (value, section) => (c) => [Math.ceil(measure(value, 22, 'Big')) + 2, 30, text(0, 22, value, 22, c[section], 'Big')]
 
-// Bars rise and fall like next-token odds. The pen picks one.
+// A light in the five colours glides along a quiet rail. It ends one section.
 export function divider() {
-  const step = 7, count = 120, mid = 30
-  const bars = Array.from({ length: count }, (_, i) => {
-    const swell = 0.25 + 0.75 * Math.abs(Math.sin(i * 0.083) * Math.cos(i * 0.031 + 0.4))
-    const height = 6 + 44 * swell * (0.55 + 0.45 * Math.abs(Math.sin(i * 1.7)))
-    const color = cycle[Math.floor(i / 3 + Math.sin(i) * 0.8 + 5) % cycle.length]
-    return `<rect class="b" x="${i * step + 5}" y="${(mid - height / 2).toFixed(1)}" width="5" height="${height.toFixed(1)}" fill="${color}" style="animation-delay:${(-i * 0.07).toFixed(2)}s"/>`
-  }).join('')
-  return [846, 60, bars, '.b{transform-box:fill-box;transform-origin:center;animation:b 2.1s ease-in-out infinite}@keyframes b{0%,100%{transform:scaleY(.35)}50%{transform:none}}']
+  const part = 34
+  const comet = cycle.map((color, i) => `<rect x="${338 + i * part}" y="11" width="${part - 4}" height="6" rx="3" fill="${color}"/>`).join('')
+  const rail = '<path d="M0 14H846" stroke="#8b949e" stroke-opacity=".35" stroke-width="2"/>'
+  return [846, 28, `${rail}<g class="c">${comet}</g>`, '.c{animation:c 7s cubic-bezier(.45,0,.55,1) infinite alternate}@keyframes c{from{transform:translateX(-338px)}to{transform:translateX(338px)}}']
 }
 
 // Two parallel lines that move in opposite directions. They show where one project ends.

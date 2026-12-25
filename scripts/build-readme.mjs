@@ -20,7 +20,7 @@ const link = (href, body) => `<a href="${href}">${body}</a>`
 const links = (p) => `**[Try it live](${p.live})** or **[read the code](${p.github})**`
 
 // A small coloured heading. Its alt text is the same words, so a screen reader still reads it.
-const heading = (id, section) => `<picture>${source('(prefers-color-scheme: dark)', `${id}-${section}-${VERSION}-dark`)}<img alt="${labels[id]}" src="assets/${id}-${section}-${VERSION}-light.svg" height="24"></picture>`
+const heading = (id, section) => `<picture>${source('(prefers-color-scheme: dark)', `${id}-${section}-${VERSION}-dark`)}<img alt="${labels[id]}" src="assets/${id}-${section}-${VERSION}-light.svg" height="28"></picture>`
 
 const project = (section) => (p) => [
   p.live ? link(p.live, picture(p.id)) : picture(p.id),

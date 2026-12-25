@@ -10,10 +10,10 @@ export const ON_TOKEN = '#15181c'
 export const tokens = { yellow: '#ffd43b', pink: '#ff9fce', mint: '#4fdba8', sky: '#6cc3ff', lilac: '#bda4ff' }
 export const cycle = Object.values(tokens)
 // Text colours: ink for sentences, soft for small labels, mute only for the draft that is crossed out.
-// work and own colour the titles, numbers and small headings. Each pair has a contrast of 4.5 or more.
+// work and own colour the project names and small headings. figure colours the big numbers in both sections, so they differ from the headings. Each pair has a contrast of 4.5 or more.
 export const themes = {
-  light: { ink: '#1a1e23', soft: '#454f5a', mute: '#59636e', page: '#ffffff', pen: '#d02a19', work: '#0b5fc0', own: '#0a7547' },
-  dark: { ink: '#f0f3f6', soft: '#b9c3cd', mute: '#9aa4af', page: '#0d1117', pen: '#ff8475', work: tokens.sky, own: tokens.mint },
+  light: { ink: '#1a1e23', soft: '#454f5a', mute: '#59636e', page: '#ffffff', pen: '#d02a19', work: '#8a5a00', own: '#0a7547', figure: '#6a41c8' },
+  dark: { ink: '#f0f3f6', soft: '#b9c3cd', mute: '#9aa4af', page: '#0d1117', pen: '#ff8475', work: tokens.yellow, own: tokens.mint, figure: tokens.lilac },
 }
 
 const V = 'node_modules/@fontsource-variable'

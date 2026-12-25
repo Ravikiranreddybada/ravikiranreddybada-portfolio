@@ -7,29 +7,40 @@ const { yellow, pink, mint, sky, lilac } = tokens
 const range = (n) => Array.from({ length: n }, (_, i) => i)
 // Fixed pseudo-random value from 0 to 1, so each build draws the same picture.
 const rnd = (i) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v) }
+const COLUMNS = [{ x: 0, label: 240 }, { x: 338, label: 190 }, { x: 556, label: 225 }]
 const STILL_PEN = '.pen,.write{animation:none}'
 const lines = (rows, x, y, size, lead, fill, font) => rows.map((l, i) => text(x, y + i * lead, l, size, fill, font)).join('')
 
-// Airport: people move through a queue to the counters.
+// Airport: a queue in the five colours flows to the open counters. The corners mark what the camera sees.
 function airport(c, narrow) {
-  const x0 = narrow ? 30 : 44, right = narrow ? 240 : 610, r = 24, y0 = 46
-  const gate = narrow ? 322 : 690, floorH = 190
-  const lane = `M${right + 34} ${y0}H${x0 + r}a${r} ${r} 0 0 0 0 ${2 * r}H${right}a${r} ${r} 0 0 1 0 ${2 * r}H-20`
-  const len = (right + 34 - x0 - r) + (right - x0 - r) + (right + 20) + 2 * Math.PI * r
-  const n = narrow ? 20 : 42, gap = len / n
-  const people = range(n).map((i) => {
-    const box = i % 9 === 4 ? '<path d="M-13-7v-6h6M7-13h6v6M13 7v6h-6M-7 13h-6v-6" fill="none" stroke="#fff" stroke-width="3"/>' : ''
-    const from = `${((i + 1) * gap).toFixed(1)}px`, to = `${(i * gap).toFixed(1)}px`
-    return `<g class="p" style="offset-path:path('${lane}');offset-distance:${to};--a:${from};--b:${to}"><circle r="7.5" fill="${ON_TOKEN}"/>${box}</g>`
+  const right = narrow ? 212 : 500, x0 = narrow ? 58 : 62, r = narrow ? 34 : 36, wide = narrow ? 38 : 44
+  const rows = [24, 24 + 2 * r, 24 + 4 * r], end = right + r + wide / 2 + 2
+  const lane = `M-30 ${rows[0]}H${right}a${r} ${r} 0 0 1 0 ${2 * r}H${x0}a${r} ${r} 0 0 0 0 ${2 * r}H${end}`
+  const len = right + 30 + (right - x0) + (end - x0) + 2 * Math.PI * r
+  const part = len / (narrow ? 10 : 15)
+  const queue = cycle.map((color, i) => `<path d="${lane}" fill="none" stroke="${color}" stroke-width="${wide}" stroke-dasharray="${part.toFixed(2)} ${(part * 4).toFixed(2)}" stroke-dashoffset="${(-part * i).toFixed(2)}"/>`).join('')
+
+  const n = narrow ? 24 : 40, gap = len / n
+  const at = (i) => `offset-path:path('${lane}');offset-distance:${(i * gap).toFixed(1)}px`
+  const people = range(n).map((i) => `<circle class="p${i === n - 1 ? ' q' : ''}" r="${narrow ? 7 : 8}" fill="${ON_TOKEN}" style="${at(i)};--a:${(i * gap).toFixed(1)}px;--b:${((i + 1) * gap).toFixed(1)}px"/>`).join('')
+  // The camera corners stay in place. People step through them.
+  const seen = (narrow ? [4, 12, 20] : [7, 20, 33]).map((i) => `<path d="M-15-7v-8h8M7-15h8v8M15 7v8h-8M-7 15h-8v-8" fill="none" stroke="${ON_TOKEN}" stroke-width="3.5" style="offset-rotate:0deg;${at(i)}"/>`).join('')
+
+  const dx = narrow ? 316 : 640, dw = c.w - dx, dh = 32, size = narrow ? 17 : 22
+  const step = (rows[2] + wide / 2 - dh - 2) / 4
+  const desks = [null, null, sky, lilac, mint].map((color, i) => {
+    const y = 2 + i * step, mid = y + dh / 2, bend = (end + dx) / 2
+    const label = (word, fill) => text(dx + (narrow ? 10 : 16), mid + size * 0.35, word, size, fill, 'Big')
+    if (!color) return `<rect x="${dx + 1.5}" y="${y + 1.5}" width="${dw - 3}" height="${dh - 3}" fill="none" stroke="${c.soft}" stroke-width="3"/>${label('Closed', c.soft)}`
+    return `<path d="M${end - 1} ${rows[2] + (i - 3) * 13}C${bend} ${rows[2] + (i - 3) * 13} ${bend} ${mid} ${dx + 1} ${mid}" fill="none" stroke="${color}" stroke-width="13"/><rect x="${dx}" y="${y}" width="${dw}" height="${dh}" fill="${color}"/>${label('Open', ON_TOKEN)}`
   }).join('')
-  const desks = range(5).map((i) => `<rect x="${gate}" y="${18 + i * 27}" width="${narrow ? 60 : 124}" height="16" fill="${i < 3 ? ON_TOKEN : 'none'}" stroke="${ON_TOKEN}" stroke-width="3"/>`).join('')
-  const label = '3 of 5 open'
-  const body = `<rect width="${c.w}" height="${floorH}" fill="${yellow}"/><path d="${lane}" fill="none" stroke="#e8b80c" stroke-width="30" stroke-linejoin="round"/>${people}${desks}`
-    + text(narrow ? c.w - 12 - measure(label, 14, 'Mono') : gate, 174, label, 14, ON_TOKEN, 'Mono')
+
+  const h = rows[2] + wide / 2
+  const body = queue + people + seen + desks
     + (narrow
-      ? note(4, floorH + 34, 'queue + exits + open counters', c, 0, 32, -1) + note(150, floorH + 66, '= how long you wait', c, 0, 32, -1)
-      : note(150, floorH + 42, 'queue + exits + open counters = how long you wait', c, 0, 34, -1))
-  return { h: floorH + (narrow ? 76 : 54), body, css: '.p{offset-rotate:0deg;animation:p 3.4s cubic-bezier(.6,0,.3,1) infinite}@keyframes p{0%,45%{offset-distance:var(--a)}100%{offset-distance:var(--b)}}' }
+      ? note(4, h + 38, 'queue + exits + open counters', c, 0, 32, -1) + note(150, h + 70, '= how long you wait', c, 0, 32, -1)
+      : note(60, h + 46, 'queue + exits + open counters = how long you wait', c, 0, 42, -1))
+  return { h: h + (narrow ? 80 : 56), body, css: '.p{offset-rotate:0deg;animation:p 2.6s cubic-bezier(.6,0,.3,1) infinite}.q{animation-name:p,q}@keyframes p{0%,35%{offset-distance:var(--a)}100%{offset-distance:var(--b)}}@keyframes q{0%,60%{opacity:1}95%,100%{opacity:0}}' }
 }
 
 const arm = (x, y, [a, b, d], joint) => {
@@ -52,7 +63,7 @@ function robot(c, narrow) {
   const sx = moving * fw
   const body = frames + mark + (narrow
     ? note(20, fh + 38, 'it moves', c, 0, 33, -1) + note(sx + 4, fh + 38, 'same pose: it stopped', c, 0, 31, -1) + note(sx + 60, fh + 70, 'so, why?', c, 0, 33, -1)
-    : note(150, fh + 42, 'it moves', c, 0, 35, -1) + note(sx + 60, fh + 42, 'same pose: it stopped. so, why?', c, 0, 35, -1))
+    : note(130, fh + 44, 'it moves', c, 0, 43, -1) + note(sx + 30, fh + 44, 'same pose: stopped. why?', c, 0, 43, -1))
   return { h: fh + (narrow ? 80 : 54), body, css: `.v{animation:v 12s linear infinite}@keyframes v{to{transform:translateX(${c.w - 4}px)}}` }
 }
 
@@ -69,7 +80,7 @@ function race(c, narrow) {
   const body = `${tracks}<rect class="r" y="${win * lh - 3}" width="${mx - 52 * k}" height="${lh + 6}" fill="${c.ink}"/>${envelope}`
     + (narrow
       ? note(4, h + 34, '25 workers, one email.', c, 0, 32, -1) + note(110, h + 66, 'one wins. the rest stop.', c, 0, 32, -1)
-      : note(20, h + 42, '25 workers want the same email', c, 0, 35, -1) + note(556, h + 14, 'one wins. the rest stop.', c, 0, 35, -2))
+      : note(20, h + 44, '25 workers, one email', c, 0, 43, -1) + note(500, h + 30, 'one wins. the rest stop.', c, 0, 40, -2))
   return { h: h + (narrow ? 76 : 54), body, css: '.r{transform-origin:0 0;animation:r 9s cubic-bezier(.2,.7,.2,1) infinite}@keyframes r{0%,72%{transform:none}76%{transform:scaleX(.04)}92%,100%{transform:none}}' }
 }
 
@@ -86,7 +97,7 @@ function care(c, narrow) {
     + stroke(`M${tx - 22} ${mid + 2}L${tx - 5} ${mid + 22}L${tx + 27} ${mid - 30}`, c, 0, 7)
     + (narrow
       ? note(190, 206, 'waits here until', c, 0, 32, -2) + note(190, 234, 'the patient says yes', c, 0, 32, -2)
-      : note(tx - 80, mid + 96, 'waits here until the patient says yes', c, 0, 35, -2))
+      : note(tx - 120, mid + 98, 'waits here until the patient says yes', c, 0, 41, -2))
   return { h: narrow ? 246 : 228, body, css: `.g{transform-origin:${on}px ${mid}px;animation:g 11s cubic-bezier(.3,0,.1,1) infinite}@keyframes g{0%,60%{transform:none}64%,78%{transform:scaleX(0)}88%,100%{transform:none}}` }
 }
 
@@ -102,31 +113,32 @@ function figure(value, x, y, size, color) {
   return { w: end + measure(to, size, 'Big') - x, body: say(from, x) + shaft + say(to, end) }
 }
 
-function numbers(items, c, narrow, y, color) {
+function numbers(items, c, narrow, y) {
   if (narrow) {
     const size = 34, step = 62
     return { h: items.length * step, body: items.map(([v, l], i) => {
-      const fig = figure(v, 0, y + 32 + i * step, size, color)
+      const fig = figure(v, 0, y + 32 + i * step, size, c.figure)
       const x = Math.max(116, fig.w + 14)
       const rows = wrap(l, 17, c.w - x)
       return fig.body + lines(rows, x, y + (rows.length > 1 ? 17 : 27) + i * step, 17, 21, c.soft)
     }).join('') }
   }
-  const col = c.w / 3
-  return { h: 98, body: items.map(([v, l], i) => figure(v, i * col, y + 36, 42, color).body + lines(wrap(l, 18, col - 34), (i * col).toFixed(1), y + 64, 18, 23, c.soft)).join('') }
+  // The columns start at the same place in every project. The first and last fit the longest figures.
+  return { h: 120, body: items.map(([v, l], i) =>
+    figure(v, COLUMNS[i].x, y + 44, 52, c.figure).body + lines(wrap(l, 24, COLUMNS[i].label), COLUMNS[i].x, y + 80, 24, 30, c.soft)).join('') }
 }
 
 const main = (p, draw, section) => (c, narrow) => {
-  const full = narrow ? 42 : 60, sub = narrow ? 19 : 22
+  const full = narrow ? 42 : 60, sub = narrow ? 19 : 26
   // A long name gets a smaller size, so it stays on one line.
   const size = Math.min(full, Math.floor(full * (c.w - 8) / measure(p.name, full, 'Big')))
   const title = text(-2, size * 0.86, p.name, size, c[section], 'Big', 'letter-spacing="-1"')
-  const kindY = size * 0.86 + (narrow ? 30 : 36)
+  const kindY = size * 0.86 + (narrow ? 30 : 40)
   const tag = wrap(p.tagline, sub, c.w - 4)
-  const tagY = kindY + (narrow ? 32 : 36), lead = sub * 1.3
+  const tagY = kindY + (narrow ? 32 : 40), lead = sub * 1.3
   const top = tagY + (tag.length - 1) * lead + 26
   const art = draw(c, narrow)
-  const nums = p.numbers ? numbers(p.numbers, c, narrow, top + art.h + 14, c[section]) : { h: -8, body: '' }
+  const nums = p.numbers ? numbers(p.numbers, c, narrow, top + art.h + 14) : { h: -8, body: '' }
   return [c.w, top + art.h + 14 + nums.h,
     title + text(0, kindY, p.kind, sub, c.soft) + lines(tag, 0, tagY, sub, lead, c.ink) + `<g transform="translate(0 ${top})">${art.body}</g>` + nums.body,
     STILL_PEN + art.css]
@@ -144,13 +156,13 @@ function plant(x, y, k) {
   return `<g transform="translate(${x} ${y}) scale(${k})">${floor}${range(4).flatMap((i) => [box(i, 0), box(i, 2.1)]).join('')}</g>`
 }
 
-// The band that opens a section.
-const opener = ({ tone, title, side }) => (c, narrow) => {
-  const h = narrow ? 124 : 112, size = narrow ? 50 : 70
+// The opener of a section: a large plain title with a short line in the section colour.
+const opener = ({ title, side }, id) => (c, narrow) => {
+  const size = narrow ? 44 : 58
   const words = narrow
-    ? lines(side, 14, 82, 17, 23, ON_TOKEN)
-    : side.map((l, i) => text(c.w - 20, 50 + i * 26, l, 19, ON_TOKEN, 'Txt', 'text-anchor="end"')).join('')
-  return [c.w, h, `<rect width="${c.w}" height="${h}" fill="${tokens[tone]}"/>${text(narrow ? 12 : 18, narrow ? 49 : 80, title, size, ON_TOKEN, 'Big', 'letter-spacing="-1.4"')}${words}`]
+    ? lines(side, 0, 100, 18, 24, c.soft)
+    : side.map((l, i) => text(c.w, 36 + i * 32, l, 24, c.soft, 'Txt', 'text-anchor="end"')).join('')
+  return [c.w, narrow ? 138 : 92, `${text(-2, size * 0.86, title, size, c.ink, 'Big', 'letter-spacing="-1.2"')}<rect y="${size + 8}" width="${measure(title, size, 'Big').toFixed(0)}" height="8" fill="${c[id]}"/>${words}`]
 }
 
 // A small project: one flat colour block with its number, then the words. Nothing moves.
@@ -162,13 +174,15 @@ const row = (p) => (c, narrow) => {
       + text(0, 94, p.name, 26, color, 'Big') + text(measure(p.name, 26, 'Big') + 12, 94, kind, 16, c.soft) + lines(words, 0, 120, 17, 23, c.ink)]
   }
   const left = 268
-  return [c.w, 126, `<rect width="${left - 24}" height="114" fill="${tokens[p.tone]}"/>${text(14, 48, p.value, 40, ON_TOKEN, 'Big', 'letter-spacing="-.6"')}${lines(p.plant ? ['Three.js', '+ R3F'] : wrap(p.label, 17, left - 52), 14, 76, 17, 22, ON_TOKEN)}${p.plant ? plant(164, 29, 0.92) : ''}`
-    + text(left, 27, p.name, 30, color, 'Big') + text(left + measure(p.name, 30, 'Big') + 14, 27, kind, 17, c.soft) + lines(wrap(p.text, 18, c.w - left), left, 58, 18, 25, c.ink)]
+  const words = wrap(p.text, 23, c.w - left)
+  const tall = Math.max(132, 58 + words.length * 30)
+  return [c.w, tall + 10, `<rect width="${left - 24}" height="${tall}" fill="${tokens[p.tone]}"/>${text(14, 56, p.value, 48, ON_TOKEN, 'Big', 'letter-spacing="-.6"')}${lines(p.plant ? ['Three.js', '+ R3F'] : wrap(p.label, 21, p.plant ? 140 : left - 48), 14, 88, 21, 25, ON_TOKEN)}${p.plant ? plant(164, 33, 0.92) : ''}`
+    + text(left, 34, p.name, 36, color, 'Big') + text(left + measure(p.name, 36, 'Big') + 14, 34, kind, 20, c.soft) + lines(words, left, 72, 23, 30, c.ink)]
 }
 
 const draws = { bial: airport, cosmos: robot, supmail: race, sahay: care }
 export const projectArt = {
-  ...Object.fromEntries(Object.entries(sections).map(([id, s]) => [id, opener(s)])),
+  ...Object.fromEntries(Object.entries(sections).map(([id, s]) => [id, opener(s, id)])),
   ...Object.fromEntries(office.map((p) => [p.id, main(p, draws[p.id], 'work')])),
   ...Object.fromEntries(personal.map((p) => [p.id, main(p, draws[p.id], 'own')])),
   ...Object.fromEntries([...more, ...toolCards, ...awardCards].map((p) => [p.id, row(p)])),
