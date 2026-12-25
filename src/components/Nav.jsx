@@ -3,7 +3,7 @@ import { List, Moon, Pause, Play, Sun, X } from '@phosphor-icons/react'
 import { person } from '../data/profile'
 import { setMotion, setTheme, useMotion, useTheme } from '../labs/hooks'
 
-const items = [['work', 'Client work'], ['reachinbox', 'ReachInbox'], ['sahay', 'Sahay'], ['kairos', 'Kairos'], ['proof', 'Proof'], ['tools', 'Tools'], ['about', 'About']]
+const items = [['work', 'Client work'], ['reachinbox', 'SupMail'], ['sahay', 'Sahay'], ['kairos', 'Kairos'], ['proof', 'Proof'], ['tools', 'Tools'], ['about', 'About']]
 
 function useCurrentSection() {
   const [current, setCurrent] = useState(null)

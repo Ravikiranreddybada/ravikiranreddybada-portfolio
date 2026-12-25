@@ -10,8 +10,8 @@ export const ON_TOKEN = '#15181c'
 export const tokens = { yellow: '#ffd43b', pink: '#ff9fce', mint: '#4fdba8', sky: '#6cc3ff', lilac: '#bda4ff' }
 export const cycle = Object.values(tokens)
 export const themes = {
-  light: { ink: '#1a1e23', mute: '#59636e', hair: '#c9d1d9', page: '#ffffff', pen: '#e0301e' },
-  dark: { ink: '#f0f3f6', mute: '#9aa4af', hair: '#3d444d', page: '#0d1117', pen: '#ff6a5b' },
+  light: { ink: '#1a1e23', mute: '#59636e', hair: '#c9d1d9', page: '#ffffff', pen: '#e0301e', work: '#0b5fc0', own: '#0a7547' },
+  dark: { ink: '#f0f3f6', mute: '#9aa4af', hair: '#3d444d', page: '#0d1117', pen: '#ff6a5b', work: tokens.sky, own: tokens.mint },
 }
 
 const V = 'node_modules/@fontsource-variable'

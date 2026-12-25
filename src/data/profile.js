@@ -77,7 +77,7 @@ export const experience = {
 // The order here is the order on the site and in the GitHub profile.
 export const work = [
   {
-    id: 'reachinbox', scene: 'mail', tone: 'g', name: 'ReachInbox', kind: 'Durable email scheduler',
+    id: 'reachinbox', scene: 'mail', tone: 'g', name: 'SupMail', kind: 'Durable email scheduler',
     blurb: 'Email campaigns survive restarts, respect every sending limit and show live status on a dashboard.',
     metrics: [
       { value: '~250', label: 'emails/s, load test' },

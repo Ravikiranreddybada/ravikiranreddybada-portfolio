@@ -1,10 +1,26 @@
 // Hero, agent trace, tool list, divider and sign-off.
 import { encode, decode } from 'gpt-tokenizer'
-import { person, skills } from '../../src/data/profile.js'
+import { person } from '../../src/data/profile.js'
+import { headline, toolGroups } from './content.js'
 import { ON_TOKEN, arrow, band, cycle, measure, note, strike, stroke, text, tokens, wrap } from './kit.js'
 
 const split = (value) => encode(value).map((id) => decode([id]))
 const DRAFT = 'Passionate AI enthusiast leveraging cutting-edge technologies to deliver innovative solutions.'
+
+// Loose squares on the left become an ordered grid on the right. The last one drops in red.
+function pixels(c, y) {
+  const cell = 14, cols = Math.floor(c.w / cell), rows = 4
+  const rnd = (i) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v) }
+  return Array.from({ length: cols * rows }, (_, i) => {
+    const col = Math.floor(i / rows), row = i % rows
+    const mess = Math.max(0, 1 - col / (cols * 0.62)) ** 1.4
+    if (rnd(i + 900) < mess * 0.45) return ''
+    const last = i === cols * rows - 1
+    const dx = (rnd(i) - 0.5) * 44 * mess, dy = (rnd(i + 300) - 0.5) * 54 * mess
+    const color = mess > 0 ? cycle[Math.floor(rnd(i + 600) * 5)] : cycle[Math.floor((col + row) / 4) % 5]
+    return `<g transform="translate(${Math.max(0, col * cell + dx).toFixed(1)} ${(y + row * cell + dy).toFixed(1)}) rotate(${((rnd(i + 50) - 0.5) * 90 * mess).toFixed(0)} 6 6)"><rect${last ? ' class="last"' : ''} width="12.5" height="12.5" fill="${last ? c.pen : color}"/></g>`
+  }).join('')
+}
 
 export function hero(c, narrow) {
   const { w } = c
@@ -28,20 +44,23 @@ export function hero(c, narrow) {
   s += note(narrow ? 96 : 430, after + (narrow ? 40 : 20), 'AI wrote this. says nothing.', c, 3, narrow ? 29 : 32, -2)
 
   const fs = narrow ? 37 : 47, fl = fs * 1.12
-  const line = 'I build AI systems that show the evidence behind every answer.'
-  const say = wrap(line, fs, w - 4, 'Big')
+  const say = wrap(headline, fs, w - 4, 'Big')
   const fy = after + (narrow ? 96 : 92)
   s += say.map((l, i) => text(0, fy + i * fl, l, fs, c.ink, 'Big', 'letter-spacing="-.5"')).join('')
-  const hit = say.findIndex((l) => l.includes('evidence'))
-  const ux = measure(say[hit].split('evidence')[0], fs, 'Big') - say[hit].indexOf('evidence') * 0.5
-  const uw = measure('evidence', fs, 'Big') - 4
+  const target = 'last pixel.'
+  const hit = say.findIndex((l) => l.endsWith(target))
+  const before = say[hit].slice(0, -target.length)
+  const ux = measure(before, fs, 'Big') - before.length * 0.5
+  const uw = measure(target, fs, 'Big') - 8
   const uy = fy + hit * fl + 9
   s += stroke(`M${ux} ${uy + 1}Q${ux + uw * 0.5} ${uy - 4} ${ux + uw} ${uy}Q${ux + uw * 0.5} ${uy + 2} ${ux + uw * 0.16} ${uy + 7}`, c, 4.4, 3.4)
 
   const role = [`${person.title}.`, 'Open to AI/ML, GenAI and forward-deployed roles for 2027.'].flatMap((l) => wrap(l, narrow ? 17 : 18, w))
-  const ry = fy + (say.length - 1) * fl + (narrow ? 48 : 50)
+  const py = fy + (say.length - 1) * fl + 50
+  s += pixels(c, py)
+  const ry = py + 102
   s += role.map((l, i) => text(0, ry + i * 25, l, narrow ? 17 : 18, c.ink)).join('')
-  return [w, Math.ceil(ry + (role.length - 1) * 25 + 14), s]
+  return [w, Math.ceil(ry + (role.length - 1) * 25 + 14), s, '.last{animation:last 13s cubic-bezier(.3,0,.2,1) infinite}@keyframes last{0%,38%{transform:none;opacity:1}40%{opacity:0}41%{transform:translateY(-46px);opacity:0}43%{opacity:1}50%,100%{transform:none;opacity:1}}']
 }
 
 const STEPS = [['Guard', 'yellow'], ['Plan', 'pink'], ['Confirm', 'mint'], ['Act', 'sky'], ['Verify', 'lilac'], ['Answer', 'yellow']]
@@ -76,7 +95,7 @@ export function tools(c, narrow) {
   const left = narrow ? 0 : 176
   const size = narrow ? 18 : 19, h = narrow ? 34 : 35, pad = 8
   let y = 0, s = '', n = 0
-  for (const { group, items } of skills) {
+  for (const { group, items } of toolGroups) {
     s += text(0, narrow ? y + 18 : y + 24, group, 17, c.ink, 'Big')
     if (narrow) y += 28
     const rows = items.reduce((acc, item) => {

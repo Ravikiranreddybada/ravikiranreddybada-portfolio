@@ -1,132 +1,173 @@
-// One open drawing per project. Each has its own shape and moves only its own mechanism.
-import { ON_TOKEN, arrow, note, ring, stroke, text, tokens } from './kit.js'
+// Project art. A main project has a title, one calm drawing and three numbers.
+// Only one thing moves in each drawing, so the words stay easy to read.
+import { more, office, personal, sections } from './content.js'
+import { ON_TOKEN, cycle, measure, note, stroke, text, tokens, wrap } from './kit.js'
 
 const { yellow, pink, mint, sky, lilac } = tokens
 const range = (n) => Array.from({ length: n }, (_, i) => i)
 // Fixed pseudo-random value from 0 to 1, so each build draws the same picture.
 const rnd = (i) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v) }
+const STILL_PEN = '.pen,.write{animation:none}'
+const lines = (rows, x, y, size, lead, fill, font) => rows.map((l, i) => text(x, y + i * lead, l, size, fill, font)).join('')
 
-// Airport: a camera follows people in a queue. Three signals become a wait time.
-function bial(c, narrow) {
-  const { w } = c
-  const h = narrow ? 372 : 316
-  const right = narrow ? 268 : 590, x0 = narrow ? 34 : 40, r = 24
-  const floor = narrow ? 'M0 30H250V0H400V262H70V288H0Z' : 'M0 34H610V0H846V240H150V262H0Z'
-  const rows = 4, y0 = 64
-  const turn = (i) => (i % 2 ? `H${x0 + 24}a${r} ${r} 0 0 0 0 ${2 * r}` : `H${right}a${r} ${r} 0 0 1 0 ${2 * r}`)
-  const lane = `M${x0} ${y0}${range(rows - 1).map(turn).join('')}H${x0 + 40}`
-  const len = (right - x0) + (right - x0 - 24) * 2 + (right - x0 - 40) + Math.PI * r * 3
-  const n = narrow ? 26 : 50, gap = len / n
-  const gate = narrow ? 318 : 706
-  let s = `<path d="${floor}" fill="${yellow}"/><path d="${lane}" fill="none" stroke="#e0ae00" stroke-width="30" stroke-linejoin="round"/>`
-  // The lane is drawn from the counters back, so people move from its far end to its start.
-  s += range(n).map((i) => {
-    const seen = i % 9 === 4
-    const at = len - i * gap
-    return `<g class="p" style="offset-path:path('${lane}');offset-distance:${(at - gap).toFixed(1)}px;--a:${at.toFixed(1)}px;--b:${(at - gap).toFixed(1)}px"><circle r="7.5" fill="${ON_TOKEN}"/>${seen ? `<path d="M-13-7v-6h6M7-13h6v6M13 7v6h-6M-7 13h-6v-6" fill="none" stroke="#fff" stroke-width="3"/>` : ''}</g>`
+// Airport: people move through a queue to the counters.
+function airport(c, narrow) {
+  const x0 = narrow ? 30 : 44, right = narrow ? 240 : 610, r = 24, y0 = 46
+  const gate = narrow ? 322 : 690, floorH = 190
+  const lane = `M${right + 34} ${y0}H${x0 + r}a${r} ${r} 0 0 0 0 ${2 * r}H${right}a${r} ${r} 0 0 1 0 ${2 * r}H-20`
+  const len = (right + 34 - x0 - r) + (right - x0 - r) + (right + 20) + 2 * Math.PI * r
+  const n = narrow ? 20 : 42, gap = len / n
+  const people = range(n).map((i) => {
+    const box = i % 9 === 4 ? '<path d="M-13-7v-6h6M7-13h6v6M13 7v6h-6M-7 13h-6v-6" fill="none" stroke="#fff" stroke-width="3"/>' : ''
+    const from = `${((i + 1) * gap).toFixed(1)}px`, to = `${(i * gap).toFixed(1)}px`
+    return `<g class="p" style="offset-path:path('${lane}');offset-distance:${to};--a:${from};--b:${to}"><circle r="7.5" fill="${ON_TOKEN}"/>${box}</g>`
   }).join('')
-  s += range(5).map((i) => `<rect x="${gate}" y="${22 + i * 38}" width="${narrow ? 56 : 104}" height="22" fill="${i < 3 ? ON_TOKEN : 'none'}" stroke="${ON_TOKEN}" stroke-width="3"/>`).join('')
-  s += text(narrow ? 298 : gate, narrow ? 246 : 232, '3 of 5 open', narrow ? 13 : 14, ON_TOKEN, 'Mono')
-  if (narrow) s += note(4, 326, 'queue + exits + open counters', c, 0.4, 32, -1) + note(150, 358, '= how long you wait', c, 1.6, 32, -1)
-  else s += ring(gate + 50, 72, 70, 56, { ...c, pen: '#d42a18' }, 0.6) + note(330, 298, 'queue + exits + open counters = how long you wait', c, 1.6, 33, -1.5)
-  return [w, h, s, '.p{offset-rotate:0deg;animation:p 1.7s cubic-bezier(.5,0,.3,1) infinite}@keyframes p{0%,25%{offset-distance:var(--a)}100%{offset-distance:var(--b)}}']
+  const desks = range(5).map((i) => `<rect x="${gate}" y="${18 + i * 27}" width="${narrow ? 60 : 124}" height="16" fill="${i < 3 ? ON_TOKEN : 'none'}" stroke="${ON_TOKEN}" stroke-width="3"/>`).join('')
+  const label = '3 of 5 open'
+  const body = `<rect width="${c.w}" height="${floorH}" fill="${yellow}"/><path d="${lane}" fill="none" stroke="#e8b80c" stroke-width="30" stroke-linejoin="round"/>${people}${desks}`
+    + text(narrow ? c.w - 12 - measure(label, 14, 'Mono') : gate, 174, label, 14, ON_TOKEN, 'Mono')
+    + (narrow
+      ? note(4, floorH + 34, 'queue + exits + open counters', c, 0, 32, -1) + note(150, floorH + 66, '= how long you wait', c, 0, 32, -1)
+      : note(150, floorH + 42, 'queue + exits + open counters = how long you wait', c, 0, 34, -1))
+  return { h: floorH + (narrow ? 76 : 54), body, css: '.p{offset-rotate:0deg;animation:p 3.4s cubic-bezier(.6,0,.3,1) infinite}@keyframes p{0%,45%{offset-distance:var(--a)}100%{offset-distance:var(--b)}}' }
 }
 
-// Fleet: many camera frames, but only one alert for one event.
-function airtel(c, narrow) {
-  const { w } = c
-  const h = narrow ? 352 : 316
-  const road = narrow ? 'M-30 130C60 130 70 40 170 40S290 130 430 96' : 'M-40 128C110 128 150 38 330 38S560 146 700 118S820 40 900 44'
-  let s = `<path d="${road}" fill="none" stroke="${sky}" stroke-width="58"/><path d="${road}" fill="none" stroke="${ON_TOKEN}" stroke-width="3" stroke-dasharray="16 14"/>`
-  s += `<g class="t" style="offset-path:path('${road}');offset-distance:46%"><rect x="-38" y="-15" width="50" height="30" fill="${ON_TOKEN}"/><path d="M15-13H28L36-6V6L28 13H15Z" fill="${ON_TOKEN}"/><rect x="21" y="-8" width="6" height="16" fill="${sky}"/></g>`
-  const n = narrow ? 26 : 56, step = w / n, base = narrow ? 262 : 258
-  const event = narrow ? [15, 20] : [34, 39], stray = narrow ? 5 : 12
-  s += range(n).map((i) => {
-    const hot = i >= event[0] && i < event[1], odd = i === stray
-    const tall = hot || odd ? 58 : 20 + rnd(i) * 10
-    return `<rect x="${(i * step).toFixed(1)}" y="${(base - tall).toFixed(1)}" width="${(step - 5).toFixed(1)}" height="${tall.toFixed(1)}" fill="${hot || odd ? pink : sky}"/>`
-  }).join('')
-  const ex = ((event[0] + event[1]) / 2) * step - 3, ox = (stray + 0.5) * step - 3
-  s += `<rect class="s" x="0" y="${base - 66}" width="3" height="74" fill="${c.ink}"/>`
-  s += ring(ex, base - 30, step * 3.5, 46, c, 1.4)
-  if (narrow) s += arrow(56, 288, ox, base + 6, -10, c, 0.4) + note(14, 312, 'one odd frame? ignore it', c, 0.7, 31, -1) + note(150, 342, 'many in a row? one alert', c, 2.1, 31, -1)
-  else s += note(ex + 62, 302, 'many in a row? one alert', c, 2.1, 34, -2) + arrow(ox + 34, 286, ox + 2, base + 6, -8, c, 0.4) + note(ox + 42, 300, 'one odd frame? ignore', c, 0.7, 34, -2)
-  return [w, h, s, `.t{animation:t 11s linear -4s infinite}@keyframes t{from{offset-distance:0%}to{offset-distance:100%}}.s{animation:s 11s linear -4s infinite}@keyframes s{to{transform:translateX(${w}px)}}`]
+const arm = (x, y, [a, b, d], joint) => {
+  const go = (px, py, deg, l) => [px + l * Math.cos((deg * Math.PI) / 180), py + l * Math.sin((deg * Math.PI) / 180)]
+  const elbow = go(x, y, a, 58), wrist = go(...elbow, b, 50), at = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`
+  const claw = `<g transform="translate(${at(wrist)}) rotate(${d})"><path d="M0 0H10M10-11V11M10-11H23M10 11H23" fill="none" stroke="${ON_TOKEN}" stroke-width="6"/></g>`
+  return `<path d="M${x - 24} ${y + 24}H${x + 24}L${x + 13} ${y}H${x - 13}Z" fill="${ON_TOKEN}"/><path d="M${x} ${y}L${at(elbow)}L${at(wrist)}" fill="none" stroke="${ON_TOKEN}" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>${claw}${[[x, y], elbow, wrist].map((p) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="${joint}"/>`).join('')}`
 }
 
-const mail = (x, y, fill, turn = 0, k = 1) =>
-  `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${k})"><rect x="-23" y="-15" width="46" height="30" fill="${fill}" stroke="${ON_TOKEN}" stroke-width="2.5"/><path d="M-23-15L0 4L23-15" fill="none" stroke="${ON_TOKEN}" stroke-width="2.5"/></g>`
-
-// Email: a messy burst goes in. Evenly spaced sends come out.
-function reachinbox(c, narrow) {
-  const { w } = c
-  const h = narrow ? 300 : 290
-  const wall = narrow ? 208 : 372, mid = narrow ? 124 : 116, gap = narrow ? 74 : 92
-  const fills = [pink, yellow, sky, pink, mint]
-  const n = narrow ? 17 : 30
-  const pile = range(n).map((i) => {
-    const x = wall - 40 - rnd(i * 5 + 1) * (wall - 80)
-    const room = 24 + 74 * ((wall - x) / wall)
-    return `<g class="j" style="animation-delay:${(-rnd(i) * 3).toFixed(2)}s">${mail(x.toFixed(0), (mid + (rnd(i * 9 + 2) - 0.5) * 2 * room).toFixed(0), fills[i % 5], ((rnd(i * 3) - 0.5) * 70).toFixed(0))}</g>`
+// Cosmos: video frames. The arm moves, then every frame shows the same pose.
+function robot(c, narrow) {
+  const moving = narrow ? 2 : 3, n = moving * 2, fw = c.w / n, fh = 178
+  const poses = [[-125, -40, 50], [-100, -10, 80], [-75, 15, 90]]
+  const held = [-62, 28, 90]
+  const frames = range(n).map((i) => {
+    const stopped = i >= moving, fill = stopped ? pink : [mint, sky, mint][i]
+    return `<rect x="${(i * fw).toFixed(1)}" width="${(fw + 0.4).toFixed(1)}" height="${fh}" fill="${fill}"/>${i ? `<rect x="${(i * fw - 1.5).toFixed(1)}" width="3" height="${fh}" fill="${ON_TOKEN}"/>` : ''}<g transform="translate(${(i * fw + fw * (stopped ? 0.28 : 0.38)).toFixed(1)} ${narrow ? 136 : 142}) scale(${narrow ? 0.74 : 1})">${arm(0, 0, stopped ? held : poses[i], fill)}</g>`
   }).join('')
-  let s = pile
-  s += `<path d="M${wall} 6V${mid - 24}M${wall} ${mid + 24}V${mid * 2 - 6}" stroke="${c.ink}" stroke-width="16"/>`
-  s += `<clipPath id="out"><rect x="${wall + 9}" y="0" width="${w - wall}" height="${mid * 2}"/></clipPath><g clip-path="url(#out)"><g class="o">${range(narrow ? 4 : 7).map((i) => mail(wall - 40 + i * gap, mid, fills[(i * 2) % 5])).join('')}</g></g>`
-  const g0 = wall + 52, y = mid + 40
-  s += stroke(range(narrow ? 2 : 4).map((i) => `M${g0 + i * gap} ${y - 7}V${y + 8}M${g0 + i * gap} ${y}H${g0 + (i + 1) * gap}`).join('') + `M${g0 + (narrow ? 2 : 4) * gap} ${y - 7}V${y + 8}`, c, 0.5, 2.6)
-  if (narrow) s += note(226, 200, 'same gap,', c, 1.2, 32, -2) + note(226, 228, 'every time', c, 1.5, 32, -2) + note(4, 284, 'over the cap? it waits. never dropped.', c, 2.4, 30, -1)
-  else s += note(g0 + 70, y + 46, 'same gap, every time', c, 1.2, 35, -2) + note(24, 266, 'over the cap? it waits. never dropped.', c, 2.4, 34, -2)
-  return [w, h, s, `.o{animation:o 1.6s cubic-bezier(.5,0,.2,1) infinite}@keyframes o{to{transform:translateX(${gap}px)}}.j{animation:j 3s ease-in-out infinite}@keyframes j{50%{transform:translate(5px,-6px)}}`]
+  const mark = `<rect class="v" x="0" y="-8" width="4" height="${fh + 16}" fill="${c.ink}"/>`
+  const sx = moving * fw
+  const body = frames + mark + (narrow
+    ? note(20, fh + 38, 'it moves', c, 0, 33, -1) + note(sx + 4, fh + 38, 'same pose: it stopped', c, 0, 31, -1) + note(sx + 60, fh + 70, 'so, why?', c, 0, 33, -1)
+    : note(150, fh + 42, 'it moves', c, 0, 35, -1) + note(sx + 60, fh + 42, 'same pose: it stopped. so, why?', c, 0, 35, -1))
+  return { h: fh + (narrow ? 80 : 54), body, css: `.v{animation:v 12s linear infinite}@keyframes v{to{transform:translateX(${c.w - 4}px)}}` }
 }
 
-// Healthcare: four organisations share one engine. The write waits for a person.
-function sahay(c, narrow) {
+// SupMail: 25 workers race for one email. One gets it.
+function race(c, narrow) {
+  const n = 25, lh = 8, wall = narrow ? 236 : 520, win = 11, mx = narrow ? 336 : 724, h = n * lh
+  const y = (win + 0.5) * lh
+  const tracks = range(n).filter((i) => i !== win).map((i) => {
+    const v = rnd(i), stop = wall - 14 - v * (narrow ? 60 : 130)
+    return `<rect class="r" y="${i * lh}" width="${stop.toFixed(0)}" height="${lh + 0.3}" fill="${cycle[(i * 2) % 5]}" style="animation-delay:${(v * 0.5).toFixed(2)}s"/>`
+  }).join('')
+  const k = narrow ? 1 : 1.35
+  const envelope = `<g transform="translate(${mx} ${y}) scale(${k})"><rect x="-52" y="-34" width="104" height="68" fill="${mint}" stroke="${ON_TOKEN}" stroke-width="4"/><path d="M-52-34L0 9L52-34" fill="none" stroke="${ON_TOKEN}" stroke-width="4"/></g>`
+  const body = `${tracks}<rect class="r" y="${win * lh - 3}" width="${mx - 52 * k}" height="${lh + 6}" fill="${c.ink}"/>${envelope}`
+    + (narrow
+      ? note(4, h + 34, '25 workers, one email.', c, 0, 32, -1) + note(110, h + 66, 'one wins. the rest stop.', c, 0, 32, -1)
+      : note(20, h + 42, '25 workers want the same email', c, 0, 35, -1) + note(556, h + 14, 'one wins. the rest stop.', c, 0, 35, -2))
+  return { h: h + (narrow ? 76 : 54), body, css: '.r{transform-origin:0 0;animation:r 9s cubic-bezier(.2,.7,.2,1) infinite}@keyframes r{0%,72%{transform:none}76%{transform:scaleX(.04)}92%,100%{transform:none}}' }
+}
+
+// Sahay: four organisations share one engine. The write waits for a person.
+function care(c, narrow) {
   const { w } = c
-  const h = narrow ? 330 : 270
-  const mid = narrow ? 130 : 124, join = narrow ? 150 : 300, stop = narrow ? 226 : 520, on = narrow ? 296 : 616
-  const orgs = ['Hospital', 'Clinic', 'Lab', 'Insurer']
-  const ys = narrow ? [28, 96, 164, 232] : [26, 91, 157, 222]
-  const tones = [mint, sky, yellow, lilac]
-  const label = narrow ? 20 : 22
-  let s = orgs.map((o, i) => `<path d="M0 ${ys[i]}H${narrow ? 78 : 130}C${join - 40} ${ys[i]} ${join - 60} ${mid} ${join + 8} ${mid}" fill="none" stroke="${tones[i]}" stroke-width="32"/>${text(8, ys[i] + 7, o, label, ON_TOKEN, 'Big')}`).join('')
-  const beat = narrow ? `M${join} ${mid}H${stop}` : `M${join} ${mid}H372L388 ${mid - 34}L412 ${mid + 46}L432 ${mid - 16}L442 ${mid}H${stop}`
-  s += `<path d="${beat}" fill="none" stroke="${mint}" stroke-width="32" stroke-linejoin="round"/>`
-  s += `<g class="g"><path d="M${on} ${mid}H${w - 34}" stroke="${mint}" stroke-width="32"/><path d="M${w - 36} ${mid - 34}L${w} ${mid}L${w - 36} ${mid + 34}Z" fill="${mint}"/></g>`
-  s += text(on + (narrow ? 4 : 14), mid + 7, narrow ? 'Write' : 'Write to record', narrow ? 20 : 22, ON_TOKEN, 'Big')
+  const mid = narrow ? 120 : 112, join = narrow ? 150 : 300, stop = narrow ? 226 : 520, on = narrow ? 296 : 616
+  const ys = narrow ? [20, 84, 152, 218] : [18, 80, 144, 206]
+  const paths = ['Hospital', 'Clinic', 'Lab', 'Insurer'].map((o, i) => `<path d="M0 ${ys[i]}H${narrow ? 78 : 130}C${join - 40} ${ys[i]} ${join - 60} ${mid} ${join + 8} ${mid}" fill="none" stroke="${[mint, sky, yellow, lilac][i]}" stroke-width="34"/>${text(8, ys[i] + 7, o, narrow ? 20 : 22, ON_TOKEN, 'Big')}`).join('')
+  const beat = narrow ? `M${join} ${mid}H${stop}` : `M${join} ${mid}H372L388 ${mid - 34}L412 ${mid + 30}L432 ${mid - 16}L442 ${mid}H${stop}`
   const tx = (stop + on) / 2
-  s += stroke(`M${tx - 22} ${mid + 2}L${tx - 5} ${mid + 22}L${tx + 27} ${mid - 30}`, c, 0.9, 7)
-  if (narrow) s += note(190, 226, 'waits here until', c, 1.8, 32, -2) + note(190, 254, 'a person says yes', c, 2.2, 32, -2) + note(4, 310, 'four organisations, one engine', c, 0.2, 32, -1)
-  else s += note(tx - 80, mid + 84, 'waits here until a person says yes', c, 1.8, 35, -2) + note(330, 34, 'four organisations, one engine', c, 0.2, 35, -2)
-  return [w, h, s, `.g{transform-origin:${on}px ${mid}px;animation:g 13s cubic-bezier(.3,0,.1,1) infinite}@keyframes g{0%,25%{transform:none}28%,40%{transform:scaleX(0)}48%,100%{transform:none}}`]
+  const body = `${paths}<path d="${beat}" fill="none" stroke="${mint}" stroke-width="34" stroke-linejoin="round"/>`
+    + `<g class="g"><path d="M${on} ${mid}H${w - 34}" stroke="${mint}" stroke-width="34"/><path d="M${w - 36} ${mid - 34}L${w} ${mid}L${w - 36} ${mid + 34}Z" fill="${mint}"/>${text(on + (narrow ? 4 : 14), mid + 7, narrow ? 'Book' : 'Book the visit', narrow ? 20 : 22, ON_TOKEN, 'Big')}</g>`
+    + stroke(`M${tx - 22} ${mid + 2}L${tx - 5} ${mid + 22}L${tx + 27} ${mid - 30}`, c, 0, 7)
+    + (narrow
+      ? note(190, 206, 'waits here until', c, 0, 32, -2) + note(190, 234, 'the patient says yes', c, 0, 32, -2)
+      : note(tx - 80, mid + 96, 'waits here until the patient says yes', c, 0, 35, -2))
+  return { h: narrow ? 246 : 228, body, css: `.g{transform-origin:${on}px ${mid}px;animation:g 11s cubic-bezier(.3,0,.1,1) infinite}@keyframes g{0%,60%{transform:none}64%,78%{transform:scaleX(0)}88%,100%{transform:none}}` }
 }
 
-// Forecast: the interval opens with time. Twelve actual values arrive and two miss.
-function kairos(c, narrow) {
-  const { w } = c
-  const h = narrow ? 330 : 300
-  const now = narrow ? 130 : 300, base = 150, n = 12
-  const px = (t) => now + t * (w - now)
-  const mean = (t) => base - 34 * t - 20 * Math.sin(t * 7)
-  const half = (t) => 10 + 92 * Math.pow(t, 0.75)
-  const ts = range(41).map((i) => i / 40)
-  const edge = (k, sign) => ts.map((t) => `${px(t).toFixed(1)} ${(mean(t) + sign * k * half(t)).toFixed(1)}`)
-  const fan = (k) => `M${edge(k, -1).join('L')}L${edge(k, 1).reverse().join('L')}Z`
-  const past = range(narrow ? 9 : 19)
-  const hist = past.map((i) => [(i / (past.length - 1)) * now, i === past.length - 1 ? base : base + (rnd(i + 21) - 0.5) * 78 + 14])
-  let s = `<g class="f"><path d="${fan(1)}" fill="${lilac}"/><path d="${fan(0.5)}" fill="#9b78f5"/></g>`
-  s += `<path d="M${hist.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('L')}" fill="none" stroke="${c.ink}" stroke-width="5" stroke-linejoin="round"/>`
-  s += `<path d="M${ts.map((t) => `${px(t).toFixed(1)} ${mean(t).toFixed(1)}`).join('L')}" fill="none" stroke="${ON_TOKEN}" stroke-width="3" stroke-dasharray="9 7"/>`
-  const miss = { 4: 1.55, 9: -1.22 }
-  const dots = range(n).map((i) => {
-    const t = (i + 0.7) / n
-    const k = miss[i] ?? (rnd(i + 40) - 0.5) * 1.5
-    return { x: px(t), y: mean(t) + k * half(t), bad: i in miss }
-  })
-  s += dots.map((d, i) => `<circle class="d" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${narrow ? 6 : 7.5}" fill="${d.bad ? c.ink : '#fff'}" stroke="${d.bad ? c.ink : ON_TOKEN}" stroke-width="3" style="animation-delay:${(1 + i * 0.16).toFixed(2)}s"/>`).join('')
-  s += dots.filter((d) => d.bad).map((d, i) => ring(d.x, d.y, 20, 18, c, 3.2 + i * 0.5)).join('')
-  s += `<circle cx="${now}" cy="${base}" r="8" fill="${c.ink}"/>` + text(now - 10, base + (narrow ? 88 : 90), 'today', narrow ? 15 : 14, c.mute, 'Mono', 'text-anchor="middle"')
-  s += narrow ? note(40, 290, '10 of 12 land inside.', c, 3.8, 33, -1) + note(76, 320, 'I count the misses too.', c, 4.4, 33, -1) : note(330, 284, '10 of 12 land inside. I count the misses too.', c, 3.9, 35, -1.5)
-  return [w, h, s, `.f{transform-origin:${now}px ${base}px;animation:f 13s cubic-bezier(.3,0,.1,1) infinite}@keyframes f{0%,24%{transform:none}28%{transform:scale(.3,.1)}40%,100%{transform:none}}.d{transform-box:fill-box;transform-origin:center;animation:d 13s infinite}@keyframes d{0%,16%{transform:none}18%,28%{transform:scale(0)}30%{transform:scale(1.5)}32%,100%{transform:none}}`]
+// The font has no arrow, so "a → b" gets a drawn one. Returns the art and its true width.
+function figure(value, x, y, size, c) {
+  const say = (v, at) => text(at.toFixed(1), y, v, size, c.ink, 'Big')
+  const [from, to] = value.split(' → ')
+  const w = measure(from, size, 'Big')
+  if (!to) return { w, body: say(from, x) }
+  const a = x + w + size * 0.24, b = a + size * 0.72, my = y - size * 0.34, head = size * 0.2
+  const shaft = `<path d="M${a.toFixed(1)} ${my}H${b.toFixed(1)}M${(b - head).toFixed(1)} ${my - head}L${b.toFixed(1)} ${my}L${(b - head).toFixed(1)} ${my + head}" fill="none" stroke="${c.ink}" stroke-width="${size * 0.1}"/>`
+  const end = b + size * 0.24
+  return { w: end + measure(to, size, 'Big') - x, body: say(from, x) + shaft + say(to, end) }
 }
 
-export const projectArt = { bial, airtel, reachinbox, sahay, kairos }
+function numbers(items, c, narrow, y) {
+  if (narrow) {
+    const size = 34, step = 62
+    return { h: items.length * step, body: items.map(([v, l], i) => {
+      const fig = figure(v, 0, y + 32 + i * step, size, c)
+      const x = Math.max(116, fig.w + 14)
+      const rows = wrap(l, 17, c.w - x)
+      return fig.body + lines(rows, x, y + (rows.length > 1 ? 17 : 27) + i * step, 17, 21, c.ink)
+    }).join('') }
+  }
+  const col = c.w / 3
+  return { h: 98, body: items.map(([v, l], i) => figure(v, i * col, y + 36, 42, c).body + lines(wrap(l, 18, col - 34), (i * col).toFixed(1), y + 64, 18, 23, c.ink)).join('') }
+}
+
+const main = (p, draw, section) => (c, narrow) => {
+  const size = narrow ? 42 : 60, sub = narrow ? 19 : 22
+  const title = text(-2, size * 0.86, p.name, size, c[section], 'Big', 'letter-spacing="-1"')
+  const kindY = size * 0.86 + (narrow ? 30 : 36)
+  const tag = wrap(p.tagline, sub, c.w - 4)
+  const tagY = kindY + (narrow ? 32 : 36), lead = sub * 1.3
+  const top = tagY + (tag.length - 1) * lead + 26
+  const art = draw(c, narrow)
+  const nums = p.numbers ? numbers(p.numbers, c, narrow, top + art.h + 14) : { h: -8, body: '' }
+  return [c.w, top + art.h + 14 + nums.h,
+    title + text(0, kindY, p.kind, sub, c.mute) + lines(tag, 0, tagY, sub, lead, c.ink) + `<g transform="translate(0 ${top})">${art.body}</g>` + nums.body,
+    STILL_PEN + art.css]
+}
+
+// Sydney: the eight chillers as a still 3D block drawing.
+function plant(x, y, k) {
+  const at = (i, j, z) => `${((i - j) * 17.3).toFixed(1)} ${((i + j) * 10 - z).toFixed(1)}`
+  const box = (i, j) => {
+    const [a, b, z] = [i + 0.68, j + 1.5, 17]
+    const face = (points, fill) => `<path d="M${points.join('L')}Z" fill="${fill}" stroke="${ON_TOKEN}" stroke-width="1.6" stroke-linejoin="round"/>`
+    return face([at(i, b, 0), at(a, b, 0), at(a, b, z), at(i, b, z)], sky) + face([at(a, j, 0), at(a, b, 0), at(a, b, z), at(a, j, z)], ON_TOKEN) + face([at(i, j, z), at(a, j, z), at(a, b, z), at(i, b, z)], '#fff')
+  }
+  const floor = `<path d="M${[at(-0.4, -0.4, 0), at(4.1, -0.4, 0), at(4.1, 4, 0), at(-0.4, 4, 0)].join('L')}Z" fill="#a9dbff" stroke="${ON_TOKEN}" stroke-width="1.6"/>`
+  return `<g transform="translate(${x} ${y}) scale(${k})">${floor}${range(4).flatMap((i) => [box(i, 0), box(i, 2.1)]).join('')}</g>`
+}
+
+// The band that opens a section.
+const opener = ({ tone, title, side }) => (c, narrow) => {
+  const h = narrow ? 124 : 112, size = narrow ? 50 : 70
+  const words = narrow
+    ? lines(side, 14, 82, 17, 23, ON_TOKEN)
+    : side.map((l, i) => text(c.w - 20, 50 + i * 26, l, 19, ON_TOKEN, 'Txt', 'text-anchor="end"')).join('')
+  return [c.w, h, `<rect width="${c.w}" height="${h}" fill="${tokens[tone]}"/>${text(narrow ? 12 : 18, narrow ? 49 : 80, title, size, ON_TOKEN, 'Big', 'letter-spacing="-1.4"')}${words}`]
+}
+
+// A small project: one flat colour block with its number, then the words. Nothing moves.
+const row = (p) => (c, narrow) => {
+  const kind = sections[p.section].tag, color = c[p.section]
+  if (narrow) {
+    const words = wrap(p.text, 17, c.w - 4), label = wrap(p.label, 16, c.w - measure(p.value, 34, 'Big') - 42)
+    return [c.w, 122 + words.length * 23, `<rect width="${c.w}" height="62" fill="${tokens[p.tone]}"/>${text(12, 43, p.value, 34, ON_TOKEN, 'Big')}${lines(label, measure(p.value, 34, 'Big') + 28, label.length > 1 ? 27 : 37, 16, 20, ON_TOKEN)}`
+      + text(0, 94, p.name, 26, color, 'Big') + text(measure(p.name, 26, 'Big') + 12, 94, kind, 16, c.mute) + lines(words, 0, 120, 17, 23, c.ink)]
+  }
+  const left = 268
+  return [c.w, 126, `<rect width="${left - 24}" height="114" fill="${tokens[p.tone]}"/>${text(14, 48, p.value, 40, ON_TOKEN, 'Big', 'letter-spacing="-.6"')}${lines(p.plant ? ['Three.js', '+ R3F'] : wrap(p.label, 17, left - 52), 14, 76, 17, 22, ON_TOKEN)}${p.plant ? plant(164, 29, 0.92) : ''}`
+    + text(left, 27, p.name, 30, color, 'Big') + text(left + measure(p.name, 30, 'Big') + 14, 27, kind, 17, c.mute) + lines(wrap(p.text, 18, c.w - left), left, 58, 18, 25, c.ink)]
+}
+
+const draws = { bial: airport, cosmos: robot, supmail: race, sahay: care }
+export const projectArt = {
+  ...Object.fromEntries(Object.entries(sections).map(([id, s]) => [id, opener(s)])),
+  ...Object.fromEntries(office.map((p) => [p.id, main(p, draws[p.id], 'work')])),
+  ...Object.fromEntries(personal.map((p) => [p.id, main(p, draws[p.id], 'own')])),
+  ...Object.fromEntries(more.map((p) => [p.id, row(p)])),
+}
