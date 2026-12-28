@@ -6,7 +6,7 @@ export { headline, sections, small } from '../../src/data/projects.js'
 
 // The pictures shrink on the profile page, so their words are short and large.
 const statLabels = {
-  cosmos: ['correct main cause, so far'],
+  cosmos: ["accuracy after I fine-tuned NVIDIA's frontier model to name why industrial robots stop"],
   supmail: ['emails tried twice, local load test', 'workers race, only one wins', 'tests pass in CI'],
   sahay: ['demo organisations', 'AI agents in the platform', 'search recall@5 in an offline test'],
 }

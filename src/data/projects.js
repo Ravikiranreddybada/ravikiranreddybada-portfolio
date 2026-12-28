@@ -23,7 +23,7 @@ export const office = [
     id: 'cosmos', name: 'Cosmos fine-tuning', kind: 'Video AI for industrial robots',
     tagline: 'A robot stops. The model watches the video and names the cause.',
     numbers: [
-      ['31% → 69%', 'correct main cause, so far'],
+      ['31% → 69%', "accuracy after I fine-tuned NVIDIA's frontier model to name why industrial robots stop"],
     ],
     what: 'A camera watches a robot cell. The system finds each stop, cuts a short video of it and names the cause. The aim is to show where machine time is lost, with no need to watch hours of video.',
     how: 'First I track the robot arm. Then SAM 3 clips out each stop. Then I fine-tune the model on these clips.',

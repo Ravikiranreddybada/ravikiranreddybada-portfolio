@@ -114,6 +114,15 @@ function figure(value, x, y, size, color) {
 }
 
 function numbers(items, c, narrow, y) {
+  // One number has the full width, so its label goes below it and can be a full sentence.
+  if (items.length === 1) {
+    const [[value, label]] = items
+    const size = narrow ? 44 : 52, small = narrow ? 18 : 24, lead = small * 1.25
+    const rows = wrap(label, small, c.w - 4)
+    const labelY = y + size * 0.85 + small * 1.5
+    return { h: labelY - y + (rows.length - 1) * lead + 14,
+      body: figure(value, 0, y + size * 0.85, size, c.figure).body + lines(rows, 0, labelY, small, lead, c.soft) }
+  }
   if (narrow) {
     const size = 34, step = 62
     return { h: items.length * step, body: items.map(([v, l], i) => {

@@ -3,7 +3,7 @@ import { person } from '../../src/data/profile.js'
 import { awardCards, headline, more, office, personal, sections, toolCards, toolGroups } from './content.js'
 
 // Change this when the art changes, so GitHub's image cache cannot serve old art.
-export const VERSION = 'v21'
+export const VERSION = 'v22'
 
 // The small headings above the text of each main project.
 export const labels = { what: 'What it does', how: 'How I built it', stack: 'Built with' }
